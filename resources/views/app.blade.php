@@ -18,6 +18,18 @@
             if ($uob) {
                 $siteTitle = config('portal.name');
                 $siteDesc = 'Lessons, assignments, attendance and results for the University of Bahri Bioinformatics Diploma, Batch 7.';
+                $pageUrl = $baseUrl;
+                $preview = 'og-home';
+                if (request()->is('features')) {
+                    $ar = app()->getLocale() === 'ar';
+                    $siteTitle = $ar ? 'المعلوماتية الحيوية - بحري: المزايا' : 'Features · '.config('portal.name');
+                    $siteDesc = $ar
+                        ? 'ملفات المقررات والواجبات والدرجات والحضور والرسائل والجدول الدراسي، بالعربية والإنجليزية.'
+                        : 'Course files, assignments, marks, attendance, messages and the timetable for teachers and students, in Arabic and English.';
+                    $pageUrl = $baseUrl.'/features'.($ar ? '?lang=ar' : '');
+                    $preview = 'og-features';
+                }
+                $preview = $baseUrl.'/brand/'.$preview.'.jpg';
             }
         @endphp
 
@@ -39,7 +51,16 @@
         <meta property="og:title" content="{{ $siteTitle }}">
         <meta property="og:description" content="{{ $siteDesc }}">
         <meta property="og:type" content="website">
-        <meta property="og:url" content="{{ $baseUrl }}">
+        <meta property="og:url" content="{{ $uob ? $pageUrl : $baseUrl }}">
+        @if($uob)
+        <meta property="og:image" content="{{ $preview }}">
+        <meta property="og:image:secure_url" content="{{ $preview }}">
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="{{ $siteTitle }}">
+        <meta name="twitter:image" content="{{ $preview }}">
+        @endif
 
         <!-- Standard Search & Crawler Meta -->
         <title inertia>{{ config('app.name', $siteTitle) }}</title>
@@ -50,23 +71,27 @@
 
         <!-- Twitter / X Cards -->
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:url" content="{{ $baseUrl }}">
+        <meta name="twitter:url" content="{{ $uob ? $pageUrl : $baseUrl }}">
         <meta name="twitter:title" content="{{ $siteTitle }}">
         <meta name="twitter:description" content="{{ $siteDesc }}">
         @unless($uob)<meta name="twitter:image" content="{{ $ogCover }}">@endunless
 
         <!-- PWA Configuration -->
         <link rel="manifest" href="{{ $uob ? '/manifest-uob.webmanifest' : '/manifest.webmanifest' }}">
-        <link rel="icon" type="image/png" href="/favicon.png">
-        <link rel="shortcut icon" href="/favicon.png">
-        <meta name="theme-color" content="#ff5e36">
+        <link rel="icon" type="image/png" href="{{ $uob ? '/brand/uob-favicon.png' : '/favicon.png' }}">
+        <link rel="shortcut icon" href="{{ $uob ? '/brand/uob-favicon.png' : '/favicon.png' }}">
+        <meta name="theme-color" content="{{ $uob ? '#0F766E' : '#ff5e36' }}">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="default">
         <meta name="apple-mobile-web-app-title" content="{{ $uob ? 'UOB Batch 7' : 'Dr. Sulieman Portal' }}">
+        @if($uob)
+        <link rel="apple-touch-icon" href="/brand/uob-180.png">
+        @else
         <link rel="apple-touch-icon" href="/icons/icon-192.png">
         <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192.png">
         <link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512.png">
+        @endif
 
         @if(config('portal.edition') === 'uob')
             {{-- Set light or dark before the first paint so the screen never flashes. --}}

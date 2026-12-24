@@ -1,10 +1,16 @@
 import React from 'react';
+import { usePage } from '@inertiajs/react';
 
 /**
  * Dr. Mohammad Sulieman's Official Lecture Portal Logo
  * Academic graduation mortarboard with 3D open knowledge tablet and orange/black theme.
  */
 export default function ApplicationLogo({ className = 'w-10 h-10', imgClassName = '', withBadge = true, ...props }) {
+    const { portal } = usePage().props;
+    if (portal?.academics) {
+        return <img src="/brand/uob-mark.svg" alt={portal.name} className={`shrink-0 select-none ${className}`} {...props} />;
+    }
+
     if (!withBadge) {
         return (
             <img

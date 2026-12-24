@@ -48,6 +48,7 @@ export default function Landing() {
                         <div className="u-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: '180ms' }}>
                             <Link href={route('login')} className="u-btn u-btn-primary">{tr("Sign in")}{" "}<ArrowRight className="h-4 w-4" /></Link>
                             <Link href={route('register')} className="u-btn u-btn-plain">{tr("Register")}</Link>
+                            <Link href={route('features')} className="u-btn u-btn-plain">{tr("All features")}</Link>
                             <InstallButton />
                         </div>
                         <p className="u-muted mt-6 text-sm">{tr("Move your pointer or tap to play with the DNA.")}</p>

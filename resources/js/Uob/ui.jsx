@@ -1,7 +1,7 @@
 import { isArabic, tr } from '@/i18n/tr';
 import { useEffect, useState } from 'react';
 import { Link, router } from '@inertiajs/react';
-import { Dna, Download, Languages, Moon, Sun } from 'lucide-react';
+import { Download, Languages, Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/Context/ThemeContext';
 
 export function DnaLoader({ label = 'Loading' }) {
@@ -39,7 +39,7 @@ export function PageLoader() {
 export function Brand({ href = '/' }) {
     return (
         <Link href={href} className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-700 text-white"><Dna className="h-5 w-5" /></span>
+            <img src="/brand/uob-mark.svg" alt="" className="h-9 w-9 shrink-0" />
             <span className="leading-tight max-[420px]:hidden">
                 <span className="block text-base font-bold">{tr("UOB Bioinformatics")}</span>
                 <span className="u-muted block text-xs">{tr("University of Bahri · Batch 7")}</span>
@@ -54,7 +54,11 @@ export function LanguageSwitch() {
 
     return (
         <button type="button" lang={next} className="u-btn u-btn-plain !min-h-0 !px-3 !py-2 !text-sm"
-            onClick={() => window.axios.post(route('locale.update'), { locale: next }).then(() => window.location.reload())}>
+            onClick={() => window.axios.post(route('locale.update'), { locale: next }).then(() => {
+                const url = new URL(window.location.href);
+                url.searchParams.delete('lang');
+                window.location.replace(url);
+            })}>
             <Languages className="h-4 w-4" /> {isArabic ? 'English' : 'العربية'}
         </button>
     );

@@ -53,6 +53,9 @@ Route::get('/', function () {
     ]);
 })->name('welcome');
 
+// A public page that can be shared with teachers and students (Bahri edition only).
+Route::get('/features', fn () => Inertia::render('Uob/Features'))->middleware('academics')->name('features');
+
 Route::get('/avatar/{user}', [ProfileController::class, 'avatar'])->name('user.avatar');
 Route::get('/storage/{path}', [ProfileController::class, 'serveStorage'])->where('path', '.*')->name('storage.serve');
 Route::post('/device-change-request', [DeviceController::class, 'submitChangeRequest'])->name('device.request-change');
