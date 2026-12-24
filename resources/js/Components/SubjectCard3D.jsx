@@ -62,7 +62,7 @@ export default function SubjectCard3D({ subject, url, className = '' }) {
                 {/* Middle: Title & Description */}
                 <div className="mt-5 mb-4 preserve-3d">
                     <Link href={url} className="block">
-                        <h3 className="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-[#FF5E36] transition-colors line-clamp-1 translate-z-30 font-display">
+                        <h3 className="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-brand transition-colors line-clamp-1 translate-z-30 font-display">
                             {subject.title}
                         </h3>
                     </Link>
@@ -97,7 +97,7 @@ export default function SubjectCard3D({ subject, url, className = '' }) {
 
                     <Link
                         href={url}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-900 dark:text-white group-hover:text-[#FF5E36] transition-colors"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-900 dark:text-white group-hover:text-brand transition-colors"
                     >
                         <span>Open Cabinet</span>
                         <span className="transition-transform group-hover:translate-x-1">→</span>

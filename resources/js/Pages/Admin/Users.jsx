@@ -1,5 +1,5 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, router, useForm } from '@inertiajs/react';
+import { usePage, Head, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import { 
     Users, 
@@ -37,6 +37,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
     const [semesterId, setSemesterId] = useState(filters.semester_id || '');
 
     const { post, processing } = useForm();
+    const { portal } = usePage().props;
 
     // Edit User Modal State
     const [editingUser, setEditingUser] = useState(null);
@@ -240,7 +241,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                             <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                                 Student & User Directory
                             </h2>
-                            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#ff5e36]/10 text-[#ff5e36] border border-[#ff5e36]/20">
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand/10 text-brand border border-brand/20">
                                 {users.total || users.data?.length || 0} Registered
                             </span>
                         </div>
@@ -253,7 +254,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                         <button
                             type="button"
                             onClick={handleSyncEnrollments}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 dark:bg-orange-950/40 dark:hover:bg-orange-900/50 text-[#ff5e36] text-xs font-bold border border-orange-200 dark:border-orange-800 transition shadow-2xs"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 dark:bg-orange-950/40 dark:hover:bg-orange-900/50 text-brand text-xs font-bold border border-orange-200 dark:border-orange-800 transition shadow-2xs"
                         >
                             <RefreshCw className="w-3.5 h-3.5" />
                             <span>Sync Course Enrollments</span>
@@ -268,8 +269,8 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8 space-y-6">
 
                     {/* Filter Card */}
-                    <div className="bg-white dark:bg-[#0c1017] rounded-2xl border border-slate-200/80 dark:border-white/10 p-5 shadow-sm">
-                        <form onSubmit={handleFilter} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                    <div className="bg-white dark:bg-ink rounded-2xl border border-slate-200/80 dark:border-white/10 p-5 shadow-sm">
+                        <form onSubmit={handleFilter} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 [&>*]:min-w-0">
                             <div className="relative lg:col-span-2">
                                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3.5" />
                                 <input
@@ -277,7 +278,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                     placeholder="Search by name, email, student ID, phone..."
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
-                                    className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] transition-all"
+                                    className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all"
                                 />
                             </div>
 
@@ -287,7 +288,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                     setUniversityId(e.target.value);
                                     setSemesterId('');
                                 }}
-                                className="w-full py-2 px-3 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                className="w-full py-2 px-3 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                             >
                                 <option value="">All Universities</option>
                                 {universities.map((uni) => (
@@ -299,7 +300,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                 value={semesterId}
                                 onChange={(e) => setSemesterId(e.target.value)}
                                 disabled={filterSemesters.length === 0}
-                                className="w-full py-2 px-3 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] disabled:opacity-50"
+                                className="w-full py-2 px-3 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand disabled:opacity-50"
                             >
                                 <option value="">All Semesters</option>
                                 {filterSemesters.map((s) => (
@@ -310,7 +311,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                             <select
                                 value={role}
                                 onChange={(e) => setRole(e.target.value)}
-                                className="w-full py-2 px-3 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                className="w-full py-2 px-3 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                             >
                                 <option value="">All Roles</option>
                                 <option value="student">Student</option>
@@ -323,7 +324,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                 <select
                                     value={status}
                                     onChange={(e) => setStatus(e.target.value)}
-                                    className="flex-1 py-2 px-3 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                    className="flex-1 py-2 px-3 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                 >
                                     <option value="">All Statuses</option>
                                     <option value="approved">Approved</option>
@@ -333,7 +334,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
 
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 bg-[#ff5e36] hover:bg-[#e04822] text-white rounded-xl text-xs font-bold shadow-md shadow-[#ff5e36]/20 transition-all"
+                                    className="px-4 py-2 bg-brand hover:bg-brand-dark text-white rounded-xl text-xs font-bold shadow-md shadow-brand/20 transition-all"
                                 >
                                     Filter
                                 </button>
@@ -350,7 +351,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                     </div>
 
                     {/* Users Directory Table */}
-                    <div className="bg-white dark:bg-[#0c1017] rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+                    <div className="bg-white dark:bg-ink rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm overflow-hidden">
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
                                 <thead className="bg-slate-50 dark:bg-white/5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-white/5">
@@ -375,13 +376,13 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                             <tr key={user.id} className="hover:bg-slate-50/60 dark:hover:bg-white/5 transition-colors">
                                                 <td className="px-6 py-4">
                                                     <div className="flex items-start gap-3">
-                                                        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#ff5e36]/20 to-amber-500/20 text-[#ff5e36] font-bold text-xs flex items-center justify-center shrink-0 uppercase border border-[#ff5e36]/30">
+                                                        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand/20 to-amber-500/20 text-brand font-bold text-xs flex items-center justify-center shrink-0 uppercase border border-brand/30">
                                                             {user.initials || user.name?.substring(0, 2) || 'U'}
                                                         </div>
                                                         <div>
                                                             <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                                                                 <span>{user.name}</span>
-                                                                {user.gender && (
+                                                                {!portal.academics && user.gender && (
                                                                     <span className="text-[10px] text-slate-400 font-normal capitalize">
                                                                         ({user.gender})
                                                                     </span>
@@ -512,9 +513,9 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                     <div className="font-semibold text-slate-800 dark:text-slate-200 text-xs">
                                                         {user.semester || user.semester_relation?.name || '—'}
                                                     </div>
-                                                    <span className="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-[#ff5e36]/10 text-[#ff5e36]">
+                                                    {!portal.academics && <span className="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-brand/10 text-brand">
                                                         {user.year || 'Year 1'}
-                                                    </span>
+                                                    </span>}
                                                 </td>
 
                                                 {/* Status */}
@@ -559,7 +560,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 text-slate-700 dark:text-white text-xs font-bold transition shadow-xs"
                                                             title="Edit user profile and academic info"
                                                         >
-                                                            <Edit3 className="w-3.5 h-3.5 text-[#ff5e36]" />
+                                                            <Edit3 className="w-3.5 h-3.5 text-brand" />
                                                             <span>Edit</span>
                                                         </button>
 
@@ -640,7 +641,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                             dangerouslySetInnerHTML={{ __html: link.label }}
                                             className={`px-3 py-1 text-xs rounded-xl transition-all ${
                                                 link.active 
-                                                    ? 'bg-[#ff5e36] text-white font-bold shadow-xs' 
+                                                    ? 'bg-brand text-white font-bold shadow-xs' 
                                                     : link.url 
                                                         ? 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10' 
                                                         : 'text-slate-300 dark:text-slate-600 cursor-not-allowed'
@@ -655,12 +656,12 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                     {/* Edit User Modal */}
                     {editingUser && (
                         <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-                            <div className="bg-white dark:bg-[#0c1017] rounded-3xl border border-slate-200/90 dark:border-white/10 max-w-2xl w-full p-6 sm:p-8 shadow-2xl my-8 relative">
+                            <div className="bg-white dark:bg-ink rounded-3xl border border-slate-200/90 dark:border-white/10 max-w-2xl w-full p-6 sm:p-8 shadow-2xl my-8 relative">
                                 
                                 {/* Modal Header */}
                                 <div className="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-white/5 mb-6">
                                     <div className="flex items-center gap-3">
-                                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#ff5e36] to-amber-500 text-white font-black text-base flex items-center justify-center shadow-md shadow-[#ff5e36]/20 uppercase">
+                                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand to-amber-500 text-white font-black text-base flex items-center justify-center shadow-md shadow-brand/20 uppercase">
                                             {editingUser.initials || editingUser.name?.substring(0, 2) || 'U'}
                                         </div>
                                         <div>
@@ -701,7 +702,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                         <button
                                             type="button"
                                             onClick={() => handleResetPassword(editingUser)}
-                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-[#ff5e36] hover:from-amber-600 hover:to-[#e04822] text-white text-xs font-bold shadow-xs whitespace-nowrap self-start sm:self-auto shrink-0 transition"
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-brand hover:from-amber-600 hover:to-brand-dark text-white text-xs font-bold shadow-xs whitespace-nowrap self-start sm:self-auto shrink-0 transition"
                                         >
                                             <KeyRound className="w-3.5 h-3.5" />
                                             <span>Reset to 11111111</span>
@@ -719,7 +720,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                 required
                                                 value={editData.name}
                                                 onChange={(e) => setEditData({ ...editData, name: e.target.value })}
-                                                className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                                className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                             />
                                             {editErrors.name && <p className="text-xs text-rose-600 mt-1">{editErrors.name}</p>}
                                         </div>
@@ -746,7 +747,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                             <select
                                                 value={editData.role}
                                                 onChange={(e) => setEditData({ ...editData, role: e.target.value })}
-                                                className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                                className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                             >
                                                 <option value="student">Student</option>
                                                 <option value="teacher">Teacher</option>
@@ -762,7 +763,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                             <select
                                                 value={editData.status}
                                                 onChange={(e) => setEditData({ ...editData, status: e.target.value })}
-                                                className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                                className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                             >
                                                 <option value="approved">Approved (Active Access)</option>
                                                 <option value="pending">Pending Review</option>
@@ -774,7 +775,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                     {/* Academic Affiliation (University, Semester, Academic Year, Student ID) */}
                                     <div className="pt-2 border-t border-slate-100 dark:border-white/5 space-y-4">
                                         <h4 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
-                                            <GraduationCap className="w-4 h-4 text-[#ff5e36]" />
+                                            <GraduationCap className="w-4 h-4 text-brand" />
                                             <span>Academic Affiliation & Curriculum Placement</span>
                                         </h4>
 
@@ -786,7 +787,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                 <select
                                                     value={editData.university_id}
                                                     onChange={(e) => handleEditUniversityChange(e.target.value)}
-                                                    className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                                    className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                                 >
                                                     <option value="">No University Selected</option>
                                                     {universities.map((uni) => (
@@ -803,7 +804,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                     <select
                                                         value={editData.semester_id}
                                                         onChange={(e) => handleEditSemesterChange(e.target.value)}
-                                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                                     >
                                                         <option value="">Choose Semester</option>
                                                         {editSemesters.map((s) => (
@@ -824,7 +825,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                 </p>
                                             </div>
 
-                                            <div>
+                                            {!portal.academics && <div>
                                                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                                     Academic Year
                                                 </label>
@@ -839,7 +840,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                     <option value="Year 4">Year 4</option>
                                                     <option value="Postgraduate">Postgraduate</option>
                                                 </select>
-                                            </div>
+                                            </div>}
 
                                             <div>
                                                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
@@ -871,7 +872,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                             />
                                         </div>
 
-                                        <div>
+                                        {!portal.academics && <div>
                                             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                                 Gender
                                             </label>
@@ -883,7 +884,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                 <option value="male">Male</option>
                                                 <option value="female">Female</option>
                                             </select>
-                                        </div>
+                                        </div>}
 
                                         <div className="sm:col-span-2">
                                             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
@@ -921,7 +922,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                             <button
                                                 type="submit"
                                                 disabled={editProcessing}
-                                                className="px-5 py-2 rounded-xl text-xs font-bold bg-[#ff5e36] hover:bg-[#e04822] text-white shadow-md shadow-[#ff5e36]/20 transition"
+                                                className="px-5 py-2 rounded-xl text-xs font-bold bg-brand hover:bg-brand-dark text-white shadow-md shadow-brand/20 transition"
                                             >
                                                 {editProcessing ? 'Saving Changes...' : 'Save User Profile'}
                                             </button>

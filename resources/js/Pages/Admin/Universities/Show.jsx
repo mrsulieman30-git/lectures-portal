@@ -162,7 +162,7 @@ export default function UniversityShow({ university = {} }) {
                                 </h2>
                                 <Link
                                     href={route('admin.universities.edit', university.id)}
-                                    className="text-xs font-semibold text-[#ff5e36] hover:text-[#e04822] bg-[#ff5e36]/10 px-2.5 py-1 rounded-lg transition-colors"
+                                    className="text-xs font-semibold text-brand hover:text-brand-dark bg-brand/10 px-2.5 py-1 rounded-lg transition-colors"
                                 >
                                     Edit Campus
                                 </Link>
@@ -182,7 +182,7 @@ export default function UniversityShow({ university = {} }) {
                         </button>
                         <Link
                             href={route('admin.subjects.create')}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold shadow-md shadow-[#ff5e36]/20 transition-all hover:scale-105 active:scale-95"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/20 transition-all hover:scale-105 active:scale-95"
                         >
                             <Plus className="w-4 h-4" />
                             Add Subject
@@ -198,10 +198,10 @@ export default function UniversityShow({ university = {} }) {
                     
                     {/* Add Semester Drawer / Form */}
                     {showAddSemester && (
-                        <div className="bg-white dark:bg-[#0c1017] rounded-2xl border border-[#ff5e36]/40 p-6 shadow-md ring-2 ring-[#ff5e36]/20">
+                        <div className="bg-white dark:bg-ink rounded-2xl border border-brand/40 p-6 shadow-md ring-2 ring-brand/20">
                             <div className="flex items-center justify-between mb-4">
                                 <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                    <Calendar className="w-4 h-4 text-[#ff5e36]" />
+                                    <Calendar className="w-4 h-4 text-brand" />
                                     Create Academic Semester / Term
                                 </h3>
                                 <button
@@ -224,7 +224,7 @@ export default function UniversityShow({ university = {} }) {
                                         placeholder="e.g. Semester 1, Semester 2, or Fall 2026"
                                         value={semData.name}
                                         onChange={(e) => setSemData('name', e.target.value)}
-                                        className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                        className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     />
                                     {semErrors.name && <p className="text-xs text-rose-600 mt-1">{semErrors.name}</p>}
                                 </div>
@@ -278,7 +278,7 @@ export default function UniversityShow({ university = {} }) {
                                             type="checkbox"
                                             checked={semData.auto_promote}
                                             onChange={(e) => setSemData('auto_promote', e.target.checked)}
-                                            className="mt-0.5 rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                            className="mt-0.5 rounded border-slate-300 text-brand focus:ring-brand"
                                         />
                                         <div>
                                             <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
@@ -298,7 +298,7 @@ export default function UniversityShow({ university = {} }) {
                                             type="checkbox"
                                             checked={semData.is_active}
                                             onChange={(e) => setSemData('is_active', e.target.checked)}
-                                            className="rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                            className="rounded border-slate-300 text-brand focus:ring-brand"
                                         />
                                         <span>Active Term (Visible to students in dropdowns)</span>
                                     </label>
@@ -314,7 +314,7 @@ export default function UniversityShow({ university = {} }) {
                                         <button
                                             type="submit"
                                             disabled={semProcessing}
-                                            className="px-5 py-2 rounded-xl text-xs font-bold bg-[#ff5e36] text-white hover:bg-[#e04822] shadow-sm transition-all"
+                                            className="px-5 py-2 rounded-xl text-xs font-bold bg-brand text-white hover:bg-brand-dark shadow-sm transition-all"
                                         >
                                             Save Semester
                                         </button>
@@ -327,10 +327,10 @@ export default function UniversityShow({ university = {} }) {
                     {/* Edit Semester Modal */}
                     {editingSemester && (
                         <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-                            <div className="bg-white dark:bg-[#0c1017] rounded-3xl border border-slate-200/90 dark:border-white/10 max-w-xl w-full p-6 sm:p-8 shadow-2xl">
+                            <div className="bg-white dark:bg-ink rounded-3xl border border-slate-200/90 dark:border-white/10 max-w-xl w-full p-6 sm:p-8 shadow-2xl">
                                 <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center gap-2.5">
-                                        <div className="w-9 h-9 rounded-xl bg-[#ff5e36]/10 text-[#ff5e36] flex items-center justify-center">
+                                        <div className="w-9 h-9 rounded-xl bg-brand/10 text-brand flex items-center justify-center">
                                             <Edit3 className="w-4 h-4" />
                                         </div>
                                         <div>
@@ -359,7 +359,7 @@ export default function UniversityShow({ university = {} }) {
                                             required
                                             value={editData.name}
                                             onChange={(e) => setEditData({ ...editData, name: e.target.value })}
-                                            className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                            className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                         />
                                         {editErrors.name && <p className="text-xs text-rose-600 mt-1">{editErrors.name}</p>}
                                     </div>
@@ -418,7 +418,7 @@ export default function UniversityShow({ university = {} }) {
                                                 type="checkbox"
                                                 checked={editData.auto_promote}
                                                 onChange={(e) => setEditData({ ...editData, auto_promote: e.target.checked })}
-                                                className="mt-0.5 rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                                className="mt-0.5 rounded border-slate-300 text-brand focus:ring-brand"
                                             />
                                             <div>
                                                 <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
@@ -438,7 +438,7 @@ export default function UniversityShow({ university = {} }) {
                                                 type="checkbox"
                                                 checked={editData.is_active}
                                                 onChange={(e) => setEditData({ ...editData, is_active: e.target.checked })}
-                                                className="rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                                className="rounded border-slate-300 text-brand focus:ring-brand"
                                             />
                                             <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                                                 Active Term (currently active in the academic year)
@@ -457,7 +457,7 @@ export default function UniversityShow({ university = {} }) {
                                         <button
                                             type="submit"
                                             disabled={editProcessing}
-                                            className="px-5 py-2 text-xs font-bold bg-[#ff5e36] hover:bg-[#e04822] text-white rounded-xl shadow-sm transition-all"
+                                            className="px-5 py-2 text-xs font-bold bg-brand hover:bg-brand-dark text-white rounded-xl shadow-sm transition-all"
                                         >
                                             {editProcessing ? 'Saving...' : 'Update Semester'}
                                         </button>
@@ -470,7 +470,7 @@ export default function UniversityShow({ university = {} }) {
                     {/* Semesters & Subjects Cabinet Tree */}
                     <div className="space-y-6">
                         {(university.semesters || []).length === 0 ? (
-                            <div className="bg-white dark:bg-[#0c1017] rounded-2xl border border-slate-200/80 dark:border-white/10 p-10 text-center">
+                            <div className="bg-white dark:bg-ink rounded-2xl border border-slate-200/80 dark:border-white/10 p-10 text-center">
                                 <Calendar className="w-8 h-8 text-slate-400 mx-auto mb-2" />
                                 <h4 className="text-sm font-bold text-slate-800 dark:text-white">No Semesters Defined</h4>
                                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Create a semester to organize your courses and subjects.</p>
@@ -483,10 +483,10 @@ export default function UniversityShow({ university = {} }) {
                             </div>
                         ) : (
                             university.semesters.map((sem) => (
-                                <div key={sem.id} className="bg-white dark:bg-[#0c1017] rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm overflow-hidden">
+                                <div key={sem.id} className="bg-white dark:bg-ink rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm overflow-hidden">
                                     <div className="p-5 bg-slate-50/70 dark:bg-white/5 border-b border-slate-100 dark:border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                                         <div className="flex items-start gap-3">
-                                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff5e36]/10 to-amber-500/10 border border-[#ff5e36]/20 text-[#ff5e36] flex items-center justify-center shrink-0 mt-0.5">
+                                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand/10 to-amber-500/10 border border-brand/20 text-brand flex items-center justify-center shrink-0 mt-0.5">
                                                 <Calendar className="w-5 h-5" />
                                             </div>
                                             <div>
@@ -537,7 +537,7 @@ export default function UniversityShow({ university = {} }) {
 
                                                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                                                     <span className="flex items-center gap-1 font-semibold text-slate-800 dark:text-slate-200">
-                                                        <Users className="w-3.5 h-3.5 text-[#ff5e36]" />
+                                                        <Users className="w-3.5 h-3.5 text-brand" />
                                                         {sem.students_count || 0} Students Enrolled
                                                     </span>
                                                     <span>•</span>
@@ -553,7 +553,7 @@ export default function UniversityShow({ university = {} }) {
                                         <div className="flex items-center gap-2 self-end md:self-center shrink-0">
                                             <button
                                                 onClick={() => handlePromoteSemester(sem)}
-                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-[#ff5e36] hover:from-amber-600 hover:to-[#e04822] text-white text-xs font-bold shadow-sm shadow-orange-500/20 transition-all hover:scale-105 active:scale-95"
+                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-brand hover:from-amber-600 hover:to-brand-dark text-white text-xs font-bold shadow-sm shadow-orange-500/20 transition-all hover:scale-105 active:scale-95"
                                                 title="Promote students in this semester immediately to the next academic term"
                                             >
                                                 <GraduationCap className="w-3.5 h-3.5" />
@@ -586,7 +586,7 @@ export default function UniversityShow({ university = {} }) {
                                                 </p>
                                                 <Link
                                                     href={route('admin.subjects.create')}
-                                                    className="inline-flex items-center gap-1 text-xs font-bold text-[#ff5e36] mt-2 hover:underline"
+                                                    className="inline-flex items-center gap-1 text-xs font-bold text-brand mt-2 hover:underline"
                                                 >
                                                     <Plus className="w-3.5 h-3.5" />
                                                     Add Course Cabinet Here
@@ -598,18 +598,18 @@ export default function UniversityShow({ university = {} }) {
                                                     <Link
                                                         key={subj.id}
                                                         href={route('admin.subjects.show', subj.id)}
-                                                        className="p-4 rounded-xl border border-slate-200/70 dark:border-white/10 hover:border-[#ff5e36]/40 hover:shadow-sm bg-white dark:bg-[#0c1017] transition-all group flex flex-col justify-between"
+                                                        className="p-4 rounded-xl border border-slate-200/70 dark:border-white/10 hover:border-brand/40 hover:shadow-sm bg-white dark:bg-ink transition-all group flex flex-col justify-between"
                                                     >
                                                         <div>
                                                             <div className="flex items-center justify-between gap-2 mb-2">
                                                                 <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300">
                                                                     {subj.code || 'MOD'}
                                                                 </span>
-                                                                <span className="text-xs font-bold text-[#ff5e36] group-hover:translate-x-0.5 transition-transform">
+                                                                <span className="text-xs font-bold text-brand group-hover:translate-x-0.5 transition-transform">
                                                                     Open Cabinet &rarr;
                                                                 </span>
                                                             </div>
-                                                            <h4 className="font-bold text-slate-900 dark:text-white text-sm group-hover:text-[#ff5e36] transition-colors">
+                                                            <h4 className="font-bold text-slate-900 dark:text-white text-sm group-hover:text-brand transition-colors">
                                                                 {subj.title}
                                                             </h4>
                                                         </div>

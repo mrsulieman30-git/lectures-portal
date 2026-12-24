@@ -64,6 +64,7 @@ export default function StudentSubject({
     const { t } = useTranslation();
     const user = usePage().props.auth.user;
     const isFemale = user?.gender === 'female';
+    const { portal } = usePage().props;
 
     // Cumulative Grade Calculation across all assignments in this course
     const cumulativeStats = useMemo(() => {
@@ -234,7 +235,7 @@ export default function StudentSubject({
                         <div 
                             className="absolute inset-0 opacity-95 transition-opacity"
                             style={{
-                                background: `linear-gradient(135deg, ${subjectColor}ee 0%, #0f172a 100%)`
+                                background: portal.academics ? '#115e59' : `linear-gradient(135deg, ${subjectColor}ee 0%, #0f172a 100%)`
                             }}
                         />
                         <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-white/10 blur-3xl pointer-events-none" />
@@ -249,13 +250,13 @@ export default function StudentSubject({
                             <div className="space-y-3 max-w-2xl">
                                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-md border border-white/20 text-white shadow-sm">
                                     <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
-                                    <span>Interactive 3D Course Cabinet</span>
+                                    <span>{portal.academics ? 'Course' : 'Interactive 3D Course Cabinet'}</span>
                                 </div>
                                 <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-display tracking-tight">
                                     {subject.title}
                                 </h1>
                                 <p className="text-sm text-white/80 leading-relaxed font-sans">
-                                    {subject.description || 'Welcome to this interactive course cabinet. Explore verified slides, documents, syllabus notes, and active assignments with 3D interactions.'}
+                                    {subject.description || (portal.academics ? 'Lessons, files and assignments for this course.' : 'Welcome to this interactive course cabinet. Explore verified slides, documents, syllabus notes, and active assignments with 3D interactions.')}
                                 </p>
                                 <div className="flex flex-wrap items-center gap-3 pt-1">
                                     <span className="px-3 py-1 rounded-xl bg-black/25 backdrop-blur-md text-xs font-mono border border-white/10">
@@ -371,7 +372,7 @@ export default function StudentSubject({
                                                     {doc.file_type || 'DOC'}
                                                 </div>
                                                 <div className="min-w-0">
-                                                    <h4 className="font-bold text-slate-900 dark:text-white text-sm group-hover:text-[#FF5E36] transition-colors font-display truncate">{doc.title}</h4>
+                                                    <h4 className="font-bold text-slate-900 dark:text-white text-sm group-hover:text-brand transition-colors font-display truncate">{doc.title}</h4>
                                                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">{doc.description}</p>
                                                     <div className="flex items-center gap-3 text-[11px] text-slate-400 mt-1.5 font-mono">
                                                         <span>{formatBytes(doc.file_size)}</span>
@@ -396,7 +397,7 @@ export default function StudentSubject({
                                                     className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm transition-all hover:scale-105 active:scale-95 ${
                                                         isFemale
                                                             ? 'bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-rose-500/25 hover:brightness-105'
-                                                            : 'bg-[#ff5e36] text-white hover:bg-[#e04822] shadow-[#ff5e36]/30'
+                                                            : 'bg-brand text-white hover:bg-brand-dark shadow-brand/30'
                                                     }`}
                                                 >
                                                     <Eye className="w-3.5 h-3.5" />
@@ -427,7 +428,7 @@ export default function StudentSubject({
                     <div className="liquid-glass rounded-3xl border border-white/60 dark:border-white/10 shadow-glass overflow-hidden">
                         <div className="p-6 border-b border-slate-100/80 dark:border-white/10 bg-white/40 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 text-[#FF5E36] flex items-center justify-center shadow-inner">
+                                <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 text-brand flex items-center justify-center shadow-inner">
                                     <Clock className="w-5 h-5" />
                                 </div>
                                 <div>
@@ -444,7 +445,7 @@ export default function StudentSubject({
                                     onClick={() => setShowCumulativeBreakdown(true)}
                                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200/80 dark:border-white/10 shadow-xs transition-all hover:scale-105 active:scale-95"
                                 >
-                                    <BarChart3 className="w-3.5 h-3.5 text-[#FF5E36]" />
+                                    <BarChart3 className="w-3.5 h-3.5 text-brand" />
                                     <span>Detailed Grade Transcript</span>
                                 </button>
                             )}
@@ -580,7 +581,7 @@ export default function StudentSubject({
                                             <div className="space-y-1.5 flex-1 min-w-0">
                                                 <div className="flex items-center gap-2">
                                                     <h4 className="font-bold text-slate-900 dark:text-white text-base font-display">{assign.title}</h4>
-                                                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/60 text-[#FF5E36] dark:text-[#ff7a54]">
+                                                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/60 text-brand dark:text-brand-light">
                                                         {assign.max_grade} {t('pts')}
                                                     </span>
                                                 </div>
@@ -596,7 +597,7 @@ export default function StudentSubject({
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setExpandedAssignDesc(prev => ({ ...prev, [assign.id]: !prev[assign.id] }))}
-                                                                className="text-xs font-bold text-[#FF5E36] hover:underline mt-1 inline-block"
+                                                                className="text-xs font-bold text-brand hover:underline mt-1 inline-block"
                                                             >
                                                                 {expandedAssignDesc[assign.id] ? t('showLess', 'Show less') : t('readMore', 'Read instructions...')}
                                                             </button>
@@ -610,7 +611,7 @@ export default function StudentSubject({
                                                             href={assign.attachment_url || `/assignments/${assign.id}/attachment`}
                                                             target="_blank"
                                                             rel="noreferrer"
-                                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#ff5e36] hover:bg-orange-100 text-xs font-semibold border border-orange-200 dark:border-orange-900/60 transition-colors"
+                                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-brand hover:bg-orange-100 text-xs font-semibold border border-orange-200 dark:border-orange-900/60 transition-colors"
                                                         >
                                                             <Paperclip className="w-3.5 h-3.5" />
                                                             <span>{t('downloadMaterial', 'Assignment Document / Reference Sheet')}</span>
@@ -619,7 +620,7 @@ export default function StudentSubject({
                                                 )}
                                                 <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 pt-1">
                                                     <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 font-medium">
-                                                        <Clock className="w-3.5 h-3.5 text-[#FF5E36]" />
+                                                        <Clock className="w-3.5 h-3.5 text-brand" />
                                                         {t('deadline')}: {new Date(assign.deadline).toLocaleString()}
                                                     </span>
                                                     <CountdownTimer deadline={assign.deadline} allowLate={assign.allow_late} />
@@ -648,9 +649,9 @@ export default function StudentSubject({
                                                                     href={submission.file_url || `/submissions/${submission.id}/file`}
                                                                     target="_blank"
                                                                     rel="noreferrer"
-                                                                    className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 hover:text-[#ff5e36] dark:text-slate-400 hover:underline pt-0.5"
+                                                                    className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 hover:text-brand dark:text-slate-400 hover:underline pt-0.5"
                                                                 >
-                                                                    <Paperclip className="w-3 h-3 text-[#ff5e36]" />
+                                                                    <Paperclip className="w-3 h-3 text-brand" />
                                                                     <span className="truncate max-w-[140px]">{submission.file_name || 'My Uploaded Work'}</span>
                                                                     <ExternalLink className="w-3 h-3 text-slate-400" />
                                                                 </a>
@@ -668,9 +669,9 @@ export default function StudentSubject({
                                                                     href={submission.file_url || `/submissions/${submission.id}/file`}
                                                                     target="_blank"
                                                                     rel="noreferrer"
-                                                                    className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 hover:text-[#ff5e36] dark:text-slate-400 hover:underline pt-0.5"
+                                                                    className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 hover:text-brand dark:text-slate-400 hover:underline pt-0.5"
                                                                 >
-                                                                    <Paperclip className="w-3 h-3 text-[#ff5e36]" />
+                                                                    <Paperclip className="w-3 h-3 text-brand" />
                                                                     <span className="truncate max-w-[140px]">{submission.file_name || 'My Uploaded Work'}</span>
                                                                     <ExternalLink className="w-3 h-3 text-slate-400" />
                                                                 </a>
@@ -690,7 +691,7 @@ export default function StudentSubject({
                                                                 ? 'bg-amber-600 hover:bg-amber-500 shadow-amber-600/20'
                                                                 : isFemale
                                                                 ? 'bg-gradient-to-r from-rose-500 to-pink-500 hover:brightness-105 shadow-rose-500/20'
-                                                                : 'bg-gradient-to-r from-[#FF5E36] to-[#FF416C] hover:brightness-105 shadow-[#FF5E36]/20'
+                                                                : 'bg-gradient-to-r from-brand to-brand-two hover:brightness-105 shadow-brand/20'
                                                         }`}
                                                     >
                                                         <Upload className="w-3.5 h-3.5" />
@@ -711,8 +712,8 @@ export default function StudentSubject({
             {/* Turn In Assignment Modal with Direct Mobile Camera Capture */}
             {submittingAssignment && (
                 <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-4">
-                    <div className="liquid-glass rounded-3xl border border-white/60 dark:border-white/10 max-w-lg w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden bg-white/95 dark:bg-[#121622]/95 max-h-[92vh] overflow-y-auto">
-                        <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[#ff5e36]/15 blur-2xl pointer-events-none" />
+                    <div className="liquid-glass rounded-3xl border border-white/60 dark:border-white/10 max-w-lg w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden bg-white/95 dark:bg-night-800/95 max-h-[92vh] overflow-y-auto">
+                        <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-brand/15 blur-2xl pointer-events-none" />
                         
                         <div className="flex items-center justify-between mb-4">
                             <div>
@@ -741,7 +742,7 @@ export default function StudentSubject({
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                     {/* Direct Mobile Camera Capture Button */}
-                                    <label className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border-2 border-dashed border-[#ff5e36]/50 bg-[#ff5e36]/5 hover:bg-[#ff5e36]/10 text-[#ff5e36] cursor-pointer transition-all hover:scale-[1.02] active:scale-95 text-center">
+                                    <label className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border-2 border-dashed border-brand/50 bg-brand/5 hover:bg-brand/10 text-brand cursor-pointer transition-all hover:scale-[1.02] active:scale-95 text-center">
                                         <Camera className="w-6 h-6" />
                                         <div>
                                             <span className="text-xs font-bold block">Snap with Camera</span>
@@ -817,7 +818,7 @@ export default function StudentSubject({
                                         const box = e.target;
                                         requestAnimationFrame(() => box.setSelectionRange(a + 4, a + 4));
                                     }}
-                                    className={`w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-[#ff5e36]/30 focus:border-[#ff5e36] text-slate-800 dark:text-white transition-all ${isCode ? 'font-mono' : ''}`}
+                                    className={`w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-brand/30 focus:border-brand text-slate-800 dark:text-white transition-all ${isCode ? 'font-mono' : ''}`}
                                 />
                             </div>
 
@@ -835,7 +836,7 @@ export default function StudentSubject({
                                 <button
                                     type="submit"
                                     disabled={processing || (!data.files.length && !data.text_content.trim())}
-                                    className="px-5 py-2.5 text-xs font-bold bg-gradient-to-r from-[#ff5e36] to-[#ff416c] text-white rounded-xl shadow-md shadow-[#ff5e36]/25 hover:brightness-105 active:scale-95 transition-all disabled:opacity-50"
+                                    className="px-5 py-2.5 text-xs font-bold bg-gradient-to-r from-brand to-brand-two text-white rounded-xl shadow-md shadow-brand/25 hover:brightness-105 active:scale-95 transition-all disabled:opacity-50"
                                 >
                                     {processing ? 'Submitting...' : t('submitWork')}
                                 </button>
@@ -851,7 +852,7 @@ export default function StudentSubject({
                         <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-white/10">
                             <div>
                                 <div className="flex items-center gap-2 mb-1">
-                                    <span className="text-xs font-bold uppercase text-[#FF5E36] bg-orange-50 dark:bg-orange-950/40 px-2 py-0.5 rounded-lg border border-orange-200 dark:border-orange-900/60 font-mono">
+                                    <span className="text-xs font-bold uppercase text-brand bg-orange-50 dark:bg-orange-950/40 px-2 py-0.5 rounded-lg border border-orange-200 dark:border-orange-900/60 font-mono">
                                         {subject.code || 'COURSE'}
                                     </span>
                                     <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display">
@@ -874,7 +875,7 @@ export default function StudentSubject({
                         {/* Cumulative Banner inside Modal */}
                         <div className="p-5 rounded-2xl bg-gradient-to-r from-orange-500/10 via-amber-500/5 to-transparent border border-orange-200/80 dark:border-orange-900/40 flex flex-wrap items-center justify-between gap-4">
                             <div>
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF5E36] block">
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-brand block">
                                     Cumulative Performance
                                 </span>
                                 <div className="text-3xl font-black text-slate-900 dark:text-white font-display flex items-baseline gap-2 mt-0.5">

@@ -1,6 +1,10 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
 
+// Colours backed by CSS variables (resources/css/tokens.css).
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+const scale = (name) => Object.fromEntries([50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((step) => [step, v(`${name}-${step}`)]));
+
 /** @type {import('tailwindcss').Config} */
 export default {
     darkMode: 'class',
@@ -17,7 +21,16 @@ export default {
                 sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
                 display: ['"Outfit"', ...defaultTheme.fontFamily.sans],
             },
+            textColor: {
+                brand: v('brand-text'),
+            },
             colors: {
+                slate: scale('slate'),
+                orange: scale('orange'),
+                indigo: scale('indigo'), purple: scale('purple'), violet: scale('violet'), fuchsia: scale('fuchsia'), pink: scale('pink'),
+                brand: { DEFAULT: v('brand'), dark: v('brand-dark'), two: v('brand-two'), light: v('brand-light') },
+                ink: v('ink'),
+                night: { 600: v('night-600'), 700: v('night-700'), 800: v('night-800'), 950: v('night-950') },
                 primary: {
                     50: '#fff5f0',
                     100: '#ffe8dd',

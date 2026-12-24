@@ -8,6 +8,7 @@ import { createRoot } from 'react-dom/client';
 import { LanguageProvider } from '@/Context/LanguageContext';
 import { ThemeProvider } from '@/Context/ThemeContext';
 import PwaPrompt from '@/Components/PwaPrompt';
+import { PageLoader } from '@/Uob/ui';
 
 let appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -31,17 +32,18 @@ createInertiaApp({
         const root = createRoot(el);
         const { portal } = props.initialPage.props;
         if (portal?.academics) appName = portal.name;
+        document.getElementById('boot')?.remove();
 
         root.render(
             <ThemeProvider>
                 <LanguageProvider>
                     <App {...props} />
-                    <PwaPrompt portal={portal} />
+                    {portal?.academics ? <PageLoader /> : <PwaPrompt />}
                 </LanguageProvider>
             </ThemeProvider>
         );
     },
     progress: {
-        color: '#FF5E36',
+        color: document.documentElement.classList.contains('uob') ? '#0d9488' : '#FF5E36',
     },
 });

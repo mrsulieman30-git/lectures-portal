@@ -57,7 +57,7 @@ export default function GuestLayout({ children }) {
                         href="https://medblog.seeha.tech" 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="text-[#ff5e36] hover:text-[#ff7a54] underline font-semibold transition"
+                        className="text-brand hover:text-brand-light underline font-semibold transition"
                     >
                         Dr. Mohammad Sulieman CV &amp; Medical Blog
                     </a>

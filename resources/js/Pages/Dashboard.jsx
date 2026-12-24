@@ -31,21 +31,22 @@ export default function Dashboard({
     const user = auth.user;
     const { t } = useTranslation();
     const isFemale = user?.gender === 'female';
+    const { portal } = usePage().props;
 
     return (
         <AuthenticatedLayout
             header={
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs font-semibold text-[#FF5E36] dark:text-[#ff7a54] mb-2 border border-orange-200 dark:border-orange-900/50">
-                            <Sparkles className="w-3.5 h-3.5 text-[#FF5E36] animate-pulse" />
-                            <span>Academic Cabinet OS Active</span>
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs font-semibold text-brand dark:text-brand-light mb-2 border border-orange-200 dark:border-orange-900/50">
+                            <Sparkles className="w-3.5 h-3.5 text-brand animate-pulse" />
+                            <span>{portal.academics ? 'Batch 7' : 'Academic Cabinet OS Active'}</span>
                         </div>
                         <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
                             {t('welcomeBack')}, <span className={`text-transparent bg-clip-text ${
                                 isFemale 
-                                    ? 'bg-gradient-to-r from-rose-500 via-pink-500 to-[#FF5E36]'
-                                    : 'bg-gradient-to-r from-[#FF5E36] via-[#FF416C] to-amber-500'
+                                    ? 'bg-gradient-to-r from-rose-500 via-pink-500 to-brand'
+                                    : 'bg-gradient-to-r from-brand via-brand-two to-amber-500'
                             }`}>{user.name}</span>
                         </h2>
                         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5 font-medium">
@@ -59,9 +60,9 @@ export default function Dashboard({
 
                     <Link
                         href={route('library.index')}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl liquid-pill hover:bg-white dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#FF5E36] transition-all shadow-xs group"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl liquid-pill hover:bg-white dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-brand transition-all shadow-xs group"
                     >
-                        <BookMarked className="w-4 h-4 text-[#FF5E36] group-hover:scale-110 transition-transform" />
+                        <BookMarked className="w-4 h-4 text-brand group-hover:scale-110 transition-transform" />
                         <span>{t('universalLibrary', 'Universal Library')}</span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </Link>
@@ -83,12 +84,12 @@ export default function Dashboard({
                         >
                             <div className="translate-z-20">
                                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">{t('enrolledCourses')}</span>
-                                <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1 font-display group-hover:text-[#FF5E36] transition-colors">
+                                <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1 font-display group-hover:text-brand transition-colors">
                                     {enrolledSubjects.length}
                                 </div>
-                                <span className="text-[11px] font-medium text-[#FF5E36] dark:text-[#ff7a54] mt-0.5 block">Active Curriculums</span>
+                                <span className="text-[11px] font-medium text-brand dark:text-brand-light mt-0.5 block">Active Curriculums</span>
                             </div>
-                            <div className="w-14 h-14 rounded-2xl bg-orange-50/80 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/60 text-[#FF5E36] flex items-center justify-center font-bold shadow-md shadow-orange-500/10 translate-z-30 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                            <div className="w-14 h-14 rounded-2xl bg-orange-50/80 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/60 text-brand flex items-center justify-center font-bold shadow-md shadow-orange-500/10 translate-z-30 group-hover:scale-110 group-hover:rotate-6 transition-transform">
                                 <BookOpen className="w-7 h-7" />
                             </div>
                         </TiltCard3D>
@@ -182,7 +183,7 @@ export default function Dashboard({
                                             className="p-4 rounded-2xl border border-slate-100 dark:border-white/5 bg-white/70 dark:bg-slate-800/60 hover:bg-white dark:hover:bg-slate-800 transition-all flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 group"
                                         >
                                             <div>
-                                                <div className="font-bold text-slate-900 dark:text-white text-sm group-hover:text-[#FF5E36] transition-colors">
+                                                <div className="font-bold text-slate-900 dark:text-white text-sm group-hover:text-brand transition-colors">
                                                     {assign.title}
                                                 </div>
                                                 <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
@@ -200,7 +201,7 @@ export default function Dashboard({
                                                 className={`px-4 py-2 rounded-xl text-white text-xs font-bold shadow-xs shrink-0 text-center transition-all active:scale-95 ${
                                                     isFemale
                                                         ? 'bg-gradient-to-r from-rose-500 to-pink-500 hover:brightness-105'
-                                                        : 'bg-gradient-to-r from-[#FF5E36] to-[#FF416C] hover:brightness-105'
+                                                        : 'bg-gradient-to-r from-brand to-brand-two hover:brightness-105'
                                                 }`}
                                             >
                                                 <span>{t('submit')}</span> &rarr;

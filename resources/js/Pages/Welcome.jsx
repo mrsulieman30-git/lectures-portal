@@ -94,7 +94,7 @@ export default function Welcome({ status, info, canResetPassword = true, deviceB
             <Head title={`Sign In — ${portal.name}`} />
 
             {/* Glowing Ambient Background Orbs */}
-            <div className="fixed top-0 -left-32 w-96 h-96 bg-[#ff5e36]/15 dark:bg-[#ff5e36]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse" />
+            <div className="fixed top-0 -left-32 w-96 h-96 bg-brand/15 dark:bg-brand/10 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse" />
             <div className="fixed top-1/3 -right-32 w-96 h-96 bg-amber-500/10 dark:bg-amber-600/10 rounded-full blur-3xl pointer-events-none -z-10" />
             <div className="fixed -bottom-32 left-1/3 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-950/20 rounded-full blur-3xl pointer-events-none -z-10" />
 
@@ -109,7 +109,7 @@ export default function Welcome({ status, info, canResetPassword = true, deviceB
                     <div className="flex h-16 sm:h-20 items-center justify-between">
                         {/* Brand Logo & Academic Credentials */}
                         <div className="flex items-center gap-3">
-                            <div className="relative flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#ff5e36] to-amber-500 text-white shadow-lg shadow-[#ff5e36]/30">
+                            <div className="relative flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-brand to-amber-500 text-white shadow-lg shadow-brand/30">
                                 <Microscope className="w-5 h-5 sm:w-6 sm:h-6" />
                             </div>
                             <div>

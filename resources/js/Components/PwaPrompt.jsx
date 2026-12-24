@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Download, X, Smartphone, Share2, PlusSquare, Sparkles, CheckCircle, MoreVertical } from 'lucide-react';
 
-export default function PwaPrompt({ portal }) {
+export default function PwaPrompt() {
     const [deferredPrompt, setDeferredPrompt] = useState(null);
     const [showPrompt, setShowPrompt] = useState(false);
     const [isIos, setIsIos] = useState(false);
@@ -100,7 +100,7 @@ export default function PwaPrompt({ portal }) {
                     <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
                             <h4 className="text-xs sm:text-sm font-bold tracking-tight text-slate-900 dark:text-white truncate">
-                                {portal?.academics ? 'Install the Batch 7 app' : 'Install Dr. Sulieman Portal App'}
+                                Install Dr. Sulieman Portal App
                             </h4>
                             <button
                                 onClick={handleDismiss}
@@ -111,7 +111,7 @@ export default function PwaPrompt({ portal }) {
                             </button>
                         </div>
                         <p className="mt-0.5 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-snug">
-                            {portal?.academics ? 'Open your lessons and assignments from your home screen.' : 'Instant access to hematology lectures & offline course cabinets on your home screen.'}
+                            Instant access to hematology lectures & offline course cabinets on your home screen.
                         </p>
 
                         {/* Manual Guide Expand */}

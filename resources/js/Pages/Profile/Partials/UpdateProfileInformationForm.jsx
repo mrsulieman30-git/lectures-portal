@@ -13,6 +13,7 @@ export default function UpdateProfileInformation({
     className = '',
 }) {
     const user = usePage().props.auth.user;
+    const { portal } = usePage().props;
     const fileInputRef = useRef(null);
 
     const [previewUrl, setPreviewUrl] = useState(null);
@@ -111,14 +112,14 @@ export default function UpdateProfileInformation({
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                    Update your account's profile photo, details, and gender personalization.
+                    {portal.academics ? 'Update your photo and details.' : "Update your account's profile photo, details, and gender personalization."}
                 </p>
             </header>
 
             {/* Profile Picture Upload Card */}
             <div className="mt-6 p-5 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row items-center sm:items-start gap-5">
                 <div className="relative group shrink-0">
-                    <div className="w-24 h-24 rounded-2xl overflow-hidden ring-4 ring-white dark:ring-slate-900 shadow-md bg-gradient-to-tr from-[#ff5e36] to-[#ff416c] flex items-center justify-center text-white text-3xl font-extrabold select-none">
+                    <div className="w-24 h-24 rounded-2xl overflow-hidden ring-4 ring-white dark:ring-slate-900 shadow-md bg-gradient-to-tr from-brand to-brand-two flex items-center justify-center text-white text-3xl font-extrabold select-none">
                         {(previewUrl || user.avatar_url) && !imgLoadError ? (
                             <img
                                 src={previewUrl || user.avatar_url}
@@ -130,7 +131,7 @@ export default function UpdateProfileInformation({
                             <div className={`w-full h-full flex items-center justify-center text-white ${
                                 isFemale && user.role !== 'admin'
                                     ? 'bg-gradient-to-tr from-rose-500 to-pink-500'
-                                    : 'bg-gradient-to-tr from-[#ff5e36] to-[#ff416c]'
+                                    : 'bg-gradient-to-tr from-brand to-brand-two'
                             }`}>
                                 {user.name.charAt(0).toUpperCase()}
                             </div>
@@ -171,7 +172,7 @@ export default function UpdateProfileInformation({
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
                             disabled={avatarProcessing}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#ff5e36] to-[#e04822] shadow-sm shadow-[#ff5e36]/30 hover:opacity-95 active:scale-95 transition-all disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand to-brand-dark shadow-sm shadow-brand/30 hover:opacity-95 active:scale-95 transition-all disabled:opacity-50"
                         >
                             <Upload className="w-3.5 h-3.5" />
                             <span>{avatarProcessing ? 'Uploading...' : 'Upload Photo'}</span>
@@ -263,7 +264,7 @@ export default function UpdateProfileInformation({
                 </div>
 
                 {/* Gender Personalization */}
-                <div>
+                {!portal.academics && <div>
                     <InputLabel value="Gender & Theme Accent" />
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 mb-2.5">
                         Select your gender to customize lecture preview tabs and status highlights.
@@ -275,12 +276,12 @@ export default function UpdateProfileInformation({
                             onClick={() => setData('gender', 'male')}
                             className={`p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all ${
                                 data.gender === 'male'
-                                    ? 'bg-orange-50 dark:bg-orange-950/40 border-[#ff5e36] ring-2 ring-[#ff5e36]/30 shadow-sm'
+                                    ? 'bg-orange-50 dark:bg-orange-950/40 border-brand ring-2 ring-brand/30 shadow-sm'
                                     : 'bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-slate-300'
                             }`}
                         >
                             <div className="flex items-center gap-3">
-                                <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#ff5e36] to-[#ff9900] text-white flex items-center justify-center font-bold text-xs shadow-sm shadow-[#ff5e36]/30">
+                                <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand to-[#ff9900] text-white flex items-center justify-center font-bold text-xs shadow-sm shadow-brand/30">
                                     M
                                 </span>
                                 <div>
@@ -289,7 +290,7 @@ export default function UpdateProfileInformation({
                                 </div>
                             </div>
                             {data.gender === 'male' && (
-                                <span className="w-2.5 h-2.5 rounded-full bg-[#ff5e36]" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-brand" />
                             )}
                         </button>
 
@@ -318,7 +319,7 @@ export default function UpdateProfileInformation({
                     </div>
 
                     <InputError className="mt-2" message={errors.gender} />
-                </div>
+                </div>}
 
                 {mustVerifyEmail && user.email_verified_at === null && (
                     <div>

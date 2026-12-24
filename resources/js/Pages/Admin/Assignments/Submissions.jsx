@@ -270,7 +270,7 @@ export default function SubmissionsIndex({
                             onClick={openEditAssignment}
                             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-white/10 shadow-xs transition-all hover:scale-105 active:scale-95"
                         >
-                            <Edit3 className="w-3.5 h-3.5 text-[#ff5e36]" />
+                            <Edit3 className="w-3.5 h-3.5 text-brand" />
                             <span>Edit Assignment & Deadline</span>
                         </button>
 
@@ -281,7 +281,7 @@ export default function SubmissionsIndex({
                                 rel="noreferrer"
                                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-white/10 transition-colors"
                             >
-                                <Paperclip className="w-3.5 h-3.5 text-[#ff5e36]" />
+                                <Paperclip className="w-3.5 h-3.5 text-brand" />
                                 <span>Assignment Brief</span>
                             </a>
                         )}
@@ -310,7 +310,7 @@ export default function SubmissionsIndex({
                             className="w-full p-4 sm:px-6 flex items-center justify-between text-left hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors"
                         >
                             <div className="flex items-center gap-2.5">
-                                <FileText className="w-4 h-4 text-[#ff5e36]" />
+                                <FileText className="w-4 h-4 text-brand" />
                                 <span className="font-bold text-slate-900 dark:text-white text-sm">
                                     Assignment Prompt & Grading Criteria
                                 </span>
@@ -362,7 +362,7 @@ export default function SubmissionsIndex({
                                     onClick={() => setActiveTab('submissions')}
                                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                                         activeTab === 'submissions'
-                                            ? 'bg-[#ff5e36] text-white shadow-md shadow-[#ff5e36]/20'
+                                            ? 'bg-brand text-white shadow-md shadow-brand/20'
                                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
                                     }`}
                                 >
@@ -373,7 +373,7 @@ export default function SubmissionsIndex({
                                     onClick={() => setActiveTab('missing')}
                                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                                         activeTab === 'missing'
-                                            ? 'bg-[#ff5e36] text-white shadow-md shadow-[#ff5e36]/20'
+                                            ? 'bg-brand text-white shadow-md shadow-brand/20'
                                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
                                     }`}
                                 >
@@ -392,7 +392,7 @@ export default function SubmissionsIndex({
                                             placeholder="Search student..."
                                             value={searchQuery}
                                             onChange={(e) => setSearchQuery(e.target.value)}
-                                            className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 outline-none w-44 sm:w-56"
+                                            className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 outline-none w-44 sm:w-56"
                                         />
                                     </div>
 
@@ -440,7 +440,7 @@ export default function SubmissionsIndex({
                             <>
                                 {allSubmissions.length === 0 ? (
                                     <div className="p-16 text-center space-y-3">
-                                        <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-[#ff5e36] flex items-center justify-center mx-auto">
+                                        <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-brand flex items-center justify-center mx-auto">
                                             <FileText className="w-6 h-6" />
                                         </div>
                                         <h4 className="text-base font-bold text-slate-800 dark:text-white font-display">
@@ -536,7 +536,7 @@ export default function SubmissionsIndex({
                                                                             <p className="text-xs text-slate-700 dark:text-slate-300 line-clamp-2 leading-relaxed italic">
                                                                                 "{sub.text_content}"
                                                                             </p>
-                                                                            <span className="text-[10px] text-[#ff5e36] font-semibold group-hover:underline block mt-0.5">
+                                                                            <span className="text-[10px] text-brand font-semibold group-hover:underline block mt-0.5">
                                                                                 Read full submission &rarr;
                                                                             </span>
                                                                         </div>
@@ -644,7 +644,7 @@ export default function SubmissionsIndex({
                                                                     <button
                                                                         type="button"
                                                                         onClick={() => openGrading(sub)}
-                                                                        className="px-3.5 py-1.5 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold shadow-sm shadow-[#ff5e36]/25 transition-all hover:scale-105 active:scale-95"
+                                                                        className="px-3.5 py-1.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-sm shadow-brand/25 transition-all hover:scale-105 active:scale-95"
                                                                     >
                                                                         {sub.status === 'graded' ? 'Edit Score' : 'Review & Grade'}
                                                                     </button>
@@ -812,7 +812,7 @@ export default function SubmissionsIndex({
                                         <button
                                             type="button"
                                             onClick={() => copyStudentText(gradingSubmission.text_content)}
-                                            className="inline-flex items-center gap-1 text-[11px] text-[#ff5e36] hover:underline"
+                                            className="inline-flex items-center gap-1 text-[11px] text-brand hover:underline"
                                         >
                                             {copiedText ? (
                                                 <>
@@ -892,7 +892,7 @@ export default function SubmissionsIndex({
                                     value={data.grade}
                                     onChange={(e) => setData('grade', e.target.value)}
                                     placeholder={`Enter score out of ${assignment.max_grade}`}
-                                    className="w-full px-4 py-2.5 text-lg font-bold border border-slate-200 dark:border-white/10 rounded-2xl bg-white/70 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none"
+                                    className="w-full px-4 py-2.5 text-lg font-bold border border-slate-200 dark:border-white/10 rounded-2xl bg-white/70 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                 />
                             </div>
 
@@ -923,7 +923,7 @@ export default function SubmissionsIndex({
                                     placeholder="Provide constructive feedback for the student..."
                                     value={data.feedback}
                                     onChange={(e) => setData('feedback', e.target.value)}
-                                    className="w-full px-3.5 py-2.5 text-xs border border-slate-200 dark:border-white/10 rounded-2xl bg-white/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none leading-relaxed"
+                                    className="w-full px-3.5 py-2.5 text-xs border border-slate-200 dark:border-white/10 rounded-2xl bg-white/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none leading-relaxed"
                                 />
                             </div>
 
@@ -952,7 +952,7 @@ export default function SubmissionsIndex({
                                 <button
                                     type="submit"
                                     disabled={processing}
-                                    className="px-6 py-2.5 text-xs font-bold bg-[#ff5e36] hover:bg-[#e04822] text-white rounded-xl shadow-md shadow-[#ff5e36]/25 hover:scale-105 active:scale-95 transition-all"
+                                    className="px-6 py-2.5 text-xs font-bold bg-brand hover:bg-brand-dark text-white rounded-xl shadow-md shadow-brand/25 hover:scale-105 active:scale-95 transition-all"
                                 >
                                     {processing ? 'Publishing...' : 'Publish Grade & Notify Student'}
                                 </button>
@@ -1027,7 +1027,7 @@ export default function SubmissionsIndex({
                                         download={previewFile.file_name || 'submission'}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#ff5e36] text-white text-xs font-bold shadow-md shadow-[#ff5e36]/25"
+                                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold shadow-md shadow-brand/25"
                                     >
                                         <Download className="w-4 h-4" />
                                         <span>Download File to View</span>
@@ -1070,7 +1070,7 @@ export default function SubmissionsIndex({
                                     required
                                     value={editData.title}
                                     onChange={(e) => setEditData('title', e.target.value)}
-                                    className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none"
+                                    className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                 />
                                 {editErrors.title && <p className="text-xs text-rose-600 mt-1">{editErrors.title}</p>}
                             </div>
@@ -1124,7 +1124,7 @@ export default function SubmissionsIndex({
                                         required
                                         value={editData.deadline}
                                         onChange={(e) => setEditData('deadline', e.target.value)}
-                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none"
+                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                     />
                                     {editErrors.deadline && <p className="text-xs text-rose-600">{editErrors.deadline}</p>}
                                 </div>
@@ -1140,7 +1140,7 @@ export default function SubmissionsIndex({
                                         max="1000"
                                         value={editData.max_grade}
                                         onChange={(e) => setEditData('max_grade', e.target.value)}
-                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none"
+                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                     />
                                     {editErrors.max_grade && <p className="text-xs text-rose-600">{editErrors.max_grade}</p>}
                                 </div>
@@ -1159,7 +1159,7 @@ export default function SubmissionsIndex({
                                 <input
                                     type="file"
                                     onChange={(e) => setEditData('attachment', e.target.files[0] || null)}
-                                    className="w-full text-xs text-slate-600 dark:text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#ff5e36]/10 file:text-[#ff5e36] hover:file:bg-[#ff5e36]/20 cursor-pointer"
+                                    className="w-full text-xs text-slate-600 dark:text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand/10 file:text-brand hover:file:bg-brand/20 cursor-pointer"
                                 />
                             </div>
 
@@ -1173,7 +1173,7 @@ export default function SubmissionsIndex({
                                     placeholder="e.g. Diagnostic Accuracy (40pts), Morphology Description (30pts), Citations (30pts)"
                                     value={editData.rubric}
                                     onChange={(e) => setEditData('rubric', e.target.value)}
-                                    className="w-full px-3.5 py-2 text-xs font-mono border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none"
+                                    className="w-full px-3.5 py-2 text-xs font-mono border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                 />
                             </div>
 
@@ -1184,7 +1184,7 @@ export default function SubmissionsIndex({
                                         type="checkbox"
                                         checked={editData.allow_late}
                                         onChange={(e) => setEditData('allow_late', e.target.checked)}
-                                        className="rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <span>Allow Late Submissions</span>
                                 </label>
@@ -1194,7 +1194,7 @@ export default function SubmissionsIndex({
                                         type="checkbox"
                                         checked={editData.allow_resubmit}
                                         onChange={(e) => setEditData('allow_resubmit', e.target.checked)}
-                                        className="rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <span>Allow Resubmissions</span>
                                 </label>
@@ -1211,7 +1211,7 @@ export default function SubmissionsIndex({
                                 <button
                                     type="submit"
                                     disabled={editProcessing}
-                                    className="px-6 py-2.5 text-xs font-bold bg-[#ff5e36] hover:bg-[#e04822] text-white rounded-xl shadow-md shadow-[#ff5e36]/25 hover:scale-105 active:scale-95 transition-all"
+                                    className="px-6 py-2.5 text-xs font-bold bg-brand hover:bg-brand-dark text-white rounded-xl shadow-md shadow-brand/25 hover:scale-105 active:scale-95 transition-all"
                                 >
                                     {editProcessing ? 'Saving Changes...' : 'Save & Update Deadline'}
                                 </button>

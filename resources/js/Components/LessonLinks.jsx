@@ -25,7 +25,7 @@ export default function LessonLinks({ subjectId, links = [], canManage = false }
             {links.map((l) => (
                 <div key={l.id} className={`${card} p-4 flex items-center justify-between gap-3`}>
                     <div className="min-w-0">
-                        <a href={l.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 font-bold text-[#ff5e36]">
+                        <a href={l.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 font-bold text-brand">
                             {l.title} <ExternalLink className="w-4 h-4 shrink-0" />
                         </a>
                         {l.description && <p className="text-sm text-slate-600 dark:text-slate-300">{l.description}</p>}

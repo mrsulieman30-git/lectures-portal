@@ -171,7 +171,7 @@ export default function RichTextEditor({
                 </div>
             )}
 
-            <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 overflow-hidden shadow-xs focus-within:ring-2 focus-within:ring-[#ff5e36]/30 focus-within:border-[#ff5e36] transition-all">
+            <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 overflow-hidden shadow-xs focus-within:ring-2 focus-within:ring-brand/30 focus-within:border-brand transition-all">
                 {/* Editor Header Toolbar */}
                 <div className="flex flex-wrap items-center justify-between gap-1 p-2 bg-slate-50/90 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-300 text-xs">
                     {/* Left: Styling buttons */}
@@ -268,7 +268,7 @@ export default function RichTextEditor({
                         <div className="relative group">
                             <button
                                 type="button"
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/40 text-[#ff5e36] text-[11px] font-bold border border-orange-200 dark:border-orange-900/60 hover:bg-orange-100 transition-colors"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/40 text-brand text-[11px] font-bold border border-orange-200 dark:border-orange-900/60 hover:bg-orange-100 transition-colors"
                             >
                                 <Sparkles className="w-3 h-3" />
                                 <span>Templates</span>
@@ -284,7 +284,7 @@ export default function RichTextEditor({
                                         onClick={() => insertTemplate(tmpl.content)}
                                         className="w-full text-left px-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2 transition-colors"
                                     >
-                                        <FileText className="w-3.5 h-3.5 text-[#ff5e36]" />
+                                        <FileText className="w-3.5 h-3.5 text-brand" />
                                         <span>{tmpl.name}</span>
                                     </button>
                                 ))}
@@ -310,7 +310,7 @@ export default function RichTextEditor({
                                 onClick={() => setMode('preview')}
                                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition-all ${
                                     mode === 'preview'
-                                        ? 'bg-white dark:bg-slate-900 text-[#ff5e36] shadow-xs'
+                                        ? 'bg-white dark:bg-slate-900 text-brand shadow-xs'
                                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                                 }`}
                             >

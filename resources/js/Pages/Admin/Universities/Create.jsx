@@ -42,7 +42,7 @@ export default function UniversityCreate() {
 
             <div className="py-8">
                 <div className="mx-auto max-w-3xl sm:px-6 lg:px-8">
-                    <div className="bg-white dark:bg-[#0c1017] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 shadow-sm">
+                    <div className="bg-white dark:bg-ink rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 shadow-sm">
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <div>
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
@@ -54,7 +54,7 @@ export default function UniversityCreate() {
                                     placeholder="e.g. University of Technology & Applied Sciences"
                                     value={data.name}
                                     onChange={(e) => setData('name', e.target.value)}
-                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] transition-all"
+                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all"
                                 />
                                 {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
                             </div>
@@ -68,7 +68,7 @@ export default function UniversityCreate() {
                                     placeholder="Brief summary of your department or faculty role..."
                                     value={data.description}
                                     onChange={(e) => setData('description', e.target.value)}
-                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] transition-all"
+                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all"
                                 />
                                 {errors.description && <p className="text-xs text-rose-600 mt-1">{errors.description}</p>}
                             </div>
@@ -83,7 +83,7 @@ export default function UniversityCreate() {
                                         placeholder="https://example.edu"
                                         value={data.website}
                                         onChange={(e) => setData('website', e.target.value)}
-                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     />
                                     {errors.website && <p className="text-xs text-rose-600 mt-1">{errors.website}</p>}
                                 </div>
@@ -96,7 +96,7 @@ export default function UniversityCreate() {
                                         placeholder="dept@example.edu"
                                         value={data.contact_email}
                                         onChange={(e) => setData('contact_email', e.target.value)}
-                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     />
                                     {errors.contact_email && <p className="text-xs text-rose-600 mt-1">{errors.contact_email}</p>}
                                 </div>
@@ -112,7 +112,7 @@ export default function UniversityCreate() {
                                         placeholder="+1 (555) 000-0000"
                                         value={data.phone}
                                         onChange={(e) => setData('phone', e.target.value)}
-                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     />
                                 </div>
                                 <div>
@@ -124,7 +124,7 @@ export default function UniversityCreate() {
                                         placeholder="City, Campus Location"
                                         value={data.address}
                                         onChange={(e) => setData('address', e.target.value)}
-                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     />
                                 </div>
                             </div>
@@ -139,7 +139,7 @@ export default function UniversityCreate() {
                                 <button
                                     type="submit"
                                     disabled={processing}
-                                    className="px-6 py-2.5 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-sm font-bold shadow-md shadow-[#ff5e36]/20 transition-all disabled:opacity-50"
+                                    className="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-bold shadow-md shadow-brand/20 transition-all disabled:opacity-50"
                                 >
                                     Save University
                                 </button>

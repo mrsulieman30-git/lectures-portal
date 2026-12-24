@@ -1,0 +1,198 @@
+/* University of Bahri edition: solid Windows-like surfaces, teal brand, iOS-like motion.
+   Everything is scoped to html.uob so the original portal is untouched. */
+
+html.uob {
+    --brand: 15 118 110;
+    --brand-text: 15 118 110;
+    --brand-dark: 15 118 110;
+    --brand-two: 15 118 110;
+    --brand-light: 13 148 136;
+    --orange-50: 240 253 250; --orange-100: 204 251 241; --orange-200: 153 246 228; --orange-300: 94 234 212;
+    --orange-400: 45 212 191; --orange-500: 13 148 136; --orange-600: 15 118 110; --orange-700: 17 94 89;
+    --orange-800: 19 78 74; --orange-900: 17 70 66; --orange-950: 4 47 46;
+    /* the old secondary accents become the blue and teal of the DNA bases */
+    --indigo-50: 240 249 255;
+    --indigo-100: 224 242 254;
+    --indigo-200: 186 230 253;
+    --indigo-300: 125 211 252;
+    --indigo-400: 56 189 248;
+    --indigo-500: 14 165 233;
+    --indigo-600: 2 132 199;
+    --indigo-700: 3 105 161;
+    --indigo-800: 7 89 133;
+    --indigo-900: 12 74 110;
+    --indigo-950: 8 47 73;
+    --purple-50: 240 249 255;
+    --purple-100: 224 242 254;
+    --purple-200: 186 230 253;
+    --purple-300: 125 211 252;
+    --purple-400: 56 189 248;
+    --purple-500: 14 165 233;
+    --purple-600: 2 132 199;
+    --purple-700: 3 105 161;
+    --purple-800: 7 89 133;
+    --purple-900: 12 74 110;
+    --purple-950: 8 47 73;
+    --violet-50: 240 249 255;
+    --violet-100: 224 242 254;
+    --violet-200: 186 230 253;
+    --violet-300: 125 211 252;
+    --violet-400: 56 189 248;
+    --violet-500: 14 165 233;
+    --violet-600: 2 132 199;
+    --violet-700: 3 105 161;
+    --violet-800: 7 89 133;
+    --violet-900: 12 74 110;
+    --violet-950: 8 47 73;
+    --fuchsia-50: 240 253 250;
+    --fuchsia-100: 204 251 241;
+    --fuchsia-200: 153 246 228;
+    --fuchsia-300: 94 234 212;
+    --fuchsia-400: 45 212 191;
+    --fuchsia-500: 20 184 166;
+    --fuchsia-600: 13 148 136;
+    --fuchsia-700: 15 118 110;
+    --fuchsia-800: 17 94 89;
+    --fuchsia-900: 19 78 74;
+    --fuchsia-950: 4 47 46;
+    --pink-50: 240 253 250;
+    --pink-100: 204 251 241;
+    --pink-200: 153 246 228;
+    --pink-300: 94 234 212;
+    --pink-400: 45 212 191;
+    --pink-500: 20 184 166;
+    --pink-600: 13 148 136;
+    --pink-700: 15 118 110;
+    --pink-800: 17 94 89;
+    --pink-900: 19 78 74;
+    --pink-950: 4 47 46;
+    /* neutral greys instead of blue-tinted slate */
+    --slate-50: 249 249 249; --slate-100: 243 243 243; --slate-200: 229 229 229; --slate-300: 209 209 209;
+    --slate-400: 138 138 138; --slate-500: 100 100 100; --slate-600: 75 75 75; --slate-700: 60 60 60;
+    --slate-800: 43 43 43; --slate-900: 32 32 32; --slate-950: 24 24 24;
+    --ink: 32 32 32; --night-600: 56 56 56; --night-700: 50 50 50; --night-800: 43 43 43; --night-950: 24 24 24;
+
+    --page: #f3f3f3;
+    --surface: #ffffff;
+    --line: #e2e2e2;
+    --text: #1b1b1b;
+    --muted: #5f5f5f;
+    --accent: #0f766e;
+    --base-a: #16a34a;
+    --base-t: #dc2626;
+    --base-g: #d97706;
+    --base-c: #2563eb;
+    --ios: cubic-bezier(0.32, 0.72, 0, 1);
+    color-scheme: light;
+}
+
+html.uob.dark {
+    --brand-text: 45 212 191;
+    --brand-light: 45 212 191;
+    --slate-400: 166 166 166;
+    --page: #202020;
+    --surface: #2b2b2b;
+    --line: #3b3b3b;
+    --text: #f5f5f5;
+    --muted: #b4b4b4;
+    --accent: #2dd4bf;
+    --base-a: #4ade80;
+    --base-t: #f87171;
+    --base-g: #fbbf24;
+    --base-c: #60a5fa;
+    color-scheme: dark;
+}
+
+html.uob body,
+html.uob h1, html.uob h2, html.uob h3, html.uob h4, html.uob h5, html.uob h6,
+html.uob .font-display, html.uob .font-heading, html.uob .font-sans {
+    font-family: 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'Noto Sans', sans-serif;
+    letter-spacing: -0.005em;
+}
+
+html.uob body { background: var(--page); color: var(--text); }
+html.uob ::selection { background: #0f766e; color: #fff; }
+
+/* Solid: no glass, glows or blends */
+html.uob [class*='backdrop-blur'], html.uob .liquid-glass, html.uob .liquid-glass-card, html.uob .liquid-glass-frosted,
+html.uob .liquid-glass-dark, html.uob .liquid-pill, html.uob .calendar-cell-glass, html.uob .glass-sheen {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+html.uob .liquid-glass, html.uob .liquid-glass-card, html.uob .liquid-glass-frosted, html.uob .liquid-pill, html.uob .calendar-cell-glass {
+    background: var(--surface) !important;
+    border: 1px solid var(--line) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+}
+html.uob .blur-3xl, html.uob .blur-2xl, html.uob .glass-sheen { display: none !important; }
+html.uob [class*='bg-gradient-to'] {
+    background-image: none !important;
+    background-color: var(--tw-gradient-from);
+}
+/* Text on solid fills that began as light gradients stays readable */
+html.uob [class*='bg-gradient-to'][class*='text-white'] { background-color: #0f766e; }
+html.uob [class*='bg-gradient-to'][class*='from-rose'][class*='text-white'],
+html.uob [class*='bg-gradient-to'][class*='from-red'][class*='text-white'] { background-color: #be123c; }
+html.uob [class*='bg-gradient-to'][class*='bg-clip-text'] { background-color: var(--accent); }
+
+/* Windows-style corners and elevation */
+html.uob .rounded-3xl, html.uob .rounded-\[2rem\], html.uob .rounded-\[2\.5rem\] { border-radius: 14px; }
+html.uob .rounded-2xl { border-radius: 10px; }
+html.uob .rounded-xl { border-radius: 8px; }
+html.uob .shadow-2xl, html.uob .shadow-xl, html.uob .shadow-lg { --tw-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); box-shadow: var(--tw-shadow); }
+
+/* Older controls without dark styles */
+html.uob.dark input:not([type='checkbox']):not([type='radio']), html.uob.dark textarea, html.uob.dark select { background-color: #333; border-color: #4a4a4a; color: #f5f5f5; }
+html.uob input:focus, html.uob textarea:focus, html.uob select:focus { border-color: var(--accent); --tw-ring-color: var(--accent); }
+html.uob.dark #modal [class*='bg-white'] { background-color: #2b2b2b; color: #f5f5f5; }
+
+/* Pages written for light mode only (profile and account forms) */
+html.uob.dark main .bg-white:not([class*='dark:bg-']) { background-color: #2b2b2b; }
+html.uob.dark main :is(.text-gray-900, .text-gray-800, .text-gray-700):not([class*='dark:text-']) { color: #f5f5f5; }
+html.uob.dark main :is(.text-gray-600, .text-gray-500):not([class*='dark:text-']) { color: #b4b4b4; }
+html.uob.dark header button svg { color: #f5f5f5; }
+html.uob.dark .text-slate-500:not([class*='dark:text-']) { color: #a6a6a6; }
+
+@media (max-width: 639px) {
+    html.uob main [class*='max-w-7xl']:not([class*='px-4']) { padding-inline: 12px; }
+}
+
+/* ── Building blocks for the new screens ── */
+.u-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.u-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; border: 1px solid transparent; transition: transform 0.25s var(--ios, ease), background-color 0.2s; }
+.u-btn:active { transform: scale(0.96); }
+.u-btn-primary { background: #0f766e; color: #fff; }
+.u-btn-primary:hover { background: #115e59; }
+.u-btn-primary:disabled { opacity: 0.6; }
+.u-btn-plain { background: var(--surface); border-color: var(--line); color: var(--text); }
+.u-btn-plain:hover { border-color: var(--accent); }
+html.uob .u-input { width: 100%; min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 0.5rem 0.75rem; font-size: 1rem; }
+.u-label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem; }
+.u-muted { color: var(--muted); }
+.u-accent { color: var(--accent); }
+
+/* ── Motion ── */
+html.uob .u-enter { animation: u-push 0.5s var(--ios) backwards; }
+html.uob .u-rise { animation: u-rise 0.7s var(--ios) backwards; }
+html.uob .u-sheet { animation: u-sheet 0.45s var(--ios) backwards; }
+html.uob button, html.uob a { -webkit-tap-highlight-color: transparent; }
+html.uob main button:active, html.uob main a:active { transform: scale(0.97); }
+@keyframes u-push { from { opacity: 0; transform: translateX(28px); } }
+@keyframes u-rise { from { opacity: 0; transform: translateY(18px) scale(0.985); } }
+@keyframes u-sheet { from { transform: translateY(100%); } }
+
+/* DNA loader, also used by the start-up screen */
+.dna-loader { display: inline-flex; gap: 5px; height: 36px; align-items: center; }
+.dna-loader i { position: relative; width: 6px; height: 36px; }
+.dna-loader i::before, .dna-loader i::after { content: ''; position: absolute; left: 0; width: 6px; height: 6px; border-radius: 50%; animation: dna-a 1.2s ease-in-out infinite; animation-delay: inherit; }
+.dna-loader i::before { background: #0d9488; }
+.dna-loader i::after { background: #3b82f6; animation-delay: inherit; animation-name: dna-b; }
+.dna-loader i:nth-child(2) { animation-delay: -1.05s; } .dna-loader i:nth-child(3) { animation-delay: -0.9s; }
+.dna-loader i:nth-child(4) { animation-delay: -0.75s; } .dna-loader i:nth-child(5) { animation-delay: -0.6s; }
+.dna-loader i:nth-child(6) { animation-delay: -0.45s; } .dna-loader i:nth-child(7) { animation-delay: -0.3s; }
+@keyframes dna-a { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(30px); } }
+@keyframes dna-b { 0%, 100% { transform: translateY(30px); } 50% { transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+    html.uob *, html.uob *::before, html.uob *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

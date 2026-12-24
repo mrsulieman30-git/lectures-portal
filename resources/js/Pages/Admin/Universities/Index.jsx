@@ -45,7 +45,7 @@ export default function UniversitiesIndex({ universities = [] }) {
                         </Link>
                         <Link
                             href={route('admin.universities.create')}
-                            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold shadow-md shadow-[#ff5e36]/20 transition-all"
+                            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/20 transition-all"
                         >
                             <Plus className="w-4 h-4" />
                             Add New University
@@ -60,15 +60,15 @@ export default function UniversitiesIndex({ universities = [] }) {
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8 space-y-6">
 
                     {universities.length === 0 ? (
-                        <div className="bg-white dark:bg-[#0c1017] rounded-2xl border border-slate-200/80 dark:border-white/10 p-12 text-center">
-                            <div className="w-12 h-12 rounded-2xl bg-[#ff5e36]/10 text-[#ff5e36] flex items-center justify-center mx-auto mb-3">
+                        <div className="bg-white dark:bg-ink rounded-2xl border border-slate-200/80 dark:border-white/10 p-12 text-center">
+                            <div className="w-12 h-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mx-auto mb-3">
                                 <Building2 className="w-6 h-6" />
                             </div>
                             <h3 className="text-base font-bold text-slate-900 dark:text-white">No Universities Yet</h3>
                             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Add the universities or colleges where you lecture.</p>
                             <Link
                                 href={route('admin.universities.create')}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold shadow-sm"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-sm"
                             >
                                 <Plus className="w-3.5 h-3.5" />
                                 Add First University
@@ -79,11 +79,11 @@ export default function UniversitiesIndex({ universities = [] }) {
                             {universities.map((uni) => (
                                 <div
                                     key={uni.id}
-                                    className="bg-white dark:bg-[#0c1017] rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm hover:shadow-md hover:border-[#ff5e36]/40 transition-all duration-200 flex flex-col justify-between overflow-hidden group"
+                                    className="bg-white dark:bg-ink rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm hover:shadow-md hover:border-brand/40 transition-all duration-200 flex flex-col justify-between overflow-hidden group"
                                 >
                                     <div className="p-6">
                                         <div className="flex items-start justify-between gap-3 mb-4">
-                                            <div className="w-12 h-12 rounded-xl bg-[#ff5e36]/10 text-[#ff5e36] flex items-center justify-center font-bold text-lg border border-[#ff5e36]/20 group-hover:scale-105 transition-transform">
+                                            <div className="w-12 h-12 rounded-xl bg-brand/10 text-brand flex items-center justify-center font-bold text-lg border border-brand/20 group-hover:scale-105 transition-transform">
                                                 {uni.name.charAt(0)}
                                             </div>
                                             <div className="flex items-center gap-2">
@@ -114,7 +114,7 @@ export default function UniversitiesIndex({ universities = [] }) {
                                     <div className="p-4 bg-slate-50/80 dark:bg-black/30 border-t border-slate-100 dark:border-white/5 flex items-center justify-between text-xs">
                                         <div className="flex items-center gap-4">
                                             <div className="flex items-center gap-1 text-slate-600 dark:text-slate-400 font-medium">
-                                                <BookOpen className="w-3.5 h-3.5 text-[#ff5e36]" />
+                                                <BookOpen className="w-3.5 h-3.5 text-brand" />
                                                 <span>{uni.subjects_count || 0} Subjects</span>
                                             </div>
                                             <div className="flex items-center gap-1 text-slate-600 dark:text-slate-400 font-medium">
@@ -125,7 +125,7 @@ export default function UniversitiesIndex({ universities = [] }) {
 
                                         <Link
                                             href={route('admin.universities.show', uni.id)}
-                                            className="inline-flex items-center gap-1 font-bold text-[#ff5e36] hover:text-[#e04822] hover:translate-x-0.5 transition-all"
+                                            className="inline-flex items-center gap-1 font-bold text-brand hover:text-brand-dark hover:translate-x-0.5 transition-all"
                                         >
                                             Manage Cabinet &rarr;
                                         </Link>

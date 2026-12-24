@@ -24,7 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             TrackActivity::class,
         ]);
 
-        $middleware->redirectGuestsTo('/');
+        $middleware->redirectGuestsTo(fn () => config('portal.academics') ? '/login' : '/');
 
         $middleware->validateCsrfTokens(except: [
             'documents/*/stream',

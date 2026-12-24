@@ -49,7 +49,7 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
                         </Link>
                         <Link
                             href={route('admin.subjects.create')}
-                            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold shadow-sm shadow-[#ff5e36]/25 transition-all hover:scale-105 active:scale-95"
+                            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-sm shadow-brand/25 transition-all hover:scale-105 active:scale-95"
                         >
                             <Plus className="w-4 h-4" />
                             New Subject Cabinet
@@ -69,8 +69,8 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
                             onClick={() => handleFilter('')}
                             className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                                 !universityId 
-                                    ? 'bg-[#ff5e36] text-white shadow-sm shadow-[#ff5e36]/25' 
-                                    : 'bg-white dark:bg-[#0d1117] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-200/90 dark:border-white/10'
+                                    ? 'bg-brand text-white shadow-sm shadow-brand/25' 
+                                    : 'bg-white dark:bg-night-950 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-200/90 dark:border-white/10'
                             }`}
                         >
                             All Universities
@@ -81,8 +81,8 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
                                 onClick={() => handleFilter(uni.id)}
                                 className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                                     String(universityId) === String(uni.id)
-                                        ? 'bg-[#ff5e36] text-white shadow-sm shadow-[#ff5e36]/25'
-                                        : 'bg-white dark:bg-[#0d1117] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-200/90 dark:border-white/10'
+                                        ? 'bg-brand text-white shadow-sm shadow-brand/25'
+                                        : 'bg-white dark:bg-night-950 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-200/90 dark:border-white/10'
                                 }`}
                             >
                                 {uni.name}
@@ -93,14 +93,14 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
                     {/* Subjects Grid */}
                     {subjects.data.length === 0 ? (
                         <div className="bg-white dark:bg-[#090c10] rounded-2xl border border-slate-200/90 dark:border-white/10 p-12 text-center">
-                            <div className="w-12 h-12 rounded-2xl bg-[#ff5e36]/10 text-[#ff5e36] flex items-center justify-center mx-auto mb-3">
+                            <div className="w-12 h-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mx-auto mb-3">
                                 <BookOpen className="w-6 h-6" />
                             </div>
                             <h3 className="text-base font-bold text-slate-900 dark:text-white">No Course Cabinets Found</h3>
                             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Create your first subject cabinet to start uploading lectures and textbooks.</p>
                             <Link
                                 href={route('admin.subjects.create')}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold shadow-sm shadow-[#ff5e36]/25"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-sm shadow-brand/25"
                             >
                                 <Plus className="w-3.5 h-3.5" />
                                 Create Subject Cabinet
@@ -112,7 +112,7 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
                                 <Link
                                     key={subj.id}
                                     href={route('admin.subjects.show', subj.id)}
-                                    className="bg-white dark:bg-[#090c10] rounded-2xl border border-slate-200/90 dark:border-white/10 shadow-sm hover:shadow-md hover:border-[#ff5e36]/50 transition-all duration-200 flex flex-col justify-between overflow-hidden group"
+                                    className="bg-white dark:bg-[#090c10] rounded-2xl border border-slate-200/90 dark:border-white/10 shadow-sm hover:shadow-md hover:border-brand/50 transition-all duration-200 flex flex-col justify-between overflow-hidden group"
                                 >
                                     <div className="p-6">
                                         <div className="flex items-start justify-between gap-3 mb-3">
@@ -124,16 +124,16 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
                                                     {subj.code || 'COURSE'}
                                                 </span>
                                                 {(subj.shared_instances_count > 0 || subj.original_subject_id) && (
-                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ff5e36]/10 text-[#ff5e36] border border-[#ff5e36]/20">
+                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand/10 text-brand border border-brand/20">
                                                         <Globe className="w-3 h-3" />
                                                         Shared
                                                     </span>
                                                 )}
                                             </div>
-                                            <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-[#ff5e36] transition-colors" />
+                                            <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-brand transition-colors" />
                                         </div>
 
-                                        <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#ff5e36] transition-colors line-clamp-2">
+                                        <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand transition-colors line-clamp-2">
                                             {subj.title}
                                         </h3>
                                         
@@ -153,10 +153,10 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
                                         </p>
                                     </div>
 
-                                    <div className="p-4 bg-slate-50/70 dark:bg-[#0d1117] border-t border-slate-100 dark:border-white/10 flex items-center justify-between text-xs text-slate-500">
+                                    <div className="p-4 bg-slate-50/70 dark:bg-night-950 border-t border-slate-100 dark:border-white/10 flex items-center justify-between text-xs text-slate-500">
                                         <div className="flex items-center gap-3">
                                             <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-300">
-                                                <FileText className="w-3.5 h-3.5 text-[#ff5e36]" />
+                                                <FileText className="w-3.5 h-3.5 text-brand" />
                                                 {subj.documents_count || 0} Files
                                             </span>
                                             <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-300">
@@ -164,7 +164,7 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
                                                 {subj.assignments_count || 0} Tasks
                                             </span>
                                         </div>
-                                        <span className="font-bold text-[#ff5e36] group-hover:underline">
+                                        <span className="font-bold text-brand group-hover:underline">
                                             Open Cabinet &rarr;
                                         </span>
                                     </div>

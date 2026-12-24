@@ -8,7 +8,8 @@ export function LanguageProvider({ children }) {
     const [locale, setLocaleState] = useState('en');
 
     useEffect(() => {
-        const savedLocale = localStorage.getItem('portal_locale');
+        // The Bahri edition is English only.
+        const savedLocale = document.documentElement.classList.contains('uob') ? 'en' : localStorage.getItem('portal_locale');
         if (savedLocale && (savedLocale === 'en' || savedLocale === 'so')) {
             setLocaleState(savedLocale);
         }

@@ -33,7 +33,7 @@ function parseInline(text) {
                     href={match[3]}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-0.5 text-[#ff5e36] hover:text-[#e04822] hover:underline font-semibold"
+                    className="inline-flex items-center gap-0.5 text-brand hover:text-brand-dark hover:underline font-semibold"
                 >
                     <span>{match[2]}</span>
                     <ExternalLink className="w-3 h-3 inline ml-0.5 opacity-70" />
@@ -71,7 +71,7 @@ function parseInline(text) {
                     href={match[9]}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-0.5 text-[#ff5e36] hover:underline break-all"
+                    className="inline-flex items-center gap-0.5 text-brand hover:underline break-all"
                 >
                     <span>{match[9]}</span>
                     <ExternalLink className="w-3 h-3 inline ml-0.5 opacity-70 shrink-0" />
@@ -149,21 +149,21 @@ export default function RichTextRenderer({ content = '', className = '' }) {
                 if (level === 1) {
                     nodes.push(
                         <h2 key={`h1-${nodeKey++}`} className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-3.5 mb-1.5 flex items-center gap-2 border-b border-slate-100 dark:border-white/10 pb-1 font-display">
-                            <span className="w-1.5 h-4 rounded-full bg-[#ff5e36]" />
+                            <span className="w-1.5 h-4 rounded-full bg-brand" />
                             {parseInline(text)}
                         </h2>
                     );
                 } else if (level === 2) {
                     nodes.push(
                         <h3 key={`h2-${nodeKey++}`} className="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-3 mb-1 flex items-center gap-2 font-display">
-                            <span className="w-1.5 h-3.5 rounded-full bg-[#ff5e36]/70" />
+                            <span className="w-1.5 h-3.5 rounded-full bg-brand/70" />
                             {parseInline(text)}
                         </h3>
                     );
                 } else {
                     nodes.push(
                         <h4 key={`h3-${nodeKey++}`} className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 mt-2.5 mb-1 flex items-center gap-1.5">
-                            <ChevronRight className="w-3.5 h-3.5 text-[#ff5e36]" />
+                            <ChevronRight className="w-3.5 h-3.5 text-brand" />
                             {parseInline(text)}
                         </h4>
                     );
@@ -181,7 +181,7 @@ export default function RichTextRenderer({ content = '', className = '' }) {
                 i++;
             }
             nodes.push(
-                <blockquote key={`bq-${nodeKey++}`} className="border-l-4 border-[#ff5e36] bg-[#ff5e36]/5 dark:bg-[#ff5e36]/10 px-3.5 py-2 my-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-300 italic space-y-1">
+                <blockquote key={`bq-${nodeKey++}`} className="border-l-4 border-brand bg-brand/5 dark:bg-brand/10 px-3.5 py-2 my-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-300 italic space-y-1">
                     {quoteLines.map((ql, idx) => (
                         <p key={idx}>{parseInline(ql)}</p>
                     ))}
@@ -202,7 +202,7 @@ export default function RichTextRenderer({ content = '', className = '' }) {
                 <ul key={`ul-${nodeKey++}`} className="space-y-1.5 my-2 pl-1">
                     {listItems.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#ff5e36] mt-2 shrink-0 shadow-xs" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0 shadow-xs" />
                             <span className="flex-1 leading-relaxed">{parseInline(item)}</span>
                         </li>
                     ))}
@@ -226,7 +226,7 @@ export default function RichTextRenderer({ content = '', className = '' }) {
                 <ol key={`ol-${nodeKey++}`} className="space-y-1.5 my-2 pl-1">
                     {listItems.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                            <span className="flex items-center justify-center w-4 h-4 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-[#ff5e36] border border-slate-200 dark:border-white/10 shrink-0 mt-0.5">
+                            <span className="flex items-center justify-center w-4 h-4 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-brand border border-slate-200 dark:border-white/10 shrink-0 mt-0.5">
                                 {item.num}
                             </span>
                             <span className="flex-1 leading-relaxed">{parseInline(item.text)}</span>

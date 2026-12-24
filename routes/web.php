@@ -32,6 +32,17 @@ Route::get('/', function () {
         return redirect()->route(auth()->user()->homeRoute());
     }
 
+    // The Bahri edition greets visitors with a welcome page; sign-in messages belong on the sign-in screen.
+    if (config('portal.academics')) {
+        if (session()->hasAny(['status', 'info', 'device_blocked'])) {
+            session()->reflash();
+
+            return redirect()->route('login');
+        }
+
+        return Inertia::render('Uob/Landing');
+    }
+
     return Inertia::render('Welcome', [
         'canResetPassword' => Route::has('password.request'),
         'status' => session('status'),

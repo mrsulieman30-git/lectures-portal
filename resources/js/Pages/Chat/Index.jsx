@@ -115,12 +115,12 @@ export default function ChatIndex() {
                         {shown.map((c, i) => (
                             <div key={c.key}>
                                 {c.group !== shown[i - 1]?.group && <p className="px-2 pt-3 pb-1 text-xs font-bold uppercase text-slate-400">{c.group}</p>}
-                                <button onClick={() => setActive(c)} className={`w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-left ${active?.key === c.key ? 'bg-[#ff5e36]/15' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
+                                <button onClick={() => setActive(c)} className={`w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-left ${active?.key === c.key ? 'bg-brand/15' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
                                     <span className="min-w-0">
                                         <span className="block truncate text-sm font-bold">{c.title}</span>
                                         {c.sub && <span className="block truncate text-xs text-slate-500">{c.sub}</span>}
                                     </span>
-                                    {c.unread > 0 && <span className="rounded-full bg-[#ff5e36] px-1.5 text-xs font-bold text-white">{c.unread}</span>}
+                                    {c.unread > 0 && <span className="rounded-full bg-brand px-1.5 text-xs font-bold text-white">{c.unread}</span>}
                                 </button>
                             </div>
                         ))}
@@ -145,7 +145,7 @@ export default function ChatIndex() {
                                     const mine = m.user_id === auth.user.id;
                                     return (
                                         <div key={m.id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
-                                            <div className={`max-w-[85%] rounded-2xl px-3 py-2 ${mine ? 'bg-[#ff5e36] text-white' : 'bg-slate-100 dark:bg-slate-800'}`}>
+                                            <div className={`max-w-[85%] rounded-2xl px-3 py-2 ${mine ? 'bg-brand text-white' : 'bg-slate-100 dark:bg-slate-800'}`}>
                                                 {!mine && active.type !== 'direct' && <p className="text-xs font-bold">{m.user.name}</p>}
                                                 {m.attachment_url && (isImage(m.attachment_name) ? (
                                                     <a href={m.attachment_url} target="_blank" rel="noreferrer">

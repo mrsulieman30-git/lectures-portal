@@ -27,6 +27,7 @@ import {
 import { useTranslation, LanguageSwitcher } from '@/Context/LanguageContext';
 import { ThemeToggle } from '@/Context/ThemeContext';
 import ChatBubble from '@/Components/ChatBubble';
+import Shell from '@/Uob/Shell';
 
 export default function AuthenticatedLayout({ header, children }) {
     const { auth, flash, recycleBinCount = 0, pendingCabinetCount = 0 } = usePage().props;
@@ -80,14 +81,18 @@ export default function AuthenticatedLayout({ header, children }) {
                           route().current('admin.analytics') ||
                           route().current('admin.recycle-bin.*');
 
+    if (portal.academics) {
+        return <Shell header={header} toast={toast} onCloseToast={() => setToast(null)}>{children}</Shell>;
+    }
+
     return (
-        <div className="min-h-screen bg-[#f8fafc] dark:bg-[#07090e] text-slate-800 dark:text-slate-100 flex flex-col relative selection:bg-[#ff5e36] selection:text-white transition-colors duration-200">
+        <div className="min-h-screen bg-[#f8fafc] dark:bg-[#07090e] text-slate-800 dark:text-slate-100 flex flex-col relative selection:bg-brand selection:text-white transition-colors duration-200">
             {/* Ambient Background Glows - Nimbuzz Coral/Orange Only */}
-            <div className="fixed top-0 -left-32 w-96 h-96 bg-[#ff5e36]/15 dark:bg-[#ff5e36]/5 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse-glow" />
-            <div className="fixed top-1/3 -right-32 w-96 h-96 bg-[#ff5e36]/10 dark:bg-[#ff5e36]/5 rounded-full blur-3xl pointer-events-none -z-10" />
+            <div className="fixed top-0 -left-32 w-96 h-96 bg-brand/15 dark:bg-brand/5 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse-glow" />
+            <div className="fixed top-1/3 -right-32 w-96 h-96 bg-brand/10 dark:bg-brand/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
             {/* Top Navigation */}
-            <nav className="border-b border-white/80 dark:border-white/10 sticky top-0 z-40 backdrop-blur-2xl bg-white/80 dark:bg-[#121622]/80 shadow-xs transition-colors duration-200">
+            <nav className="border-b border-white/80 dark:border-white/10 sticky top-0 z-40 backdrop-blur-2xl bg-white/80 dark:bg-night-800/80 shadow-xs transition-colors duration-200">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="flex h-16 justify-between items-center">
                         
@@ -99,9 +104,9 @@ export default function AuthenticatedLayout({ header, children }) {
                                     <span className="font-bold text-slate-900 dark:text-white tracking-tight text-base block leading-none">
                                         {portal.academics ? portal.name : t('appName')}
                                     </span>
-                                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#ff5e36] font-mono mt-0.5 block flex items-center gap-1">
+                                    <span className="text-[10px] font-semibold uppercase tracking-wider text-brand font-mono mt-0.5 block flex items-center gap-1">
                                         {t('cabinetOS')}
-                                        <span className="w-1.5 h-1.5 rounded-full bg-[#ff5e36] animate-pulse" />
+                                        <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
                                     </span>
                                 </div>
                             </Link>
@@ -131,7 +136,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                             <span className="flex items-center gap-1.5">
                                                 <span>Pending Cabinet</span>
                                                 {pendingCabinetCount > 0 && (
-                                                    <span className="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#ff5e36] text-white">
+                                                    <span className="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-brand text-white">
                                                         {pendingCabinetCount}
                                                     </span>
                                                 )}
@@ -152,7 +157,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                                     type="button"
                                                     className={`h-9 shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-150 active:scale-95 select-none whitespace-nowrap ${
                                                         roleLinks.some(([name]) => route().current(name))
-                                                            ? 'bg-gradient-to-r from-[#ff5e36] to-[#e04822] text-white shadow-sm shadow-[#ff5e36]/25 font-bold'
+                                                            ? 'bg-gradient-to-r from-brand to-brand-dark text-white shadow-sm shadow-brand/25 font-bold'
                                                             : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10'
                                                     }`}
                                                 >
@@ -176,7 +181,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                                     type="button"
                                                     className={`h-9 shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-150 active:scale-95 select-none whitespace-nowrap ${
                                                         isAcademicsActive
-                                                            ? 'bg-gradient-to-r from-[#ff5e36] to-[#e04822] text-white shadow-sm shadow-[#ff5e36]/25 font-bold'
+                                                            ? 'bg-gradient-to-r from-brand to-brand-dark text-white shadow-sm shadow-brand/25 font-bold'
                                                             : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10'
                                                     }`}
                                                 >
@@ -190,7 +195,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                                     href={route('admin.universities.index')}
                                                     className={`flex items-start gap-2.5 px-3 py-2 rounded-xl text-xs transition-all ${
                                                         route().current('admin.universities.*')
-                                                            ? 'bg-[#ff5e36]/15 text-[#ff5e36] dark:text-[#ff7a54] font-bold'
+                                                            ? 'bg-brand/15 text-brand dark:text-brand-light font-bold'
                                                             : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                                                     }`}
                                                 >
@@ -205,7 +210,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                                     href={route('library.index')}
                                                     className={`flex items-start gap-2.5 px-3 py-2 rounded-xl text-xs transition-all ${
                                                         route().current('library.*')
-                                                            ? 'bg-[#ff5e36]/15 text-[#ff5e36] dark:text-[#ff7a54] font-bold'
+                                                            ? 'bg-brand/15 text-brand dark:text-brand-light font-bold'
                                                             : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                                                     }`}
                                                 >
@@ -220,7 +225,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                                     href={route('schedule.index')}
                                                     className={`flex items-start gap-2.5 px-3 py-2 rounded-xl text-xs transition-all ${
                                                         route().current('schedule.*')
-                                                            ? 'bg-[#ff5e36]/15 text-[#ff5e36] dark:text-[#ff7a54] font-bold'
+                                                            ? 'bg-brand/15 text-brand dark:text-brand-light font-bold'
                                                             : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                                                     }`}
                                                 >
@@ -235,7 +240,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                                     href={route('notes.index')}
                                                     className={`flex items-start gap-2.5 px-3 py-2 rounded-xl text-xs transition-all ${
                                                         route().current('notes.*')
-                                                            ? 'bg-[#ff5e36]/15 text-[#ff5e36] dark:text-[#ff7a54] font-bold'
+                                                            ? 'bg-brand/15 text-brand dark:text-brand-light font-bold'
                                                             : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                                                     }`}
                                                 >
@@ -255,7 +260,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                                     type="button"
                                                     className={`h-9 shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-150 active:scale-95 select-none whitespace-nowrap ${
                                                         isToolsActive
-                                                            ? 'bg-gradient-to-r from-[#ff5e36] to-[#e04822] text-white shadow-sm shadow-[#ff5e36]/25 font-bold'
+                                                            ? 'bg-gradient-to-r from-brand to-brand-dark text-white shadow-sm shadow-brand/25 font-bold'
                                                             : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10'
                                                     }`}
                                                 >
@@ -284,7 +289,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                                     href={route('admin.analytics')}
                                                     className={`flex items-start gap-2.5 px-3 py-2 rounded-xl text-xs transition-all ${
                                                         route().current('admin.analytics')
-                                                            ? 'bg-[#ff5e36]/15 text-[#ff5e36] dark:text-[#ff7a54] font-bold'
+                                                            ? 'bg-brand/15 text-brand dark:text-brand-light font-bold'
                                                             : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                                                     }`}
                                                 >
@@ -345,7 +350,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                     <Dropdown.Trigger>
                                         <button
                                             type="button"
-                                            className="inline-flex items-center gap-1.5 p-1 pr-2 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#161B26] hover:bg-slate-50 dark:hover:bg-[#1E2433] focus:outline-none transition-all shadow-xs group"
+                                            className="inline-flex items-center gap-1.5 p-1 pr-2 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-night-700 hover:bg-slate-50 dark:hover:bg-night-600 focus:outline-none transition-all shadow-xs group"
                                             title={user.name}
                                         >
                                             {user.avatar_url && !avatarError ? (
@@ -359,7 +364,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                                 <div className={`w-8 h-8 rounded-xl text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs ${
                                                     isFemale && !isAdmin
                                                         ? 'bg-gradient-to-tr from-rose-500 to-pink-500'
-                                                        : 'bg-[#ff5e36]'
+                                                        : 'bg-brand'
                                                 }`}>
                                                     {user.name.charAt(0).toUpperCase()}
                                                 </div>
@@ -376,7 +381,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                             <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                                                 {user.email}
                                             </div>
-                                            <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#ff5e36]/10 text-[#ff5e36]">
+                                            <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-brand/10 text-brand">
                                                 {isAdmin ? t('administrator') : user?.role === 'teacher' ? 'Teacher' : user?.role === 'university' ? 'University Representative' : isFemale ? 'Female Student' : t('student')}
                                             </div>
                                         </div>
@@ -412,7 +417,7 @@ export default function AuthenticatedLayout({ header, children }) {
 
                 {/* Mobile Navigation Dropdown Menu with Line-Separated Touch Buttons */}
                 {showingNavigationDropdown && (
-                    <div className="lg:hidden border-t border-slate-200/80 dark:border-white/10 bg-white/95 dark:bg-[#121622]/95 backdrop-blur-xl px-4 pt-3 pb-6 space-y-3">
+                    <div className="lg:hidden border-t border-slate-200/80 dark:border-white/10 bg-white/95 dark:bg-night-800/95 backdrop-blur-xl px-4 pt-3 pb-6 space-y-3">
                         <div className="pb-1 flex items-center justify-between gap-2">
                             <LanguageSwitcher className="w-full justify-center" />
                         </div>
@@ -427,7 +432,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                         className="py-3 px-4 flex items-center justify-between"
                                     >
                                         <div className="flex items-center gap-3">
-                                            <LayoutDashboard className="w-4 h-4 shrink-0 text-[#ff5e36]" />
+                                            <LayoutDashboard className="w-4 h-4 shrink-0 text-brand" />
                                             <span>{t('commandCenter')}</span>
                                         </div>
                                         <ChevronDown className="w-3.5 h-3.5 -rotate-90 text-slate-400" />
@@ -451,7 +456,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                         className="py-3 px-4 flex items-center justify-between"
                                     >
                                         <div className="flex items-center gap-3">
-                                            <FolderKanban className="w-4 h-4 shrink-0 text-[#ff5e36]" />
+                                            <FolderKanban className="w-4 h-4 shrink-0 text-brand" />
                                             <span>{t('courseCabinets')}</span>
                                         </div>
                                         <ChevronDown className="w-3.5 h-3.5 -rotate-90 text-slate-400" />
@@ -467,7 +472,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                             <span>Pending Cabinet</span>
                                         </div>
                                         {pendingCabinetCount > 0 ? (
-                                            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-[#ff5e36] text-white">
+                                            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-brand text-white">
                                                 {pendingCabinetCount}
                                             </span>
                                         ) : (
@@ -592,7 +597,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                     <div className={`w-10 h-10 rounded-xl text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs ${
                                         isFemale && !isAdmin
                                             ? 'bg-gradient-to-tr from-rose-500 to-pink-500'
-                                            : 'bg-[#ff5e36]'
+                                            : 'bg-brand'
                                     }`}>
                                         {user.name.charAt(0).toUpperCase()}
                                     </div>
@@ -625,7 +630,7 @@ export default function AuthenticatedLayout({ header, children }) {
 
             {/* Header section (if provided) */}
             {header && (
-                <header className="bg-white/90 dark:bg-[#121622]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/10 transition-colors">
+                <header className="bg-white/90 dark:bg-night-800/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/10 transition-colors">
                     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
                         {header}
                     </div>
@@ -651,7 +656,7 @@ export default function AuthenticatedLayout({ header, children }) {
                             href="https://medblog.seeha.tech" 
                             target="_blank" 
                             rel="noopener noreferrer"
-                            className="font-bold text-[#ff5e36] dark:text-[#ff7a54] hover:underline"
+                            className="font-bold text-brand dark:text-brand-light hover:underline"
                         >
                             Dr. Mohammad Sulieman CV &amp; Medical Blog
                         </a>
@@ -669,11 +674,11 @@ export default function AuthenticatedLayout({ header, children }) {
                     <div className={`p-4 rounded-2xl shadow-2xl border backdrop-blur-xl flex items-center justify-between gap-3 ${
                         toast.type === 'error'
                             ? 'bg-rose-950/90 border-rose-500/40 text-rose-200'
-                            : 'bg-slate-900/95 dark:bg-[#0c1017]/95 border-slate-700/60 dark:border-white/15 text-white'
+                            : 'bg-slate-900/95 dark:bg-ink/95 border-slate-700/60 dark:border-white/15 text-white'
                     }`}>
                         <div className="flex items-center gap-3">
                             <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                                toast.type === 'error' ? 'bg-rose-500/20 text-rose-400' : 'bg-[#ff5e36]/20 text-[#ff5e36]'
+                                toast.type === 'error' ? 'bg-rose-500/20 text-rose-400' : 'bg-brand/20 text-brand'
                             }`}>
                                 {toast.undo ? <Trash2 className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
                             </div>
@@ -694,7 +699,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                             onSuccess: () => setToast(null),
                                         });
                                     }}
-                                    className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#ff5e36] to-[#ff416c] text-white text-xs font-bold hover:brightness-110 shadow-sm flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95"
+                                    className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-brand to-brand-two text-white text-xs font-bold hover:brightness-110 shadow-sm flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95"
                                 >
                                     <RotateCcw className="w-3.5 h-3.5" />
                                     <span>{t('undo', 'Undo')}</span>

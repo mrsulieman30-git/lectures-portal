@@ -17,8 +17,11 @@ import {
 } from 'lucide-react';
 import { useTranslation } from '@/Context/LanguageContext';
 
+// The Bahri edition uses its teal as the default note colour.
+const brandHex = () => (document.documentElement.classList.contains('uob') ? '#0F766E' : '#FF5E36');
+
 const NOTE_COLORS = [
-    { name: 'Nimbuzz Tangerine', value: '#FF5E36', bg: 'bg-[#FF5E36]', border: 'border-[#FF5E36]' },
+    { name: 'Nimbuzz Tangerine', value: '#FF5E36', bg: 'bg-brand', border: 'border-brand' },
     { name: 'Rose Blossom', value: '#F43F5E', bg: 'bg-[#F43F5E]', border: 'border-[#F43F5E]' },
     { name: 'Amber Gold', value: '#F59E0B', bg: 'bg-[#F59E0B]', border: 'border-[#F59E0B]' },
     { name: 'Emerald', value: '#10B981', bg: 'bg-[#10B981]', border: 'border-[#10B981]' },
@@ -31,7 +34,7 @@ export default function NotesIndex({ notes = [], subjects = [], filters = {} }) 
     const user = usePage().props.auth.user;
     const isFemale = user?.gender === 'female';
 
-    const defaultColor = isFemale ? '#F43F5E' : '#FF5E36';
+    const defaultColor = isFemale ? '#F43F5E' : brandHex();
 
     const [searchQuery, setSearchQuery] = useState(filters.search || '');
     const [selectedSubject, setSelectedSubject] = useState(filters.subject_id || 'all');
@@ -148,7 +151,7 @@ export default function NotesIndex({ notes = [], subjects = [], filters = {} }) 
                             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white shadow-sm transition-all hover:brightness-105 active:scale-95 ${
                                 isFemale
                                     ? 'bg-gradient-to-r from-rose-500 to-pink-500 shadow-rose-500/25 ring-2 ring-rose-300 dark:ring-rose-900'
-                                    : 'bg-gradient-to-r from-[#FF5E36] to-[#FF416C] shadow-[#FF5E36]/30'
+                                    : 'bg-gradient-to-r from-brand to-brand-two shadow-brand/30'
                             }`}
                         >
                             <Plus className="w-4 h-4" />
@@ -173,7 +176,7 @@ export default function NotesIndex({ notes = [], subjects = [], filters = {} }) 
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder={t('searchNotesPlaceholder')}
-                                className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-slate-800/60 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF5E36]"
+                                className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-slate-800/60 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand"
                             />
                         </div>
 
@@ -183,7 +186,7 @@ export default function NotesIndex({ notes = [], subjects = [], filters = {} }) 
                                 onClick={() => setSelectedSubject('all')}
                                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border ${
                                     selectedSubject === 'all'
-                                        ? 'bg-[#FF5E36] text-white border-[#FF5E36] shadow-xs'
+                                        ? 'bg-brand text-white border-brand shadow-xs'
                                         : 'bg-white/80 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-slate-300'
                                 }`}
                             >
@@ -212,7 +215,7 @@ export default function NotesIndex({ notes = [], subjects = [], filters = {} }) 
                     {/* Empty State */}
                     {filteredNotes.length === 0 && (
                         <div className="liquid-glass rounded-3xl p-12 text-center max-w-lg mx-auto shadow-sm my-8">
-                            <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-[#FF5E36]/10 to-[#FF416C]/10 text-[#FF5E36] flex items-center justify-center mb-4">
+                            <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-brand/10 to-brand-two/10 text-brand flex items-center justify-center mb-4">
                                 <FileText className="w-7 h-7" />
                             </div>
                             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -223,7 +226,7 @@ export default function NotesIndex({ notes = [], subjects = [], filters = {} }) 
                             </p>
                             <button
                                 onClick={openCreateModal}
-                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FF5E36] to-[#FF416C] text-white text-xs font-bold uppercase tracking-wider shadow-sm hover:brightness-105"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand to-brand-two text-white text-xs font-bold uppercase tracking-wider shadow-sm hover:brightness-105"
                             >
                                 <Plus className="w-4 h-4" />
                                 {t('newNote')}
@@ -235,7 +238,7 @@ export default function NotesIndex({ notes = [], subjects = [], filters = {} }) 
                     {pinnedNotes.length > 0 && (
                         <div className="space-y-3">
                             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                                <Pin className="w-3.5 h-3.5 text-[#FF5E36] fill-[#FF5E36]" />
+                                <Pin className="w-3.5 h-3.5 text-brand fill-brand" />
                                 {t('pinnedNotes')} ({pinnedNotes.length})
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -313,7 +316,7 @@ export default function NotesIndex({ notes = [], subjects = [], filters = {} }) 
                                     value={data.title}
                                     onChange={(e) => setData('title', e.target.value)}
                                     placeholder="e.g. Chapter 4 Key Formulas & Mechanisms"
-                                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FF5E36]"
+                                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                                 />
                             </div>
 
@@ -325,7 +328,7 @@ export default function NotesIndex({ notes = [], subjects = [], filters = {} }) 
                                 <select
                                     value={data.subject_id}
                                     onChange={(e) => setData('subject_id', e.target.value)}
-                                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FF5E36]"
+                                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                                 >
                                     <option value="">General (No specific subject)</option>
                                     {subjects.map((sub) => (
@@ -346,7 +349,7 @@ export default function NotesIndex({ notes = [], subjects = [], filters = {} }) 
                                     value={data.content}
                                     onChange={(e) => setData('content', e.target.value)}
                                     placeholder={t('noteContent')}
-                                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FF5E36] resize-none"
+                                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand resize-none"
                                 />
                             </div>
 
@@ -385,10 +388,10 @@ export default function NotesIndex({ notes = [], subjects = [], filters = {} }) 
                                     id="is_pinned"
                                     checked={data.is_pinned}
                                     onChange={(e) => setData('is_pinned', e.target.checked)}
-                                    className="rounded border-slate-300 text-[#FF5E36] focus:ring-[#FF5E36]"
+                                    className="rounded border-slate-300 text-brand focus:ring-brand"
                                 />
                                 <label htmlFor="is_pinned" className="text-xs font-semibold text-slate-700 dark:text-slate-300 select-none cursor-pointer flex items-center gap-1.5">
-                                    <Pin className="w-3.5 h-3.5 text-[#FF5E36]" />
+                                    <Pin className="w-3.5 h-3.5 text-brand" />
                                     Pin this note to the top of my board
                                 </label>
                             </div>
@@ -408,7 +411,7 @@ export default function NotesIndex({ notes = [], subjects = [], filters = {} }) 
                                     className={`px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white shadow-sm transition-all hover:brightness-105 active:scale-95 disabled:opacity-50 ${
                                         isFemale
                                             ? 'bg-gradient-to-r from-rose-500 to-pink-500'
-                                            : 'bg-gradient-to-r from-[#FF5E36] to-[#FF416C]'
+                                            : 'bg-gradient-to-r from-brand to-brand-two'
                                     }`}
                                 >
                                     {processing ? t('savingNote') : t('saveNote')}
@@ -424,7 +427,7 @@ export default function NotesIndex({ notes = [], subjects = [], filters = {} }) 
 
 // ─── Individual Note Card (Apple Curved Liquid Glass) ───────────────────────────
 function NoteCard({ note, onEdit, onDelete, onTogglePin, isFemale }) {
-    const cardColor = note.color || (isFemale ? '#F43F5E' : '#FF5E36');
+    const cardColor = note.color || (isFemale ? '#F43F5E' : brandHex());
 
     return (
         <div 
@@ -461,7 +464,7 @@ function NoteCard({ note, onEdit, onDelete, onTogglePin, isFemale }) {
                         title={note.is_pinned ? 'Unpin' : 'Pin to top'}
                         className={`p-1.5 rounded-lg transition-colors ${
                             note.is_pinned
-                                ? 'text-[#FF5E36] bg-orange-50 dark:bg-orange-950/40'
+                                ? 'text-brand bg-orange-50 dark:bg-orange-950/40'
                                 : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                     >

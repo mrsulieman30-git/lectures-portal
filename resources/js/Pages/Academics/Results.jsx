@@ -10,7 +10,7 @@ export default function Results({ subjects }) {
                     <tbody className="divide-y divide-slate-100 dark:divide-white/5">
                         {subjects.map((s) => (
                             <tr key={s.id}>
-                                <td className={td}><Link className="font-bold text-[#ff5e36]" href={route('results.show', s.id)}>{s.code} · {s.title}</Link></td>
+                                <td className={td}><Link className="font-bold text-brand" href={route('results.show', s.id)}>{s.code} · {s.title}</Link></td>
                                 <td className={td}>{s.semester}</td>
                                 <td className={td}>{s.total_mark}</td>
                                 <td className={td}>{s.sections || 'Not set'}</td>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
+<html class="{{ config('portal.edition') === 'uob' ? 'uob' : '' }}" lang="{{ str_replace('_', '-', app()->getLocale()) }}" prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
     <head prefix="og: http://ogp.me/ns#">
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -68,6 +68,16 @@
         <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192.png">
         <link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512.png">
 
+        @if(config('portal.edition') === 'uob')
+            {{-- Set light or dark before the first paint so the screen never flashes. --}}
+            <script>
+                (function () {
+                    var saved = localStorage.getItem('portal_theme');
+                    if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+                })();
+            </script>
+        @endif
+
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,6 +90,11 @@
         @inertiaHead
     </head>
     <body class="font-sans antialiased">
+        @if(config('portal.edition') === 'uob')
+            <div id="boot" style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center">
+                <span class="dna-loader" role="status" aria-label="Loading">@for($i = 0; $i < 7; $i++)<i></i>@endfor</span>
+            </div>
+        @endif
         @inertia
     </body>
 </html>

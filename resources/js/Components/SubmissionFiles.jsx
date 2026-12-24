@@ -12,7 +12,7 @@ export default function SubmissionFiles({ files = [] }) {
                 </a>
             ) : (
                 <a key={f.id} href={f.url} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-white/10 px-3 py-2 text-xs font-bold">
-                    <FileText className="w-4 h-4 text-[#ff5e36]" /><span className="break-all">{f.name}</span><Download className="w-4 h-4" />
+                    <FileText className="w-4 h-4 text-brand" /><span className="break-all">{f.name}</span><Download className="w-4 h-4" />
                 </a>
             )))}
         </div>

@@ -15,7 +15,7 @@ export default function SubjectCreate({
         guidelines: '',
         university_id: preselectedUniversityId || (universities[0]?.id || ''),
         semester_id: preselectedSemesterId || '',
-        color: '#4F46E5',
+        color: document.documentElement.classList.contains('uob') ? '#0F766E' : '#4F46E5',
     });
 
     const selectedUniversity = universities.find(u => String(u.id) === String(data.university_id));
@@ -59,7 +59,7 @@ export default function SubjectCreate({
 
             <div className="py-8">
                 <div className="mx-auto max-w-3xl sm:px-6 lg:px-8">
-                    <div className="bg-white dark:bg-[#0c1017] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 shadow-sm">
+                    <div className="bg-white dark:bg-ink rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 shadow-sm">
                         <form onSubmit={handleSubmit} className="space-y-6">
                             
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -71,7 +71,7 @@ export default function SubjectCreate({
                                         required
                                         value={data.university_id}
                                         onChange={(e) => handleUniversityChange(e.target.value)}
-                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     >
                                         <option value="">Select University</option>
                                         {universities.map(u => (
@@ -89,7 +89,7 @@ export default function SubjectCreate({
                                         required
                                         value={data.semester_id}
                                         onChange={(e) => setData('semester_id', e.target.value)}
-                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     >
                                         <option value="">Select Semester</option>
                                         {availableSemesters.map(s => (
@@ -111,7 +111,7 @@ export default function SubjectCreate({
                                         placeholder="e.g. Advanced Operating Systems"
                                         value={data.title}
                                         onChange={(e) => setData('title', e.target.value)}
-                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     />
                                     {errors.title && <p className="text-xs text-rose-600 mt-1">{errors.title}</p>}
                                 </div>
@@ -124,7 +124,7 @@ export default function SubjectCreate({
                                         placeholder="e.g. CS401"
                                         value={data.code}
                                         onChange={(e) => setData('code', e.target.value)}
-                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl font-mono focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl font-mono focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     />
                                     {errors.code && <p className="text-xs text-rose-600 mt-1">{errors.code}</p>}
                                 </div>
@@ -139,7 +139,7 @@ export default function SubjectCreate({
                                     placeholder="Overview of topics, lecture roadmap, objectives..."
                                     value={data.description}
                                     onChange={(e) => setData('description', e.target.value)}
-                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                 />
                             </div>
 
@@ -152,7 +152,7 @@ export default function SubjectCreate({
                                     placeholder="Attendance policy, grading breakdown, exam rules, lab environment instructions..."
                                     value={data.guidelines}
                                     onChange={(e) => setData('guidelines', e.target.value)}
-                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] font-mono text-xs"
+                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand font-mono text-xs"
                                 />
                             </div>
 
@@ -166,7 +166,7 @@ export default function SubjectCreate({
                                 <button
                                     type="submit"
                                     disabled={processing}
-                                    className="px-6 py-2.5 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-sm font-bold shadow-md shadow-[#ff5e36]/25 transition-all disabled:opacity-50"
+                                    className="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-bold shadow-md shadow-brand/25 transition-all disabled:opacity-50"
                                 >
                                     Create Subject
                                 </button>

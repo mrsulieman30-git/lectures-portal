@@ -12,6 +12,14 @@ class Subject extends Model
 {
     use SoftDeletes;
 
+    /** The Bahri edition swaps the old default colours for its own teal. */
+    public function getColorAttribute(?string $value): ?string
+    {
+        $old = ['#3b82f6', '#ff5e36', '#4f46e5'];
+
+        return config('portal.academics') && in_array(strtolower((string) $value), $old, true) ? '#0F766E' : $value;
+    }
+
     protected $fillable = [
         'title',
         'code',

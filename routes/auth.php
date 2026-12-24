@@ -21,7 +21,9 @@ Route::middleware('guest')->group(function () {
 
     Route::post('register', [RegisteredUserController::class, 'store']);
 
-    Route::get('login', fn () => redirect('/')->with(session()->only(['status', 'info', 'device_blocked'])))
+    Route::get('login', fn (AuthenticatedSessionController $controller) => config('portal.academics')
+        ? $controller->create()
+        : redirect('/')->with(session()->only(['status', 'info', 'device_blocked'])))
         ->name('login');
 
     Route::post('login', [AuthenticatedSessionController::class, 'store']);

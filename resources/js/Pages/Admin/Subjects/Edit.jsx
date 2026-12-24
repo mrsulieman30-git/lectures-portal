@@ -38,7 +38,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
     };
 
     const colorPalette = [
-        '#ff5e36', '#4F46E5', '#0284C7', '#059669', '#D97706', '#DC2626', '#7C3AED', '#DB2777'
+        document.documentElement.classList.contains('uob') ? '#0F766E' : '#ff5e36', '#4F46E5', '#0284C7', '#059669', '#D97706', '#DC2626', '#7C3AED', '#DB2777'
     ];
 
     return (
@@ -87,7 +87,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
 
             <div className="py-8">
                 <div className="mx-auto max-w-3xl sm:px-6 lg:px-8">
-                    <div className="bg-white dark:bg-[#0c1017] rounded-3xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 shadow-sm">
+                    <div className="bg-white dark:bg-ink rounded-3xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 shadow-sm">
                         <form onSubmit={handleSubmit} className="space-y-6">
 
                             {/* Campus and Term Selection */}
@@ -99,7 +99,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                     <select
                                         value={data.university_id}
                                         onChange={(e) => handleUniversityChange(e.target.value)}
-                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     >
                                         <option value="">Select University</option>
                                         {universities.map(u => (
@@ -116,7 +116,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                     <select
                                         value={data.semester_id}
                                         onChange={(e) => setData('semester_id', e.target.value)}
-                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     >
                                         <option value="">Select Semester</option>
                                         {availableSemesters.map(s => (
@@ -138,7 +138,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                         required
                                         value={data.title}
                                         onChange={(e) => setData('title', e.target.value)}
-                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     />
                                     {errors.title && <p className="text-xs text-rose-600 mt-1">{errors.title}</p>}
                                 </div>
@@ -150,7 +150,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                         type="text"
                                         value={data.code}
                                         onChange={(e) => setData('code', e.target.value)}
-                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl font-mono focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                        className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl font-mono focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     />
                                     {errors.code && <p className="text-xs text-rose-600 mt-1">{errors.code}</p>}
                                 </div>
@@ -167,7 +167,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                             key={color}
                                             type="button"
                                             onClick={() => setData('color', color)}
-                                            className={`w-8 h-8 rounded-full transition-transform ${data.color === color ? 'scale-125 ring-2 ring-offset-2 ring-[#ff5e36]' : 'hover:scale-110'}`}
+                                            className={`w-8 h-8 rounded-full transition-transform ${data.color === color ? 'scale-125 ring-2 ring-offset-2 ring-brand' : 'hover:scale-110'}`}
                                             style={{ backgroundColor: color }}
                                         />
                                     ))}
@@ -190,7 +190,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                     rows={3}
                                     value={data.description}
                                     onChange={(e) => setData('description', e.target.value)}
-                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                 />
                             </div>
 
@@ -203,7 +203,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                     rows={5}
                                     value={data.guidelines}
                                     onChange={(e) => setData('guidelines', e.target.value)}
-                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] font-mono text-xs"
+                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand font-mono text-xs"
                                 />
                             </div>
 
@@ -214,7 +214,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                         type="checkbox"
                                         checked={data.is_active}
                                         onChange={(e) => setData('is_active', e.target.checked)}
-                                        className="rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <div>
                                         <span className="text-xs font-bold text-slate-800 dark:text-white block">
@@ -238,7 +238,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                 <button
                                     type="submit"
                                     disabled={processing}
-                                    className="px-6 py-2.5 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-sm font-bold shadow-md shadow-[#ff5e36]/25 transition-all disabled:opacity-50"
+                                    className="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-bold shadow-md shadow-brand/25 transition-all disabled:opacity-50"
                                 >
                                     {processing ? 'Saving Changes...' : 'Save Subject Changes'}
                                 </button>

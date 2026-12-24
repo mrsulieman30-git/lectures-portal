@@ -11,7 +11,9 @@ export function ThemeProvider({ children }) {
                 return saved;
             }
         }
-        return 'light';
+        // The Bahri edition follows the device until someone chooses.
+        const followsDevice = typeof document !== 'undefined' && document.documentElement.classList.contains('uob');
+        return followsDevice && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     });
 
     useEffect(() => {

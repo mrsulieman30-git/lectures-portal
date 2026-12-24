@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Semester;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
@@ -21,6 +22,10 @@ class RegisteredUserController extends Controller
      */
     public function create(): Response
     {
+        if (config('portal.academics')) {
+            return Inertia::render('Uob/Register');
+        }
+
         return Inertia::render('Auth/Register', [
             'universities' => \App\Models\University::where('is_active', true)
                 ->with(['semesters' => fn ($q) => $q->where('is_active', true)->orderBy('sort_order')])
@@ -37,6 +42,17 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        // One university and one batch: the form does not ask for them.
+        if (config('portal.academics')) {
+            $semester = Semester::where('is_active', true)->orderByDesc('id')->first();
+            $request->merge([
+                'university_id' => $semester?->university_id,
+                'semester_id' => $semester?->id,
+                'semester' => $semester?->name,
+                'year' => null,
+            ]);
+        }
+
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|lowercase|email|max:255|unique:'.User::class,

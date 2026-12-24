@@ -456,7 +456,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200/80 dark:border-white/10 transition-all shadow-sm hover:scale-105 active:scale-95"
                             title="Share this subject with another university or semester (separate analytics)"
                         >
-                            <Share2 className="w-4 h-4 text-[#ff5e36]" />
+                            <Share2 className="w-4 h-4 text-brand" />
                             <span>Share to Campus</span>
                         </button>
 
@@ -490,7 +490,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                         )}
                         <button
                             onClick={() => setShowUploadModal(true)}
-                            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#ff5e36] to-[#ff416c] hover:brightness-105 text-white text-xs font-bold shadow-md shadow-[#ff5e36]/25 transition-all hover:scale-105 active:scale-95"
+                            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand to-brand-two hover:brightness-105 text-white text-xs font-bold shadow-md shadow-brand/25 transition-all hover:scale-105 active:scale-95"
                         >
                             <Upload className="w-4 h-4" />
                             Upload Material
@@ -516,7 +516,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                         {teachers.map((x) => x.name).join(', ') || 'none assigned yet'}
                         {isAdmin && (
                             <details className="mt-2">
-                                <summary className="cursor-pointer text-xs font-bold text-[#ff5e36]">Assign teachers</summary>
+                                <summary className="cursor-pointer text-xs font-bold text-brand">Assign teachers</summary>
                                 <div className="mt-2 flex flex-wrap gap-3">
                                     {availableTeachers.map((x) => {
                                         const ids = teachers.map((y) => y.id);
@@ -544,7 +544,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             onClick={() => setActiveTab('documents')}
                             className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all ${
                                 activeTab === 'documents'
-                                    ? 'bg-[#ff5e36] text-white shadow-sm shadow-[#ff5e36]/30 font-bold'
+                                    ? 'bg-brand text-white shadow-sm shadow-brand/30 font-bold'
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                             }`}
                         >
@@ -555,7 +555,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             onClick={() => setActiveTab('assignments')}
                             className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all ${
                                 activeTab === 'assignments'
-                                    ? 'bg-[#ff5e36] text-white shadow-sm shadow-[#ff5e36]/30 font-bold'
+                                    ? 'bg-brand text-white shadow-sm shadow-brand/30 font-bold'
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                             }`}
                         >
@@ -566,7 +566,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             onClick={() => setActiveTab('links')}
                             className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all ${
                                 activeTab === 'links'
-                                    ? 'bg-[#ff5e36] text-white shadow-sm shadow-[#ff5e36]/30 font-bold'
+                                    ? 'bg-brand text-white shadow-sm shadow-brand/30 font-bold'
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                             }`}
                         >
@@ -577,7 +577,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             onClick={() => setActiveTab('notices')}
                             className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all ${
                                 activeTab === 'notices'
-                                    ? 'bg-[#ff5e36] text-white shadow-sm shadow-[#ff5e36]/30 font-bold'
+                                    ? 'bg-brand text-white shadow-sm shadow-brand/30 font-bold'
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                             }`}
                         >
@@ -588,7 +588,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             onClick={() => setActiveTab('students')}
                             className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all ${
                                 activeTab === 'students'
-                                    ? 'bg-[#ff5e36] text-white shadow-sm shadow-[#ff5e36]/30 font-bold'
+                                    ? 'bg-brand text-white shadow-sm shadow-brand/30 font-bold'
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                             }`}
                         >
@@ -600,14 +600,14 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             onClick={() => setActiveTab('network')}
                             className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all ${
                                 activeTab === 'network'
-                                    ? 'bg-[#ff5e36] text-white shadow-sm shadow-[#ff5e36]/30 font-bold'
+                                    ? 'bg-brand text-white shadow-sm shadow-brand/30 font-bold'
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                             }`}
                         >
                             <Globe className="w-4 h-4" />
                             <span>Campus Network</span>
                             <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
-                                activeTab === 'network' ? 'bg-white text-[#ff5e36]' : 'bg-[#ff5e36]/15 text-[#ff5e36]'
+                                activeTab === 'network' ? 'bg-white text-brand' : 'bg-brand/15 text-brand'
                             }`}>
                                 {sharedCampuses.length}
                             </span>
@@ -620,7 +620,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                         <div className="space-y-6">
                             {(subject.documents || []).length === 0 ? (
                                 <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center">
-                                    <div className="w-12 h-12 rounded-2xl bg-[#ff5e36]/10 text-[#ff5e36] flex items-center justify-center mx-auto mb-3">
+                                    <div className="w-12 h-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mx-auto mb-3">
                                         <FileText className="w-6 h-6" />
                                     </div>
                                     <h3 className="text-base font-bold text-slate-900 dark:text-white">Cabinet is Empty</h3>
@@ -629,7 +629,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     </p>
                                     <button
                                         onClick={() => setShowUploadModal(true)}
-                                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold shadow-md shadow-[#ff5e36]/20 transition-all"
+                                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/20 transition-all"
                                     >
                                         <Upload className="w-3.5 h-3.5" />
                                         Upload Files
@@ -682,8 +682,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                                     </button>
                                                                 )}
                                                                 {doc.is_universal && (
-                                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#ff5e36]/10 text-[#ff5e36] border border-[#ff5e36]/25">
-                                                                        <Globe className="w-3 h-3 text-[#ff5e36]" />
+                                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand/10 text-brand border border-brand/25">
+                                                                        <Globe className="w-3 h-3 text-brand" />
                                                                         Universal Library
                                                                     </span>
                                                                 )}
@@ -700,7 +700,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                                     className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 transition-all shadow-xs"
                                                                     title="Edit document title, description, and viewing/downloading permissions"
                                                                 >
-                                                                    <Edit3 className="w-3.5 h-3.5 text-[#ff5e36]" />
+                                                                    <Edit3 className="w-3.5 h-3.5 text-brand" />
                                                                     Edit Options
                                                                 </button>
                                                                 <button
@@ -718,7 +718,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                                 {/* Highlighted Preview Pill Button */}
                                                                 <Link
                                                                     href={route('documents.view', doc.id)}
-                                                                    className="px-3 py-1.5 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold inline-flex items-center gap-1 shadow-sm shadow-[#ff5e36]/25 transition-all hover:scale-105 active:scale-95"
+                                                                    className="px-3 py-1.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold inline-flex items-center gap-1 shadow-sm shadow-brand/25 transition-all hover:scale-105 active:scale-95"
                                                                 >
                                                                     <Eye className="w-3.5 h-3.5" />
                                                                     Preview
@@ -751,7 +751,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 </h3>
                                 <button
                                     onClick={() => setShowAssignmentModal(true)}
-                                    className="px-4 py-2 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold shadow-sm shadow-[#ff5e36]/25 transition-all hover:scale-105 active:scale-95 flex items-center gap-1.5"
+                                    className="px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-sm shadow-brand/25 transition-all hover:scale-105 active:scale-95 flex items-center gap-1.5"
                                 >
                                     <Plus className="w-3.5 h-3.5" />
                                     <span>Create Assignment</span>
@@ -760,7 +760,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
 
                             {(subject.assignments || []).length === 0 ? (
                                 <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-white/10 p-12 text-center space-y-3">
-                                    <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-[#ff5e36] flex items-center justify-center mx-auto">
+                                    <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-brand flex items-center justify-center mx-auto">
                                         <GraduationCap className="w-6 h-6" />
                                     </div>
                                     <h3 className="text-base font-bold text-slate-900 dark:text-white font-display">No Assignments Created</h3>
@@ -769,7 +769,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     </p>
                                     <button
                                         onClick={() => setShowAssignmentModal(true)}
-                                        className="px-5 py-2.5 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold shadow-md shadow-[#ff5e36]/25 transition-all inline-flex items-center gap-1.5"
+                                        className="px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/25 transition-all inline-flex items-center gap-1.5"
                                     >
                                         <Plus className="w-3.5 h-3.5" />
                                         <span>Create First Assignment</span>
@@ -791,7 +791,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                         <h4 className="font-bold text-slate-900 dark:text-white text-base font-display">
                                                             {assign.title}
                                                         </h4>
-                                                        <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/60 text-[#ff5e36]">
+                                                        <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/60 text-brand">
                                                             Max: {assign.max_grade} pts
                                                         </span>
                                                         {assign.allow_late && (
@@ -821,7 +821,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                         rel="noreferrer"
                                                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200 dark:border-white/10 shrink-0 transition-colors"
                                                     >
-                                                        <Paperclip className="w-3.5 h-3.5 text-[#ff5e36]" />
+                                                        <Paperclip className="w-3.5 h-3.5 text-brand" />
                                                         <span>Attached Material</span>
                                                     </a>
                                                 )}
@@ -840,7 +840,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                         <button
                                                             type="button"
                                                             onClick={() => toggleAssignmentDesc(assign.id)}
-                                                            className="mt-2 text-xs font-bold text-[#ff5e36] hover:underline inline-flex items-center gap-1"
+                                                            className="mt-2 text-xs font-bold text-brand hover:underline inline-flex items-center gap-1"
                                                         >
                                                             {isExpanded ? (
                                                                 <>
@@ -881,7 +881,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
 
                                                 <Link
                                                     href={route('admin.assignments.submissions', assign.id)}
-                                                    className="px-4 py-2 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold shadow-sm shadow-[#ff5e36]/25 text-center shrink-0 transition-all hover:scale-105 active:scale-95 inline-flex items-center gap-1.5"
+                                                    className="px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-sm shadow-brand/25 text-center shrink-0 transition-all hover:scale-105 active:scale-95 inline-flex items-center gap-1.5"
                                                 >
                                                     <span>View & Grade Submissions ({assign.submissions_count || 0})</span>
                                                     <span>&rarr;</span>
@@ -900,7 +900,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             <div className="flex justify-end">
                                 <button
                                     onClick={() => setShowNoticeModal(true)}
-                                    className="px-4 py-2 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold shadow-sm shadow-[#ff5e36]/25 transition-all hover:scale-105 active:scale-95"
+                                    className="px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-sm shadow-brand/25 transition-all hover:scale-105 active:scale-95"
                                 >
                                     + Post Bulletin
                                 </button>
@@ -966,11 +966,11 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                     {/* TAB 5: Multi-Campus Network & Independent Analytics */}
                     {activeTab === 'network' && (
                         <div className="space-y-6">
-                            <div className="bg-gradient-to-r from-slate-900 to-[#121622] text-white p-6 sm:p-8 rounded-3xl border border-white/10 shadow-xl relative overflow-hidden">
-                                <div className="absolute -right-16 -top-16 w-64 h-64 bg-[#ff5e36]/20 rounded-full blur-3xl pointer-events-none" />
+                            <div className="bg-gradient-to-r from-slate-900 to-night-800 text-white p-6 sm:p-8 rounded-3xl border border-white/10 shadow-xl relative overflow-hidden">
+                                <div className="absolute -right-16 -top-16 w-64 h-64 bg-brand/20 rounded-full blur-3xl pointer-events-none" />
                                 <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
                                     <div className="space-y-2 max-w-2xl">
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ff5e36]/20 text-[#ff5e36] text-xs font-bold border border-[#ff5e36]/30">
+                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/20 text-brand text-xs font-bold border border-brand/30">
                                             <Globe className="w-3.5 h-3.5" />
                                             <span>Unified Academic Network</span>
                                         </div>
@@ -985,7 +985,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     <div className="flex flex-wrap sm:flex-col gap-2.5 shrink-0">
                                         <button
                                             onClick={() => setShowShareModal(true)}
-                                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold shadow-md shadow-[#ff5e36]/30 transition-all hover:scale-105 active:scale-95"
+                                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/30 transition-all hover:scale-105 active:scale-95"
                                         >
                                             <Share2 className="w-4 h-4" />
                                             <span>Deploy to Another Campus</span>
@@ -1011,13 +1011,13 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         key={campus.id}
                                         className={`rounded-3xl border p-6 transition-all ${
                                             campus.is_current 
-                                                ? 'bg-white dark:bg-[#0c1017] border-[#ff5e36] shadow-md ring-2 ring-[#ff5e36]/20' 
-                                                : 'bg-white dark:bg-[#0c1017] border-slate-200/80 dark:border-white/10 hover:border-slate-300'
+                                                ? 'bg-white dark:bg-ink border-brand shadow-md ring-2 ring-brand/20' 
+                                                : 'bg-white dark:bg-ink border-slate-200/80 dark:border-white/10 hover:border-slate-300'
                                         }`}
                                     >
                                         <div className="flex items-start justify-between gap-3 mb-4">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-12 h-12 rounded-2xl bg-[#ff5e36]/10 text-[#ff5e36] flex items-center justify-center font-bold text-lg border border-[#ff5e36]/20">
+                                                <div className="w-12 h-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center font-bold text-lg border border-brand/20">
                                                     {campus.university?.name ? campus.university.name.charAt(0) : 'U'}
                                                 </div>
                                                 <div>
@@ -1026,7 +1026,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                             {campus.university?.name || 'Partner Campus'}
                                                         </h4>
                                                         {campus.is_current && (
-                                                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ff5e36] text-white">
+                                                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand text-white">
                                                                 Viewing Now
                                                             </span>
                                                         )}
@@ -1040,7 +1040,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                             {!campus.is_current && (
                                                 <Link
                                                     href={route('admin.subjects.show', campus.id)}
-                                                    className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-[#ff5e36] hover:text-white text-slate-700 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-[#ff5e36] text-xs font-bold transition-all"
+                                                    className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-brand hover:text-white text-slate-700 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-brand text-xs font-bold transition-all"
                                                 >
                                                     Open Cabinet &rarr;
                                                 </Link>
@@ -1055,7 +1055,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                             </div>
                                             <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/5">
                                                 <span className="text-[10px] uppercase font-bold text-slate-400 block">File Downloads</span>
-                                                <span className="text-lg font-black text-[#ff5e36]">{campus.total_downloads}</span>
+                                                <span className="text-lg font-black text-brand">{campus.total_downloads}</span>
                                             </div>
                                             <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/5">
                                                 <span className="text-[10px] uppercase font-bold text-slate-400 block">Submissions</span>
@@ -1083,7 +1083,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                     <div className="bg-white dark:bg-[#161c28] rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl max-w-lg w-full p-6 sm:p-7 space-y-5">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-150 dark:border-white/10">
                             <div className="flex items-center gap-2.5">
-                                <div className="w-10 h-10 rounded-2xl bg-[#ff5e36]/10 text-[#ff5e36] flex items-center justify-center">
+                                <div className="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
                                     <Edit3 className="w-5 h-5" />
                                 </div>
                                 <div>
@@ -1114,7 +1114,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     value={editDocData.title}
                                     onChange={(e) => setEditDocData({ ...editDocData, title: e.target.value })}
                                     required
-                                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#ff5e36]"
+                                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand"
                                 />
                             </div>
 
@@ -1127,7 +1127,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     onChange={(e) => setEditDocData({ ...editDocData, description: e.target.value })}
                                     rows={2}
                                     placeholder="Add chapter highlights or instructions for students..."
-                                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#ff5e36]"
+                                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand"
                                 />
                             </div>
 
@@ -1144,7 +1144,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                 is_downloadable: checked ? false : editDocData.is_downloadable,
                                             });
                                         }}
-                                        className="mt-0.5 rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="mt-0.5 rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <div>
                                         <span className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
@@ -1169,7 +1169,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                 is_view_only: checked ? false : editDocData.is_view_only,
                                             });
                                         }}
-                                        className="rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <span className="text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                                         <Download className="w-3.5 h-3.5 text-emerald-500" />
@@ -1182,7 +1182,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         type="checkbox"
                                         checked={editDocData.is_universal}
                                         onChange={(e) => setEditDocData({ ...editDocData, is_universal: e.target.checked })}
-                                        className="mt-0.5 rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="mt-0.5 rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <div>
                                         <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
@@ -1208,7 +1208,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 <button
                                     type="submit"
                                     disabled={editDocProcessing}
-                                    className="px-5 py-2.5 rounded-xl bg-[#ff5e36] hover:bg-[#e04822] text-white text-xs font-bold shadow-md shadow-[#ff5e36]/25 transition-all flex items-center gap-1.5 disabled:opacity-50"
+                                    className="px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/25 transition-all flex items-center gap-1.5 disabled:opacity-50"
                                 >
                                     {editDocProcessing && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                                     Save Document Options
@@ -1259,10 +1259,10 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         <button
                                             type="button"
                                             onClick={toggleSelectAllUploadDocs}
-                                            className="inline-flex items-center gap-1.5 font-bold text-slate-700 hover:text-[#ff5e36]"
+                                            className="inline-flex items-center gap-1.5 font-bold text-slate-700 hover:text-brand"
                                         >
                                             {allDocSelected ? (
-                                                <CheckSquare className="w-4 h-4 text-[#ff5e36]" />
+                                                <CheckSquare className="w-4 h-4 text-brand" />
                                             ) : (
                                                 <Square className="w-4 h-4" />
                                             )}
@@ -1280,7 +1280,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                 type="button"
                                                 onClick={applyBatchDocSchedule}
                                                 disabled={!batchDocScheduleDate}
-                                                className="px-3 py-1 rounded-xl bg-[#ff5e36] text-white font-bold text-xs hover:bg-[#e04822] disabled:opacity-40 whitespace-nowrap shadow-xs"
+                                                className="px-3 py-1 rounded-xl bg-brand text-white font-bold text-xs hover:bg-brand-dark disabled:opacity-40 whitespace-nowrap shadow-xs"
                                             >
                                                 {selectedDocIndexes.length > 0 ? `Schedule (${selectedDocIndexes.length})` : 'Schedule All'}
                                             </button>
@@ -1307,7 +1307,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                             className="text-slate-400 hover:text-slate-600"
                                                         >
                                                             {isChecked ? (
-                                                                <CheckSquare className="w-3.5 h-3.5 text-[#ff5e36]" />
+                                                                <CheckSquare className="w-3.5 h-3.5 text-brand" />
                                                             ) : (
                                                                 <Square className="w-3.5 h-3.5" />
                                                             )}
@@ -1397,7 +1397,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 <button
                                     type="submit"
                                     disabled={docProcessing || docData.files.length === 0}
-                                    className="px-5 py-2.5 text-xs font-bold bg-[#ff5e36] hover:bg-[#e04822] text-white rounded-xl shadow-md shadow-[#ff5e36]/25 hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2 disabled:opacity-50 disabled:scale-100"
+                                    className="px-5 py-2.5 text-xs font-bold bg-brand hover:bg-brand-dark text-white rounded-xl shadow-md shadow-brand/25 hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2 disabled:opacity-50 disabled:scale-100"
                                 >
                                     {docProcessing ? (
                                         <>
@@ -1450,7 +1450,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     placeholder="e.g., Clinical Case Study: Peripheral Blood Smear Examination"
                                     value={assignData.title}
                                     onChange={(e) => setAssignData('title', e.target.value)}
-                                    className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none"
+                                    className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                 />
                                 {assignErrors.title && <p className="text-xs text-rose-600 mt-1">{assignErrors.title}</p>}
                             </div>
@@ -1501,7 +1501,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         required
                                         value={assignData.deadline}
                                         onChange={(e) => setAssignData('deadline', e.target.value)}
-                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none"
+                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                     />
                                     {assignErrors.deadline && <p className="text-xs text-rose-600">{assignErrors.deadline}</p>}
                                 </div>
@@ -1517,7 +1517,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         max="1000"
                                         value={assignData.max_grade}
                                         onChange={(e) => setAssignData('max_grade', e.target.value)}
-                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none"
+                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                     />
                                     {assignErrors.max_grade && <p className="text-xs text-rose-600">{assignErrors.max_grade}</p>}
                                 </div>
@@ -1547,7 +1547,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 <input
                                     type="file"
                                     onChange={(e) => setAssignData('attachment', e.target.files[0] || null)}
-                                    className="w-full text-xs text-slate-600 dark:text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#ff5e36]/10 file:text-[#ff5e36] hover:file:bg-[#ff5e36]/20 cursor-pointer"
+                                    className="w-full text-xs text-slate-600 dark:text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand/10 file:text-brand hover:file:bg-brand/20 cursor-pointer"
                                 />
                                 {assignErrors.attachment && <p className="text-xs text-rose-600 mt-1">{assignErrors.attachment}</p>}
                             </div>
@@ -1562,7 +1562,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     placeholder="e.g. Diagnostic Accuracy (40pts), Morphology Description (30pts), Citations (30pts)"
                                     value={assignData.rubric}
                                     onChange={(e) => setAssignData('rubric', e.target.value)}
-                                    className="w-full px-3.5 py-2 text-xs font-mono border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none"
+                                    className="w-full px-3.5 py-2 text-xs font-mono border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                 />
                             </div>
 
@@ -1573,7 +1573,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         type="checkbox"
                                         checked={assignData.allow_late}
                                         onChange={(e) => setAssignData('allow_late', e.target.checked)}
-                                        className="rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <span>Allow Late Submissions</span>
                                 </label>
@@ -1583,7 +1583,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         type="checkbox"
                                         checked={assignData.allow_resubmit}
                                         onChange={(e) => setAssignData('allow_resubmit', e.target.checked)}
-                                        className="rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <span>Allow Resubmissions</span>
                                 </label>
@@ -1600,7 +1600,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 <button
                                     type="submit"
                                     disabled={assignProcessing}
-                                    className="px-6 py-2.5 text-xs font-bold bg-[#ff5e36] hover:bg-[#e04822] text-white rounded-xl shadow-md shadow-[#ff5e36]/25 hover:scale-105 active:scale-95 transition-all"
+                                    className="px-6 py-2.5 text-xs font-bold bg-brand hover:bg-brand-dark text-white rounded-xl shadow-md shadow-brand/25 hover:scale-105 active:scale-95 transition-all"
                                 >
                                     {assignProcessing ? 'Creating...' : 'Publish Assignment'}
                                 </button>
@@ -1642,7 +1642,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     required
                                     value={editAssignData.title}
                                     onChange={(e) => setEditAssignData('title', e.target.value)}
-                                    className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none"
+                                    className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                 />
                                 {editAssignErrors.title && <p className="text-xs text-rose-600 mt-1">{editAssignErrors.title}</p>}
                             </div>
@@ -1693,7 +1693,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         required
                                         value={editAssignData.deadline}
                                         onChange={(e) => setEditAssignData('deadline', e.target.value)}
-                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none"
+                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                     />
                                     {editAssignErrors.deadline && <p className="text-xs text-rose-600">{editAssignErrors.deadline}</p>}
                                 </div>
@@ -1709,7 +1709,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         max="1000"
                                         value={editAssignData.max_grade}
                                         onChange={(e) => setEditAssignData('max_grade', e.target.value)}
-                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none"
+                                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                     />
                                     {editAssignErrors.max_grade && <p className="text-xs text-rose-600">{editAssignErrors.max_grade}</p>}
                                 </div>
@@ -1744,7 +1744,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 <input
                                     type="file"
                                     onChange={(e) => setEditAssignData('attachment', e.target.files[0] || null)}
-                                    className="w-full text-xs text-slate-600 dark:text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#ff5e36]/10 file:text-[#ff5e36] hover:file:bg-[#ff5e36]/20 cursor-pointer"
+                                    className="w-full text-xs text-slate-600 dark:text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand/10 file:text-brand hover:file:bg-brand/20 cursor-pointer"
                                 />
                             </div>
 
@@ -1758,7 +1758,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     placeholder="e.g. Diagnostic Accuracy (40pts), Morphology Description (30pts), Citations (30pts)"
                                     value={editAssignData.rubric}
                                     onChange={(e) => setEditAssignData('rubric', e.target.value)}
-                                    className="w-full px-3.5 py-2 text-xs font-mono border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36] outline-none"
+                                    className="w-full px-3.5 py-2 text-xs font-mono border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                 />
                             </div>
 
@@ -1769,7 +1769,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         type="checkbox"
                                         checked={editAssignData.allow_late}
                                         onChange={(e) => setEditAssignData('allow_late', e.target.checked)}
-                                        className="rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <span>Allow Late Submissions</span>
                                 </label>
@@ -1779,7 +1779,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         type="checkbox"
                                         checked={editAssignData.allow_resubmit}
                                         onChange={(e) => setEditAssignData('allow_resubmit', e.target.checked)}
-                                        className="rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <span>Allow Resubmissions</span>
                                 </label>
@@ -1796,7 +1796,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 <button
                                     type="submit"
                                     disabled={editAssignProcessing}
-                                    className="px-6 py-2.5 text-xs font-bold bg-[#ff5e36] hover:bg-[#e04822] text-white rounded-xl shadow-md shadow-[#ff5e36]/25 hover:scale-105 active:scale-95 transition-all"
+                                    className="px-6 py-2.5 text-xs font-bold bg-brand hover:bg-brand-dark text-white rounded-xl shadow-md shadow-brand/25 hover:scale-105 active:scale-95 transition-all"
                                 >
                                     {editAssignProcessing ? 'Updating...' : 'Save Changes'}
                                 </button>
@@ -1856,7 +1856,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
             {/* Transfer Subject Modal */}
             {showTransferModal && (
                 <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-white dark:bg-[#0c1017] rounded-3xl border border-slate-200/90 dark:border-white/10 max-w-xl w-full p-6 sm:p-8 shadow-2xl">
+                    <div className="bg-white dark:bg-ink rounded-3xl border border-slate-200/90 dark:border-white/10 max-w-xl w-full p-6 sm:p-8 shadow-2xl">
                         <div className="flex items-center justify-between mb-4">
                             <div className="flex items-center gap-2.5">
                                 <div className="w-10 h-10 rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
@@ -1897,7 +1897,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                             semester_id: foundUni?.semesters?.[0]?.id || ''
                                         });
                                     }}
-                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                 >
                                     <option value="">Select University</option>
                                     {allUniversities.map(u => (
@@ -1915,7 +1915,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     required
                                     value={transferData.semester_id}
                                     onChange={(e) => setTransferData('semester_id', e.target.value)}
-                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                 >
                                     <option value="">Select Semester</option>
                                     {transferSemesters.map(s => (
@@ -1931,7 +1931,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         type="checkbox"
                                         checked={transferData.reset_enrollments}
                                         onChange={(e) => setTransferData('reset_enrollments', e.target.checked)}
-                                        className="mt-0.5 rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="mt-0.5 rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <div>
                                         <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
@@ -1969,10 +1969,10 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
             {/* Share Subject with Campus Modal */}
             {showShareModal && (
                 <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-white dark:bg-[#0c1017] rounded-3xl border border-slate-200/90 dark:border-white/10 max-w-xl w-full p-6 sm:p-8 shadow-2xl">
+                    <div className="bg-white dark:bg-ink rounded-3xl border border-slate-200/90 dark:border-white/10 max-w-xl w-full p-6 sm:p-8 shadow-2xl">
                         <div className="flex items-center justify-between mb-4">
                             <div className="flex items-center gap-2.5">
-                                <div className="w-10 h-10 rounded-2xl bg-[#ff5e36]/10 text-[#ff5e36] flex items-center justify-center">
+                                <div className="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
                                     <Share2 className="w-5 h-5" />
                                 </div>
                                 <div>
@@ -2010,7 +2010,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                             target_semester_id: foundUni?.semesters?.[0]?.id || ''
                                         });
                                     }}
-                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                 >
                                     <option value="">Select University</option>
                                     {allUniversities.map(u => (
@@ -2028,7 +2028,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     required
                                     value={shareData.target_semester_id}
                                     onChange={(e) => setShareData('target_semester_id', e.target.value)}
-                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
+                                    className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                 >
                                     <option value="">Select Semester</option>
                                     {shareSemesters.map(s => (
@@ -2044,7 +2044,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         type="checkbox"
                                         checked={shareData.copy_documents}
                                         onChange={(e) => setShareData('copy_documents', e.target.checked)}
-                                        className="mt-0.5 rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="mt-0.5 rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <div>
                                         <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
@@ -2061,7 +2061,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         type="checkbox"
                                         checked={shareData.copy_assignments}
                                         onChange={(e) => setShareData('copy_assignments', e.target.checked)}
-                                        className="mt-0.5 rounded border-slate-300 text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="mt-0.5 rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <div>
                                         <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
@@ -2092,7 +2092,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 <button
                                     type="submit"
                                     disabled={shareProcessing || !shareData.target_semester_id}
-                                    className="px-5 py-2.5 text-xs font-bold bg-[#ff5e36] hover:bg-[#e04822] text-white rounded-xl shadow-md shadow-[#ff5e36]/25 transition-all inline-flex items-center gap-1.5 disabled:opacity-50"
+                                    className="px-5 py-2.5 text-xs font-bold bg-brand hover:bg-brand-dark text-white rounded-xl shadow-md shadow-brand/25 transition-all inline-flex items-center gap-1.5 disabled:opacity-50"
                                 >
                                     <Share2 className="w-4 h-4" />
                                     <span>{shareProcessing ? 'Deploying...' : 'Deploy to Campus'}</span>
@@ -2106,7 +2106,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
             {/* Edit Document Modal */}
             {editingDoc && (
                 <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-white dark:bg-[#0c1017] rounded-3xl border border-slate-200/90 dark:border-white/10 max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+                    <div className="bg-white dark:bg-ink rounded-3xl border border-slate-200/90 dark:border-white/10 max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
                         <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 dark:border-white/10">
                             <div>
                                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -2135,7 +2135,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     required
                                     value={editDocData.title}
                                     onChange={(e) => setEditDocData({ ...editDocData, title: e.target.value })}
-                                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#ff5e36]"
+                                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                                 />
                             </div>
 
@@ -2147,7 +2147,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     type="datetime-local"
                                     value={editDocData.published_at || ''}
                                     onChange={(e) => setEditDocData({ ...editDocData, published_at: e.target.value })}
-                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#ff5e36]"
+                                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                                 />
                                 <p className="text-[11px] text-slate-400 mt-1">
                                     If set to a future date, students cannot see, stream, or download this file until that time.
@@ -2160,7 +2160,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         type="checkbox"
                                         checked={Boolean(editDocData.is_downloadable)}
                                         onChange={(e) => setEditDocData({ ...editDocData, is_downloadable: e.target.checked })}
-                                        className="w-4 h-4 rounded text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="w-4 h-4 rounded text-brand focus:ring-brand"
                                     />
                                     <span className="font-semibold text-slate-700 dark:text-slate-300">
                                         Allow Student Direct Download
@@ -2172,7 +2172,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         type="checkbox"
                                         checked={Boolean(editDocData.is_view_only)}
                                         onChange={(e) => setEditDocData({ ...editDocData, is_view_only: e.target.checked })}
-                                        className="w-4 h-4 rounded text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="w-4 h-4 rounded text-brand focus:ring-brand"
                                     />
                                     <span className="font-semibold text-slate-700 dark:text-slate-300">
                                         Strict View-Only Mode (Anti-Download Protection)
@@ -2184,7 +2184,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         type="checkbox"
                                         checked={Boolean(editDocData.is_universal)}
                                         onChange={(e) => setEditDocData({ ...editDocData, is_universal: e.target.checked })}
-                                        className="w-4 h-4 rounded text-[#ff5e36] focus:ring-[#ff5e36]"
+                                        className="w-4 h-4 rounded text-brand focus:ring-brand"
                                     />
                                     <span className="font-semibold text-slate-700 dark:text-slate-300">
                                         Publish to Universal Library
@@ -2203,7 +2203,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 <button
                                     type="submit"
                                     disabled={editDocProcessing}
-                                    className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#ff5e36] to-[#ff416c] hover:brightness-105 active:scale-95 disabled:opacity-50 shadow-sm"
+                                    className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-brand to-brand-two hover:brightness-105 active:scale-95 disabled:opacity-50 shadow-sm"
                                 >
                                     {editDocProcessing ? 'Saving...' : 'Save Changes'}
                                 </button>
