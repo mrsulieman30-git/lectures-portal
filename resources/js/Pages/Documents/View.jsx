@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import { Head, Link, router } from '@inertiajs/react';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
@@ -273,7 +274,7 @@ export default function DocumentView({
             setIsLoading(false);
         } catch (err) {
             console.error('Document viewer error:', err);
-            setLoadError(err.message || 'Unable to render document in browser.');
+            setLoadError(err.message || tr("Unable to render document in browser."));
             setIsLoading(false);
         }
     }, [isPdf, isDocx, isPpt, fileExt, effectiveStreamUrl, fetchDocumentBuffer]);
@@ -428,7 +429,7 @@ export default function DocumentView({
             className={`min-h-screen bg-slate-950 text-slate-100 flex flex-col ${isViewOnly ? 'select-none' : ''}`}
             onContextMenu={isViewOnly ? (e) => e.preventDefault() : undefined}
         >
-            <Head title={`View: ${document.title || 'Document'}`} />
+            <Head title={tr("View: {0}", document.title || 'Document')} />
 
             {/* Top Toolbar */}
             <header className="h-14 bg-slate-900/90 backdrop-blur-md border-b border-white/10 px-4 sm:px-6 flex items-center justify-between shrink-0 z-30 shadow-md">
@@ -451,7 +452,7 @@ export default function DocumentView({
                             </span>
                         </div>
                         <p className="text-[11px] text-slate-400 truncate">
-                            {document.subject?.title || 'Universal Library'} • {formatBytes(document.file_size)}
+                            {document.subject?.title || tr("Universal Library")} • {formatBytes(document.file_size)}
                         </p>
                     </div>
                 </div>
@@ -463,7 +464,7 @@ export default function DocumentView({
                         <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30 shadow-inner">
                             <Lock className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
                             <span className="hidden sm:inline">{t('protectedReadingMode', 'Protected View-Only Mode')}</span>
-                            <span className="sm:hidden">Protected</span>
+                            <span className="sm:hidden">{tr("Protected")}</span>
                         </div>
                     ) : (
                         document.is_downloadable && (
@@ -489,7 +490,7 @@ export default function DocumentView({
                                 onClick={handlePrevPage}
                                 disabled={pageNum <= 1 || isLoading || pageRendering}
                                 className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-40 disabled:hover:bg-white/10 transition-colors"
-                                title="Previous Page"
+                                title={tr("Previous Page")}
                             >
                                 <ChevronLeft className="w-4 h-4" />
                             </button>
@@ -511,7 +512,7 @@ export default function DocumentView({
                                 onClick={handleNextPage}
                                 disabled={pageNum >= numPages || isLoading || pageRendering}
                                 className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-40 disabled:hover:bg-white/10 transition-colors"
-                                title="Next Page"
+                                title={tr("Next Page")}
                             >
                                 <ChevronRight className="w-4 h-4" />
                             </button>
@@ -523,12 +524,12 @@ export default function DocumentView({
                                     onClick={() => setCurrentSlide((prev) => Math.max(prev - 1, 1))}
                                     disabled={currentSlide <= 1 || isLoading}
                                     className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-40 disabled:hover:bg-white/10 transition-colors"
-                                    title="Previous Slide (or use Left Arrow)"
+                                    title={tr("Previous Slide (or use Left Arrow)")}
                                 >
                                     <ChevronLeft className="w-4 h-4" />
                                 </button>
                                 <div className="flex items-center gap-1.5 font-mono text-slate-300">
-                                    <span className="text-[11px] font-bold text-amber-400">Slide</span>
+                                    <span className="text-[11px] font-bold text-amber-400">{tr("Slide")}</span>
                                     <input
                                         type="number"
                                         min={1}
@@ -546,7 +547,7 @@ export default function DocumentView({
                                     onClick={() => setCurrentSlide((prev) => Math.min(prev + 1, numPages))}
                                     disabled={currentSlide >= numPages || isLoading}
                                     className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-40 disabled:hover:bg-white/10 transition-colors"
-                                    title="Next Slide (or use Right Arrow / Space)"
+                                    title={tr("Next Slide (or use Right Arrow / Space)")}
                                 >
                                     <ChevronRight className="w-4 h-4" />
                                 </button>
@@ -557,25 +558,25 @@ export default function DocumentView({
                                 <button
                                     onClick={() => setViewMode('slide')}
                                     className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1.5 transition-all ${viewMode === 'slide' ? 'bg-brand text-white shadow' : 'text-slate-400 hover:text-white'}`}
-                                    title="Single Slide Presentation"
+                                    title={tr("Single Slide Presentation")}
                                 >
                                     <Presentation className="w-3.5 h-3.5" />
-                                    <span className="hidden sm:inline">Slideshow</span>
+                                    <span className="hidden sm:inline">{tr("Slideshow")}</span>
                                 </button>
                                 <button
                                     onClick={() => setViewMode('continuous')}
                                     className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1.5 transition-all ${viewMode === 'continuous' ? 'bg-brand text-white shadow' : 'text-slate-400 hover:text-white'}`}
-                                    title="All Slides Continuous Scroll"
+                                    title={tr("All Slides Continuous Scroll")}
                                 >
                                     <Layers className="w-3.5 h-3.5" />
-                                    <span className="hidden sm:inline">All Slides</span>
+                                    <span className="hidden sm:inline">{tr("All Slides")}</span>
                                 </button>
                             </div>
                         </div>
                     ) : (
                         <div className="flex items-center gap-2 text-indigo-300 font-mono text-xs">
                             <FileText className="w-4 h-4 text-blue-400" />
-                            <span>Word Document Reader (In-Browser)</span>
+                            <span>{tr("Word Document Reader (In-Browser)")}</span>
                         </div>
                     )}
 
@@ -584,29 +585,29 @@ export default function DocumentView({
                         <button
                             onClick={handleZoomOut}
                             className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 transition-colors"
-                            title="Zoom Out"
+                            title={tr("Zoom Out")}
                         >
                             <ZoomOut className="w-4 h-4" />
                         </button>
                         <button
                             onClick={handleResetZoom}
                             className="font-mono text-[11px] text-slate-300 hover:text-white px-2 py-0.5 rounded-md hover:bg-white/10 transition-colors cursor-pointer w-14 text-center"
-                            title="Click to reset zoom to 100%"
+                            title={tr("Click to reset zoom to 100%")}
                         >
                             {Math.round(scale * 100)}%
                         </button>
                         <button
                             onClick={handleZoomIn}
                             className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 transition-colors"
-                            title="Zoom In"
+                            title={tr("Zoom In")}
                         >
                             <ZoomIn className="w-4 h-4" />
                         </button>
                         {isPdf && (
                             <button
                                 onClick={handleRotate}
-                                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 transition-colors ml-1"
-                                title="Rotate 90°"
+                                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 transition-colors ms-1"
+                                title={tr("Rotate 90°")}
                             >
                                 <RotateCw className="w-4 h-4" />
                             </button>
@@ -614,7 +615,7 @@ export default function DocumentView({
                         <button
                             onClick={toggleFullscreen}
                             className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 transition-colors"
-                            title="Toggle Fullscreen"
+                            title={tr("Toggle Fullscreen")}
                         >
                             {isFullscreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
                         </button>
@@ -629,11 +630,9 @@ export default function DocumentView({
                     <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center opacity-[0.05] select-none overflow-hidden">
                         <div className="rotate-[-25deg] text-center space-y-12">
                             <div className="text-3xl sm:text-5xl font-black uppercase tracking-widest text-white">
-                                {userName || 'AUTHORIZED STUDENT'} {studentId ? `• ${studentId}` : ''}
+                                {userName || tr("AUTHORIZED STUDENT")} {studentId ? `• ${studentId}` : ''}
                             </div>
-                            <div className="text-xl sm:text-2xl font-bold uppercase tracking-widest text-white">
-                                PROTECTED ACADEMIC REFERENCE • DO NOT REDISTRIBUTE
-                            </div>
+                            <div className="text-xl sm:text-2xl font-bold uppercase tracking-widest text-white">{tr("PROTECTED ACADEMIC REFERENCE • DO NOT REDISTRIBUTE")}</div>
                         </div>
                     </div>
                 )}
@@ -646,27 +645,21 @@ export default function DocumentView({
                             {isLoading && (
                                 <div className="flex flex-col items-center justify-center p-12 space-y-3">
                                     <Loader2 className="w-10 h-10 text-indigo-500 animate-spin" />
-                                    <p className="text-sm text-slate-200 font-semibold font-display">
-                                        Rendering Document...
-                                    </p>
-                                    <span className="text-xs text-slate-400 font-mono">
-                                        Canvas Acceleration Active
-                                    </span>
+                                    <p className="text-sm text-slate-200 font-semibold font-display">{tr("Rendering Document...")}</p>
+                                    <span className="text-xs text-slate-400 font-mono">{tr("Canvas Acceleration Active")}</span>
                                 </div>
                             )}
 
                             {loadError && (
                                 <div className="p-8 max-w-md text-center bg-slate-900 rounded-3xl border border-white/10 space-y-4 shadow-2xl">
                                     <AlertCircle className="w-12 h-12 text-rose-500 mx-auto" />
-                                    <h3 className="text-base font-bold text-white font-display">Document Stream Failed</h3>
+                                    <h3 className="text-base font-bold text-white font-display">{tr("Document Stream Failed")}</h3>
                                     <p className="text-xs text-slate-400 leading-relaxed">{loadError}</p>
                                     <button
                                         onClick={loadDocument}
                                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/20"
                                     >
-                                        <RefreshCw className="w-3.5 h-3.5" />
-                                        Retry Streaming
-                                    </button>
+                                        <RefreshCw className="w-3.5 h-3.5" />{tr("Retry Streaming")}</button>
                                 </div>
                             )}
 
@@ -691,27 +684,21 @@ export default function DocumentView({
                             {isLoading && (
                                 <div className="flex flex-col items-center justify-center p-12 space-y-3">
                                     <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
-                                    <p className="text-sm text-slate-200 font-semibold font-display">
-                                        Parsing Word Document...
-                                    </p>
-                                    <span className="text-xs text-slate-400 font-mono">
-                                        DOCX Native Engine
-                                    </span>
+                                    <p className="text-sm text-slate-200 font-semibold font-display">{tr("Parsing Word Document...")}</p>
+                                    <span className="text-xs text-slate-400 font-mono">{tr("DOCX Native Engine")}</span>
                                 </div>
                             )}
 
                             {loadError && (
                                 <div className="p-8 max-w-md text-center bg-slate-900 rounded-3xl border border-white/10 space-y-4 shadow-2xl">
                                     <AlertCircle className="w-12 h-12 text-rose-500 mx-auto" />
-                                    <h3 className="text-base font-bold text-white font-display">Word Document Stream Failed</h3>
+                                    <h3 className="text-base font-bold text-white font-display">{tr("Word Document Stream Failed")}</h3>
                                     <p className="text-xs text-slate-400 leading-relaxed">{loadError}</p>
                                     <button
                                         onClick={loadDocument}
                                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/20"
                                     >
-                                        <RefreshCw className="w-3.5 h-3.5" />
-                                        Retry
-                                    </button>
+                                        <RefreshCw className="w-3.5 h-3.5" />{tr("Retry")}</button>
                                 </div>
                             )}
 
@@ -731,27 +718,21 @@ export default function DocumentView({
                             {isLoading && (
                                 <div className="flex flex-col items-center justify-center p-12 space-y-3">
                                     <Loader2 className="w-10 h-10 text-amber-500 animate-spin" />
-                                    <p className="text-sm text-slate-200 font-semibold font-display">
-                                        Rendering PowerPoint Slides in Browser...
-                                    </p>
-                                    <span className="text-xs text-slate-400 font-mono">
-                                        Native Presentation Engine Active • Zero External Downloads
-                                    </span>
+                                    <p className="text-sm text-slate-200 font-semibold font-display">{tr("Rendering PowerPoint Slides in Browser...")}</p>
+                                    <span className="text-xs text-slate-400 font-mono">{tr("Native Presentation Engine Active • Zero External Downloads")}</span>
                                 </div>
                             )}
 
                             {loadError && (
                                 <div className="p-8 max-w-md text-center bg-slate-900 rounded-3xl border border-white/10 space-y-4 shadow-2xl">
                                     <AlertCircle className="w-12 h-12 text-rose-500 mx-auto" />
-                                    <h3 className="text-base font-bold text-white font-display">Presentation Stream Failed</h3>
+                                    <h3 className="text-base font-bold text-white font-display">{tr("Presentation Stream Failed")}</h3>
                                     <p className="text-xs text-slate-400 leading-relaxed">{loadError}</p>
                                     <button
                                         onClick={loadDocument}
                                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/20"
                                     >
-                                        <RefreshCw className="w-3.5 h-3.5" />
-                                        Retry
-                                    </button>
+                                        <RefreshCw className="w-3.5 h-3.5" />{tr("Retry")}</button>
                                 </div>
                             )}
 
@@ -784,8 +765,7 @@ export default function DocumentView({
                                                 key={idx}
                                                 className="relative shadow-2xl rounded-2xl overflow-hidden border border-slate-700 bg-white inline-block"
                                             >
-                                                <div className="absolute top-2 left-2 z-10 px-2.5 py-1 rounded-md bg-slate-900/80 text-white font-mono text-[11px] backdrop-blur-sm border border-white/10 font-bold shadow-md">
-                                                    Slide {idx + 1} of {slides.length}
+                                                <div className="absolute top-2 start-2 z-10 px-2.5 py-1 rounded-md bg-slate-900/80 text-white font-mono text-[11px] backdrop-blur-sm border border-white/10 font-bold shadow-md">{tr("Slide")}{" "}{idx + 1}{" "}{tr("of")}{" "}{slides.length}
                                                 </div>
                                                 <div 
                                                     className="relative overflow-hidden select-none pptx-slide-viewport"
@@ -807,41 +787,40 @@ export default function DocumentView({
                         /* Presentation & Office Documents Showcase (PPT, PPTX) */
                         <div className="w-full max-w-2xl py-8">
                             <div className="bg-slate-900/90 rounded-3xl border border-white/10 p-8 sm:p-12 text-center space-y-6 shadow-2xl backdrop-blur-xl relative overflow-hidden">
-                                <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
+                                <div className="absolute -top-16 -end-16 w-48 h-48 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
                                 
                                 <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-indigo-600 to-violet-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-indigo-600/30">
                                     <FileSpreadsheet className="w-10 h-10" />
                                 </div>
 
                                 <div className="space-y-2">
-                                    <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase bg-white/10 text-indigo-300 border border-white/15">
-                                        Spreadsheet Guide ({fileExt.toUpperCase()})
+                                    <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase bg-white/10 text-indigo-300 border border-white/15">{tr("Spreadsheet Guide (")}{fileExt.toUpperCase()})
                                     </span>
                                 <h3 className="text-xl font-extrabold text-white font-display">
                                     {document.title}
                                 </h3>
                                 <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
-                                    {document.description || 'Verified course reference material cataloged in the academic portal.'}
+                                    {document.description || tr("Verified course reference material cataloged in the academic portal.")}
                                 </p>
                             </div>
 
                             <div className="p-4 rounded-2xl bg-slate-950/60 border border-white/5 space-y-2.5 text-xs text-slate-400 font-mono">
                                 <div className="flex justify-between">
-                                    <span>File Format:</span>
+                                    <span>{tr("File Format:")}</span>
                                     <span className="text-white font-bold uppercase">{fileExt}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span>File Size:</span>
+                                    <span>{tr("File Size:")}</span>
                                     <span className="text-white font-bold">{formatBytes(document.file_size)}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span>Access Mode:</span>
+                                    <span>{tr("Access Mode:")}</span>
                                     <span className={isViewOnly ? 'text-amber-400 font-bold' : 'text-emerald-400 font-bold'}>
-                                        {isViewOnly ? 'Protected (View-Only)' : 'Download Permitted'}
+                                        {isViewOnly ? tr("Protected (View-Only)") : tr("Download Permitted")}
                                     </span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span>Original File:</span>
+                                    <span>{tr("Original File:")}</span>
                                     <span className="text-white truncate max-w-[220px]">{document.file_name}</span>
                                 </div>
                             </div>
@@ -849,7 +828,7 @@ export default function DocumentView({
                             {isViewOnly ? (
                                 <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs flex items-center justify-center gap-2">
                                     <Lock className="w-4 h-4 text-amber-400 shrink-0" />
-                                    <span>Protected Content: Downloading and unauthorized copying are strictly disabled.</span>
+                                    <span>{tr("Protected Content: Downloading and unauthorized copying are strictly disabled.")}</span>
                                 </div>
                             ) : (
                                 document.is_downloadable && (
@@ -857,9 +836,7 @@ export default function DocumentView({
                                         href={route('documents.download', document.id)}
                                         className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/30 hover:scale-105 active:scale-95 transition-all"
                                     >
-                                        <Download className="w-4 h-4" />
-                                        Download {fileExt.toUpperCase()} File
-                                    </a>
+                                        <Download className="w-4 h-4" />{tr("Download")}{" "}{fileExt.toUpperCase()}{" "}{tr("File")}</a>
                                 )
                             )}
                         </div>
@@ -875,18 +852,14 @@ export default function DocumentView({
                             {formatBytes(document.file_size)} • {fileExt.toUpperCase()}
                         </p>
                         {isViewOnly ? (
-                            <p className="text-xs text-amber-400 font-semibold">
-                                Protected reading mode active.
-                            </p>
+                            <p className="text-xs text-amber-400 font-semibold">{tr("Protected reading mode active.")}</p>
                         ) : (
                             document.is_downloadable && (
                                 <a
                                     href={route('documents.download', document.id)}
                                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/20"
                                 >
-                                    <Download className="w-4 h-4" />
-                                    Download File
-                                </a>
+                                    <Download className="w-4 h-4" />{tr("Download File")}</a>
                             )
                         )}
                     </div>

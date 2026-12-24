@@ -23,6 +23,7 @@ use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\UniversityController;
 use App\Models\Assignment;
 use App\Models\LectureSchedule;
+use App\Http\Controllers\PreferenceController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -293,3 +294,6 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+Route::post('/locale', [PreferenceController::class, 'locale'])->name('locale.update');
+Route::post('/assistant', [PreferenceController::class, 'assistant'])->middleware('auth')->name('assistant.update');

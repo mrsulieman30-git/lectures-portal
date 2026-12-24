@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router } from '@inertiajs/react';
 import { 
@@ -31,34 +32,28 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
             header={
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
-                        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
-                            Course &amp; Lecture Cabinets
-                        </h2>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                            Individual subject cabinets containing lectures, assignments, and student files.
-                        </p>
+                        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white font-display">{tr("Course & Lecture Cabinets")}</h2>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{tr("Individual subject cabinets containing lectures, assignments, and student files.")}</p>
                     </div>
                     <div className="flex items-center gap-2">
                         <Link
                             href={route('admin.recycle-bin.index')}
                             className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 text-xs font-bold border border-slate-200/80 dark:border-white/10 transition-all shadow-xs"
-                            title="Open Recycle Bin"
+                            title={tr("Open Recycle Bin")}
                         >
                             <Trash2 className="w-4 h-4 text-rose-500" />
-                            <span>Recycle Bin</span>
+                            <span>{tr("Recycle Bin")}</span>
                         </Link>
                         <Link
                             href={route('admin.subjects.create')}
                             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-sm shadow-brand/25 transition-all hover:scale-105 active:scale-95"
                         >
-                            <Plus className="w-4 h-4" />
-                            New Subject Cabinet
-                        </Link>
+                            <Plus className="w-4 h-4" />{tr("New Subject Cabinet")}</Link>
                     </div>
                 </div>
             }
         >
-            <Head title="Course Cabinets" />
+            <Head title={tr("Course Cabinets")} />
 
             <div className="py-8">
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8 space-y-6">
@@ -72,9 +67,7 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
                                     ? 'bg-brand text-white shadow-sm shadow-brand/25' 
                                     : 'bg-white dark:bg-night-950 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-200/90 dark:border-white/10'
                             }`}
-                        >
-                            All Universities
-                        </button>
+                        >{tr("All Universities")}</button>
                         {universities.map((uni) => (
                             <button
                                 key={uni.id}
@@ -96,15 +89,13 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
                             <div className="w-12 h-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mx-auto mb-3">
                                 <BookOpen className="w-6 h-6" />
                             </div>
-                            <h3 className="text-base font-bold text-slate-900 dark:text-white">No Course Cabinets Found</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Create your first subject cabinet to start uploading lectures and textbooks.</p>
+                            <h3 className="text-base font-bold text-slate-900 dark:text-white">{tr("No Course Cabinets Found")}</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">{tr("Create your first subject cabinet to start uploading lectures and textbooks.")}</p>
                             <Link
                                 href={route('admin.subjects.create')}
                                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-sm shadow-brand/25"
                             >
-                                <Plus className="w-3.5 h-3.5" />
-                                Create Subject Cabinet
-                            </Link>
+                                <Plus className="w-3.5 h-3.5" />{tr("Create Subject Cabinet")}</Link>
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -121,13 +112,11 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
                                                     className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold tracking-wider"
                                                     style={{ backgroundColor: `${subj.color || '#ff5e36'}15`, color: subj.color || '#ff5e36' }}
                                                 >
-                                                    {subj.code || 'COURSE'}
+                                                    {subj.code || tr("COURSE")}
                                                 </span>
                                                 {(subj.shared_instances_count > 0 || subj.original_subject_id) && (
                                                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand/10 text-brand border border-brand/20">
-                                                        <Globe className="w-3 h-3" />
-                                                        Shared
-                                                    </span>
+                                                        <Globe className="w-3 h-3" />{tr("Shared")}</span>
                                                 )}
                                             </div>
                                             <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-brand transition-colors" />
@@ -139,17 +128,17 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
                                         
                                         <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">
                                             <Building2 className="w-3.5 h-3.5 text-slate-400" />
-                                            <span>{subj.university?.name}</span>
+                                            <span>{tr(subj.university?.name)}</span>
                                             {subj.semester && (
                                                 <>
                                                     <span>•</span>
-                                                    <span>{subj.semester.name}</span>
+                                                    <span>{tr(subj.semester.name)}</span>
                                                 </>
                                             )}
                                         </div>
 
                                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-3 line-clamp-2 leading-relaxed">
-                                            {subj.description || 'No description provided.'}
+                                            {subj.description || tr("No description provided.")}
                                         </p>
                                     </div>
 
@@ -157,16 +146,12 @@ export default function SubjectsIndex({ subjects = { data: [] }, universities = 
                                         <div className="flex items-center gap-3">
                                             <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-300">
                                                 <FileText className="w-3.5 h-3.5 text-brand" />
-                                                {subj.documents_count || 0} Files
-                                            </span>
+                                                {subj.documents_count || 0}{" "}{tr("Files")}</span>
                                             <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-300">
                                                 <GraduationCap className="w-3.5 h-3.5 text-emerald-500" />
-                                                {subj.assignments_count || 0} Tasks
-                                            </span>
+                                                {subj.assignments_count || 0}{" "}{tr("Tasks")}</span>
                                         </div>
-                                        <span className="font-bold text-brand group-hover:underline">
-                                            Open Cabinet &rarr;
-                                        </span>
+                                        <span className="font-bold text-brand group-hover:underline">{tr("Open Cabinet →")}</span>
                                     </div>
                                 </Link>
                             ))}

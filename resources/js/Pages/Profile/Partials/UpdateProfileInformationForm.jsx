@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
@@ -40,12 +41,12 @@ export default function UpdateProfileInformation({
 
         // Validation
         if (!file.type.startsWith('image/')) {
-            setAvatarError('Please select a valid image file (JPG, PNG, WEBP, or GIF).');
+            setAvatarError(tr("Please select a valid image file (JPG, PNG, WEBP, or GIF)."));
             return;
         }
 
         if (file.size > 4 * 1024 * 1024) {
-            setAvatarError('Image size must be less than 4MB.');
+            setAvatarError(tr("Image size must be less than 4MB."));
             return;
         }
 
@@ -69,13 +70,13 @@ export default function UpdateProfileInformation({
             onError: (err) => {
                 setAvatarProcessing(false);
                 setPreviewUrl(null);
-                setAvatarError(err.avatar || 'Failed to upload profile picture. Please try again.');
+                setAvatarError(err.avatar || tr("Failed to upload profile picture. Please try again."));
             },
         });
     };
 
     const handleDeleteAvatar = () => {
-        if (!confirm('Are you sure you want to remove your profile picture?')) return;
+        if (!confirm(tr("Are you sure you want to remove your profile picture?"))) return;
 
         setAvatarProcessing(true);
         setAvatarError(null);
@@ -91,7 +92,7 @@ export default function UpdateProfileInformation({
             },
             onError: () => {
                 setAvatarProcessing(false);
-                setAvatarError('Failed to remove profile picture.');
+                setAvatarError(tr("Failed to remove profile picture."));
             },
         });
     };
@@ -107,12 +108,10 @@ export default function UpdateProfileInformation({
     return (
         <section className={className}>
             <header>
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                    Profile Information
-                </h2>
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white">{tr("Profile Information")}</h2>
 
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                    {portal.academics ? 'Update your photo and details.' : "Update your account's profile photo, details, and gender personalization."}
+                    {portal.academics ? tr("Update your photo and details.") : tr("Update your account's profile photo, details, and gender personalization.")}
                 </p>
             </header>
 
@@ -141,21 +140,17 @@ export default function UpdateProfileInformation({
                     <label
                         htmlFor="avatar-upload-input"
                         className="absolute inset-0 bg-black/40 text-white rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center cursor-pointer backdrop-blur-[2px]"
-                        title="Upload new profile picture"
+                        title={tr("Upload new profile picture")}
                     >
                         <Camera className="w-6 h-6" />
-                        <span className="text-[10px] font-bold mt-1">Change</span>
+                        <span className="text-[10px] font-bold mt-1">{tr("Change")}</span>
                     </label>
                 </div>
 
-                <div className="flex-1 text-center sm:text-left space-y-2">
+                <div className="flex-1 text-center sm:text-start space-y-2">
                     <div>
-                        <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-                            Profile Picture
-                        </h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                            Upload your portrait (JPG, PNG, or WEBP, max 4MB). It will appear across the portal header and assignments.
-                        </p>
+                        <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">{tr("Profile Picture")}</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{tr("Upload your portrait (JPG, PNG, or WEBP, max 4MB). It will appear across the portal header and assignments.")}</p>
                     </div>
 
                     <input
@@ -175,7 +170,7 @@ export default function UpdateProfileInformation({
                             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand to-brand-dark shadow-sm shadow-brand/30 hover:opacity-95 active:scale-95 transition-all disabled:opacity-50"
                         >
                             <Upload className="w-3.5 h-3.5" />
-                            <span>{avatarProcessing ? 'Uploading...' : 'Upload Photo'}</span>
+                            <span>{avatarProcessing ? tr("Uploading...") : tr("Upload Photo")}</span>
                         </button>
 
                         {(user.avatar_url || previewUrl) && (
@@ -186,7 +181,7 @@ export default function UpdateProfileInformation({
                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 active:scale-95 transition-all disabled:opacity-50"
                             >
                                 <Trash2 className="w-3.5 h-3.5" />
-                                <span>Remove</span>
+                                <span>{tr("Remove")}</span>
                             </button>
                         )}
                     </div>
@@ -200,7 +195,7 @@ export default function UpdateProfileInformation({
                     {avatarSuccess && (
                         <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
                             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                            <span>Profile picture updated successfully!</span>
+                            <span>{tr("Profile picture updated successfully!")}</span>
                         </div>
                     )}
                 </div>
@@ -215,18 +210,14 @@ export default function UpdateProfileInformation({
                             </svg>
                         </div>
                         <div>
-                            <h4 className="text-xs font-bold text-amber-900 dark:text-amber-200">
-                                Official Name Change Pending Verification
-                            </h4>
-                            <p className="text-xs text-amber-700 dark:text-amber-300 mt-0.5">
-                                You requested to update your name to <strong className="font-bold text-amber-950 dark:text-white">"{user.pending_name}"</strong>. This is awaiting authorization from your professor.
-                            </p>
+                            <h4 className="text-xs font-bold text-amber-900 dark:text-amber-200">{tr("Official Name Change Pending Verification")}</h4>
+                            <p className="text-xs text-amber-700 dark:text-amber-300 mt-0.5">{tr("You requested to update your name to")}{" "}<strong className="font-bold text-amber-950 dark:text-white">"{user.pending_name}"</strong>{tr(". This is awaiting authorization from your professor.")}</p>
                         </div>
                     </div>
                 )}
 
                 <div>
-                    <InputLabel htmlFor="name" value="Name" />
+                    <InputLabel htmlFor="name" value={tr("Name")} />
 
                     <TextInput
                         id="name"
@@ -239,16 +230,14 @@ export default function UpdateProfileInformation({
                     />
 
                     {user.role === 'student' && (
-                        <p className="text-[11px] text-slate-500 mt-1">
-                            Note: Since you are registered as a student, official name modifications require instructor review.
-                        </p>
+                        <p className="text-[11px] text-slate-500 mt-1">{tr("Note: Since you are registered as a student, official name modifications require instructor review.")}</p>
                     )}
 
                     <InputError className="mt-2" message={errors.name} />
                 </div>
 
                 <div>
-                    <InputLabel htmlFor="email" value="Email" />
+                    <InputLabel htmlFor="email" value={tr("Email")} />
 
                     <TextInput
                         id="email"
@@ -265,16 +254,14 @@ export default function UpdateProfileInformation({
 
                 {/* Gender Personalization */}
                 {!portal.academics && <div>
-                    <InputLabel value="Gender & Theme Accent" />
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 mb-2.5">
-                        Select your gender to customize lecture preview tabs and status highlights.
-                    </p>
+                    <InputLabel value={tr("Gender & Theme Accent")} />
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 mb-2.5">{tr("Select your gender to customize lecture preview tabs and status highlights.")}</p>
 
                     <div className="grid grid-cols-2 gap-3 max-w-md">
                         <button
                             type="button"
                             onClick={() => setData('gender', 'male')}
-                            className={`p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all ${
+                            className={`p-3.5 rounded-2xl border text-start flex items-center justify-between transition-all ${
                                 data.gender === 'male'
                                     ? 'bg-orange-50 dark:bg-orange-950/40 border-brand ring-2 ring-brand/30 shadow-sm'
                                     : 'bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-slate-300'
@@ -285,8 +272,8 @@ export default function UpdateProfileInformation({
                                     M
                                 </span>
                                 <div>
-                                    <div className="text-sm font-bold text-slate-900 dark:text-white">Male</div>
-                                    <div className="text-[11px] text-orange-600 dark:text-orange-400 font-medium">Nimbuzz Coral</div>
+                                    <div className="text-sm font-bold text-slate-900 dark:text-white">{tr("Male")}</div>
+                                    <div className="text-[11px] text-orange-600 dark:text-orange-400 font-medium">{tr("Nimbuzz Coral")}</div>
                                 </div>
                             </div>
                             {data.gender === 'male' && (
@@ -297,7 +284,7 @@ export default function UpdateProfileInformation({
                         <button
                             type="button"
                             onClick={() => setData('gender', 'female')}
-                            className={`p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all ${
+                            className={`p-3.5 rounded-2xl border text-start flex items-center justify-between transition-all ${
                                 data.gender === 'female'
                                     ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-500 ring-2 ring-rose-500/30 shadow-sm'
                                     : 'bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-slate-300'
@@ -308,8 +295,8 @@ export default function UpdateProfileInformation({
                                     F
                                 </span>
                                 <div>
-                                    <div className="text-sm font-bold text-slate-900 dark:text-white">Female</div>
-                                    <div className="text-[11px] text-rose-600 dark:text-rose-400 font-medium">Rose Blossom</div>
+                                    <div className="text-sm font-bold text-slate-900 dark:text-white">{tr("Female")}</div>
+                                    <div className="text-[11px] text-rose-600 dark:text-rose-400 font-medium">{tr("Rose Blossom")}</div>
                                 </div>
                             </div>
                             {data.gender === 'female' && (
@@ -323,29 +310,22 @@ export default function UpdateProfileInformation({
 
                 {mustVerifyEmail && user.email_verified_at === null && (
                     <div>
-                        <p className="mt-2 text-sm text-gray-800">
-                            Your email address is unverified.
-                            <Link
+                        <p className="mt-2 text-sm text-gray-800">{tr("Your email address is unverified.")}<Link
                                 href={route('verification.send')}
                                 method="post"
                                 as="button"
                                 className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-                            >
-                                Click here to re-send the verification email.
-                            </Link>
+                            >{tr("Click here to re-send the verification email.")}</Link>
                         </p>
 
                         {status === 'verification-link-sent' && (
-                            <div className="mt-2 text-sm font-medium text-green-600">
-                                A new verification link has been sent to your
-                                email address.
-                            </div>
+                            <div className="mt-2 text-sm font-medium text-green-600">{tr("A new verification link has been sent to your email address.")}</div>
                         )}
                     </div>
                 )}
 
                 <div className="flex items-center gap-4">
-                    <PrimaryButton disabled={processing}>Save</PrimaryButton>
+                    <PrimaryButton disabled={processing}>{tr("Save")}</PrimaryButton>
 
                     <Transition
                         show={recentlySuccessful}
@@ -354,9 +334,7 @@ export default function UpdateProfileInformation({
                         leave="transition ease-in-out"
                         leaveTo="opacity-0"
                     >
-                        <p className="text-sm text-gray-600">
-                            Saved.
-                        </p>
+                        <p className="text-sm text-gray-600">{tr("Saved.")}</p>
                     </Transition>
                 </div>
             </form>

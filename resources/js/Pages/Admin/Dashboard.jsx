@@ -1,3 +1,4 @@
+import { tr, dateLocale } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import TiltCard3D from '@/Components/TiltCard3D';
@@ -32,7 +33,7 @@ export default function Dashboard({ stats = {}, pendingUsers = [], recentActivit
     };
 
     const handleReject = (userId) => {
-        if (confirm('Are you sure you want to reject this registration?')) {
+        if (confirm(tr("Are you sure you want to reject this registration?"))) {
             post(route('admin.users.reject', userId), {
                 preserveScroll: true,
             });
@@ -128,7 +129,7 @@ export default function Dashboard({ stats = {}, pendingUsers = [], recentActivit
                 </div>
             }
         >
-            <Head title="Admin Command Center" />
+            <Head title={tr("Admin Command Center")} />
 
             <div className="py-8">
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8 space-y-8">
@@ -173,9 +174,7 @@ export default function Dashboard({ stats = {}, pendingUsers = [], recentActivit
                                         </div>
                                         <div className="mt-4 pt-3 border-t border-slate-100/80 flex items-center justify-between text-xs text-slate-500">
                                             <span>{card.badge}</span>
-                                            <span className="font-bold text-brand flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                                                Manage &rarr;
-                                            </span>
+                                            <span className="font-bold text-brand flex items-center gap-1 group-hover:translate-x-1 transition-transform">{tr("Manage →")}</span>
                                         </div>
                                     </TiltCard3D>
                                 </Link>
@@ -185,41 +184,33 @@ export default function Dashboard({ stats = {}, pendingUsers = [], recentActivit
 
                     {/* Secondary Quick Metrics in Liquid Glass Dark Panel */}
                     <div className="relative overflow-hidden liquid-glass-dark rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-white/10">
-                        <div className="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
-                        <div className="absolute -left-16 -bottom-16 w-56 h-56 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
+                        <div className="absolute -end-16 -top-16 w-56 h-56 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
+                        <div className="absolute -start-16 -bottom-16 w-56 h-56 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
                         
                         <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-6">
-                            <div className="border-r border-white/10 pr-4">
+                            <div className="border-e border-white/10 pe-4">
                                 <div className="text-slate-400 text-xs font-medium uppercase tracking-wider">{t('totalRegisteredUsers')}</div>
                                 <div className="text-3xl font-extrabold mt-1.5 font-display text-white tracking-tight">{stats.totalUsers || 0}</div>
                                 <div className="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                                    All accounts
-                                </div>
+                                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />{tr("All accounts")}</div>
                             </div>
-                            <div className="border-r border-white/10 pr-4">
+                            <div className="border-e border-white/10 pe-4">
                                 <div className="text-slate-400 text-xs font-medium uppercase tracking-wider">{t('approvedStudents')}</div>
                                 <div className="text-3xl font-extrabold mt-1.5 font-display text-emerald-400 tracking-tight">{stats.approvedStudents || 0}</div>
                                 <div className="text-[11px] text-emerald-400/80 mt-1 flex items-center gap-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                                    Authorized
-                                </div>
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />{tr("Authorized")}</div>
                             </div>
-                            <div className="border-r border-white/10 pr-4">
+                            <div className="border-e border-white/10 pe-4">
                                 <div className="text-slate-400 text-xs font-medium uppercase tracking-wider">{t('activeAssignments')}</div>
                                 <div className="text-3xl font-extrabold mt-1.5 font-display text-indigo-400 tracking-tight">{stats.totalAssignments || 0}</div>
                                 <div className="text-[11px] text-indigo-300/80 mt-1 flex items-center gap-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
-                                    Cabinet tasks
-                                </div>
+                                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />{tr("Cabinet tasks")}</div>
                             </div>
                             <div>
                                 <div className="text-slate-400 text-xs font-medium uppercase tracking-wider">{t('pendingSubmissions')}</div>
                                 <div className="text-3xl font-extrabold mt-1.5 font-display text-amber-400 tracking-tight">{stats.pendingSubmissions || 0}</div>
                                 <div className="text-[11px] text-amber-300/80 mt-1 flex items-center gap-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                                    Need review
-                                </div>
+                                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />{tr("Need review")}</div>
                             </div>
                         </div>
                     </div>
@@ -262,13 +253,13 @@ export default function Dashboard({ stats = {}, pendingUsers = [], recentActivit
                                 </div>
                             ) : (
                                 <div className="overflow-x-auto">
-                                    <table className="w-full text-left text-sm text-slate-600">
+                                    <table className="w-full text-start text-sm text-slate-600">
                                         <thead className="bg-slate-50/60 backdrop-blur-sm text-[11px] font-semibold uppercase tracking-wider text-slate-500 border-b border-slate-100">
                                             <tr>
                                                 <th className="px-6 py-3.5">{t('studentDetails')}</th>
                                                 <th className="px-6 py-3.5">{t('universityAndId')}</th>
                                                 <th className="px-6 py-3.5">{t('registrationIp')}</th>
-                                                <th className="px-6 py-3.5 text-right">{t('actions')}</th>
+                                                <th className="px-6 py-3.5 text-end">{t('actions')}</th>
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-slate-100/60 bg-white/30">
@@ -279,13 +270,13 @@ export default function Dashboard({ stats = {}, pendingUsers = [], recentActivit
                                                         <div className="text-xs text-slate-500">{user.email}</div>
                                                     </td>
                                                     <td className="px-6 py-4">
-                                                        <div className="text-slate-800 font-medium">{user.university?.name || 'Unassigned'}</div>
-                                                        <div className="text-xs font-mono text-brand bg-brand/10 inline-block px-1.5 py-0.5 rounded border border-brand/20 mt-0.5">{user.student_id_no || 'No ID'}</div>
+                                                        <div className="text-slate-800 font-medium">{user.university?.name || tr("Unassigned")}</div>
+                                                        <div className="text-xs font-mono text-brand bg-brand/10 inline-block px-1.5 py-0.5 rounded border border-brand/20 mt-0.5">{user.student_id_no || tr("No ID")}</div>
                                                     </td>
                                                     <td className="px-6 py-4 text-xs font-mono text-slate-500">
                                                         {user.registration_ip_address || '127.0.0.1'}
                                                     </td>
-                                                    <td className="px-6 py-4 text-right">
+                                                    <td className="px-6 py-4 text-end">
                                                         <div className="inline-flex items-center gap-2">
                                                             <button
                                                                 onClick={() => handleApprove(user.id)}
@@ -345,11 +336,11 @@ export default function Dashboard({ stats = {}, pendingUsers = [], recentActivit
                                             <div className="w-2 h-2 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
                                             <div className="flex-1 min-w-0">
                                                 <p className="text-xs text-slate-800">
-                                                    <span className="font-semibold">{log.user?.name || 'System'}</span>{' '}
-                                                    <span className="text-slate-500">{log.action.replace('_', ' ')}</span>
+                                                    <span className="font-semibold">{log.user?.name || tr("System")}</span>{' '}
+                                                    <span className="text-slate-500">{tr(log.action.replace('_', ' '))}</span>
                                                 </p>
                                                 <p className="text-[10px] text-slate-400 mt-0.5">
-                                                    {new Date(log.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • IP {log.ip_address}
+                                                    {new Date(log.created_at).toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit' })}{" "}{tr("• IP")}{" "}{log.ip_address}
                                                 </p>
                                             </div>
                                         </div>

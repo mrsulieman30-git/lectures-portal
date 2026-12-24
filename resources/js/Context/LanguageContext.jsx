@@ -1,3 +1,4 @@
+import { isArabic, tr } from '@/i18n/tr';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { translations } from '@/i18n/translations';
 import { Globe } from 'lucide-react';
@@ -8,7 +9,7 @@ export function LanguageProvider({ children }) {
     const [locale, setLocaleState] = useState('en');
 
     useEffect(() => {
-        // The Bahri edition is English only.
+        // The Bahri edition takes its language (English or Arabic) from the page itself.
         const savedLocale = document.documentElement.classList.contains('uob') ? 'en' : localStorage.getItem('portal_locale');
         if (savedLocale && (savedLocale === 'en' || savedLocale === 'so')) {
             setLocaleState(savedLocale);
@@ -21,6 +22,7 @@ export function LanguageProvider({ children }) {
     };
 
     const t = (key, fallback = '') => {
+        if (isArabic) return tr(translations.en[key] ?? (fallback || key));
         if (translations[locale] && translations[locale][key] !== undefined) {
             return translations[locale][key];
         }

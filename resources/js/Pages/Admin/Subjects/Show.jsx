@@ -1,3 +1,4 @@
+import { tr, dateLocale } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import LessonLinks from '@/Components/LessonLinks';
 import { Head, Link, useForm, router, usePage } from '@inertiajs/react';
@@ -182,7 +183,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
     };
 
     const handleSyncMaterials = () => {
-        if (confirm('Synchronize new documents from this cabinet to all other campus cabinets sharing this course?')) {
+        if (confirm(tr("Synchronize new documents from this cabinet to all other campus cabinets sharing this course?"))) {
             router.post(route('admin.subjects.sync', subject.id), {}, { preserveScroll: true });
         }
     };
@@ -420,16 +421,16 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         color: subject.color || '#4f46e5'
                                     }}
                                 >
-                                    {subject.code || 'COURSE'}
+                                    {subject.code || tr("COURSE")}
                                 </span>
                                 <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 font-display">
                                     {subject.title}
                                 </h2>
                             </div>
                             <p className="text-sm text-slate-500 mt-1 flex items-center gap-2">
-                                <span className="font-medium text-slate-700">{subject.university?.name}</span>
+                                <span className="font-medium text-slate-700">{tr(subject.university?.name)}</span>
                                 <span>•</span>
-                                <span>{subject.semester?.name}</span>
+                                <span>{tr(subject.semester?.name)}</span>
                             </p>
                         </div>
                     </div>
@@ -437,42 +438,42 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                     <div className="flex flex-wrap items-center gap-2">
                         {portal.academics && (
                             <>
-                                <Link href={route('teaching.marks', subject.id)} className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200">Marks</Link>
-                                <Link href={route('teaching.attendance', subject.id)} className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200">Attendance</Link>
+                                <Link href={route('teaching.marks', subject.id)} className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200">{tr("Marks")}</Link>
+                                <Link href={route('teaching.attendance', subject.id)} className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200">{tr("Attendance")}</Link>
                             </>
                         )}
                         {isAdmin && (<>
                         <button
                             onClick={() => setShowTransferModal(true)}
                             className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200/80 dark:border-white/10 transition-all shadow-sm hover:scale-105 active:scale-95"
-                            title="Transfer this subject to a different university or semester"
+                            title={tr("Transfer this subject to a different university or semester")}
                         >
                             <ArrowRightLeft className="w-4 h-4 text-cyan-600" />
-                            <span>Transfer</span>
+                            <span>{tr("Transfer")}</span>
                         </button>
 
                         <button
                             onClick={() => setShowShareModal(true)}
                             className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200/80 dark:border-white/10 transition-all shadow-sm hover:scale-105 active:scale-95"
-                            title="Share this subject with another university or semester (separate analytics)"
+                            title={tr("Share this subject with another university or semester (separate analytics)")}
                         >
                             <Share2 className="w-4 h-4 text-brand" />
-                            <span>Share to Campus</span>
+                            <span>{tr("Share to Campus")}</span>
                         </button>
 
                         <Link
                             href={route('admin.subjects.edit', subject.id)}
                             className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200/80 dark:border-white/10 transition-all shadow-sm hover:scale-105 active:scale-95"
-                            title="Edit Subject Cabinet Settings"
+                            title={tr("Edit Subject Cabinet Settings")}
                         >
                             <Edit3 className="w-4 h-4 text-slate-500" />
-                            <span>Edit</span>
+                            <span>{tr("Edit")}</span>
                         </Link>
 
                         <button
                             onClick={handleDeleteSubject}
                             className="p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900 transition-colors"
-                            title="Move to Recycle Bin"
+                            title={tr("Move to Recycle Bin")}
                         >
                             <Trash2 className="w-4 h-4" />
                         </button>
@@ -482,26 +483,22 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             <a
                                 href={route('subjects.download-pack', subject.id)}
                                 className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold border border-slate-200/80 transition-all shadow-sm hover:scale-105 active:scale-95"
-                                title="Download all downloadable lecture slides as a single ZIP archive"
+                                title={tr("Download all downloadable lecture slides as a single ZIP archive")}
                             >
                                 <DownloadCloud className="w-4 h-4 text-indigo-600" />
-                                <span>Pack (.zip)</span>
+                                <span>{tr("Pack (.zip)")}</span>
                             </a>
                         )}
                         <button
                             onClick={() => setShowUploadModal(true)}
                             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand to-brand-two hover:brightness-105 text-white text-xs font-bold shadow-md shadow-brand/25 transition-all hover:scale-105 active:scale-95"
                         >
-                            <Upload className="w-4 h-4" />
-                            Upload Material
-                        </button>
+                            <Upload className="w-4 h-4" />{tr("Upload Material")}</button>
                         <button
                             onClick={() => setShowAssignmentModal(true)}
                             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 text-white text-xs font-bold shadow-md shadow-slate-900/20 transition-all hover:scale-105 active:scale-95"
                         >
-                            <Plus className="w-4 h-4" />
-                            New Assignment
-                        </button>
+                            <Plus className="w-4 h-4" />{tr("New Assignment")}</button>
                     </div>
                 </div>
             }
@@ -512,11 +509,11 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8 space-y-6">
 
                     <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-slate-900 p-4 text-sm">
-                        <span className="font-black">Teachers: </span>
-                        {teachers.map((x) => x.name).join(', ') || 'none assigned yet'}
+                        <span className="font-black">{tr("Teachers:")}{" "}</span>
+                        {teachers.map((x) => x.name).join(', ') || tr("none assigned yet")}
                         {isAdmin && (
                             <details className="mt-2">
-                                <summary className="cursor-pointer text-xs font-bold text-brand">Assign teachers</summary>
+                                <summary className="cursor-pointer text-xs font-bold text-brand">{tr("Assign teachers")}</summary>
                                 <div className="mt-2 flex flex-wrap gap-3">
                                     {availableTeachers.map((x) => {
                                         const ids = teachers.map((y) => y.id);
@@ -532,7 +529,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                             </label>
                                         );
                                     })}
-                                    {availableTeachers.length === 0 && <p className="text-xs text-slate-500">No teacher accounts yet. Give a user the Teacher role on the users page, or approve a teacher registration.</p>}
+                                    {availableTeachers.length === 0 && <p className="text-xs text-slate-500">{tr("No teacher accounts yet. Give a user the Teacher role on the users page, or approve a teacher registration.")}</p>}
                                 </div>
                             </details>
                         )}
@@ -548,8 +545,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                             }`}
                         >
-                            <FileText className="w-4 h-4" />
-                            Cabinet Files ({(subject.documents || []).length})
+                            <FileText className="w-4 h-4" />{tr("Cabinet Files (")}{(subject.documents || []).length})
                         </button>
                         <button
                             onClick={() => setActiveTab('assignments')}
@@ -559,8 +555,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                             }`}
                         >
-                            <GraduationCap className="w-4 h-4" />
-                            Assignments ({(subject.assignments || []).length})
+                            <GraduationCap className="w-4 h-4" />{tr("Assignments (")}{(subject.assignments || []).length})
                         </button>
                         <button
                             onClick={() => setActiveTab('links')}
@@ -570,8 +565,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                             }`}
                         >
-                            <Globe className="w-4 h-4" />
-                            Lesson Links ({links.length})
+                            <Globe className="w-4 h-4" />{tr("Lesson Links (")}{links.length})
                         </button>
                         <button
                             onClick={() => setActiveTab('notices')}
@@ -581,8 +575,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                             }`}
                         >
-                            <AlertCircle className="w-4 h-4" />
-                            Bulletins & Notices ({(subject.updates || []).length})
+                            <AlertCircle className="w-4 h-4" />{tr("Bulletins & Notices (")}{(subject.updates || []).length})
                         </button>
                         <button
                             onClick={() => setActiveTab('students')}
@@ -592,8 +585,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                             }`}
                         >
-                            <Users className="w-4 h-4" />
-                            Students ({(subject.active_students || []).length})
+                            <Users className="w-4 h-4" />{tr("Students (")}{(subject.active_students || []).length})
                         </button>
                         {isAdmin && (
                         <button
@@ -605,7 +597,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             }`}
                         >
                             <Globe className="w-4 h-4" />
-                            <span>Campus Network</span>
+                            <span>{tr("Campus Network")}</span>
                             <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
                                 activeTab === 'network' ? 'bg-white text-brand' : 'bg-brand/15 text-brand'
                             }`}>
@@ -623,29 +615,25 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     <div className="w-12 h-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mx-auto mb-3">
                                         <FileText className="w-6 h-6" />
                                     </div>
-                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">Cabinet is Empty</h3>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">
-                                        Upload your lecture presentations, official textbook chapters, and exam materials.
-                                    </p>
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">{tr("Cabinet is Empty")}</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">{tr("Upload your lecture presentations, official textbook chapters, and exam materials.")}</p>
                                     <button
                                         onClick={() => setShowUploadModal(true)}
                                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/20 transition-all"
                                     >
-                                        <Upload className="w-3.5 h-3.5" />
-                                        Upload Files
-                                    </button>
+                                        <Upload className="w-3.5 h-3.5" />{tr("Upload Files")}</button>
                                 </div>
                             ) : (
                                 <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-white/10 shadow-sm overflow-hidden">
                                     <div className="overflow-x-auto w-full scrollbar-thin">
-                                        <table className="w-full min-w-[700px] text-left text-sm text-slate-600 dark:text-slate-300">
+                                        <table className="w-full min-w-[700px] text-start text-sm text-slate-600 dark:text-slate-300">
                                             <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/10">
                                                 <tr>
-                                                    <th className="px-6 py-3.5">Material Title & Format</th>
-                                                    <th className="px-6 py-3.5">File Size</th>
-                                                    <th className="px-6 py-3.5">Security / Mode</th>
-                                                    <th className="px-6 py-3.5">Engagement</th>
-                                                    <th className="px-6 py-3.5 text-right">Actions</th>
+                                                    <th className="px-6 py-3.5">{tr("Material Title & Format")}</th>
+                                                    <th className="px-6 py-3.5">{tr("File Size")}</th>
+                                                    <th className="px-6 py-3.5">{tr("Security / Mode")}</th>
+                                                    <th className="px-6 py-3.5">{tr("Engagement")}</th>
+                                                    <th className="px-6 py-3.5 text-end">{tr("Actions")}</th>
                                                 </tr>
                                             </thead>
                                             <tbody className="divide-y divide-slate-150/70 dark:divide-white/5">
@@ -665,44 +653,40 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                                         type="button"
                                                                         onClick={() => handleToggleViewOnly(doc)}
                                                                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                                                                        title="Strict Anti-Download Mode active. Click to switch to Downloadable."
+                                                                        title={tr("Strict Anti-Download Mode active. Click to switch to Downloadable.")}
                                                                     >
                                                                         <Lock className="w-3 h-3 text-amber-500" />
-                                                                        <span>View-Only (Strict)</span>
+                                                                        <span>{tr("View-Only (Strict)")}</span>
                                                                     </button>
                                                                 ) : (
                                                                     <button
                                                                         type="button"
                                                                         onClick={() => handleToggleViewOnly(doc)}
                                                                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                                                                        title="Direct Student Download is enabled. Click to enforce Strict View-Only Mode."
+                                                                        title={tr("Direct Student Download is enabled. Click to enforce Strict View-Only Mode.")}
                                                                     >
                                                                         <Download className="w-3 h-3 text-emerald-500" />
-                                                                        <span>Downloadable</span>
+                                                                        <span>{tr("Downloadable")}</span>
                                                                     </button>
                                                                 )}
                                                                 {doc.is_universal && (
                                                                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand/10 text-brand border border-brand/25">
-                                                                        <Globe className="w-3 h-3 text-brand" />
-                                                                        Universal Library
-                                                                    </span>
+                                                                        <Globe className="w-3 h-3 text-brand" />{tr("Universal Library")}</span>
                                                                 )}
                                                             </div>
                                                         </td>
                                                         <td className="px-6 py-4 text-xs text-slate-500 dark:text-slate-400">
-                                                            <span>{doc.download_count} downloads</span> • <span>{doc.view_count} views</span>
+                                                            <span>{doc.download_count}{" "}{tr("downloads")}</span> • <span>{doc.view_count}{" "}{tr("views")}</span>
                                                         </td>
-                                                        <td className="px-6 py-4 text-right">
+                                                        <td className="px-6 py-4 text-end">
                                                             <div className="inline-flex items-center gap-2">
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => openEditDocumentModal(doc)}
                                                                     className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 transition-all shadow-xs"
-                                                                    title="Edit document title, description, and viewing/downloading permissions"
+                                                                    title={tr("Edit document title, description, and viewing/downloading permissions")}
                                                                 >
-                                                                    <Edit3 className="w-3.5 h-3.5 text-brand" />
-                                                                    Edit Options
-                                                                </button>
+                                                                    <Edit3 className="w-3.5 h-3.5 text-brand" />{tr("Edit Options")}</button>
                                                                 <button
                                                                     onClick={() => handleToggleUniversal(doc)}
                                                                     className={`px-2.5 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1 transition-all ${
@@ -710,23 +694,21 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                                             ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30'
                                                                             : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300'
                                                                     }`}
-                                                                    title={doc.is_universal ? 'Remove from Universal Library' : 'Publish to Universal Library'}
+                                                                    title={doc.is_universal ? tr("Remove from Universal Library") : tr("Publish to Universal Library")}
                                                                 >
                                                                     <Globe className="w-3.5 h-3.5" />
-                                                                    {doc.is_universal ? 'Universal: ON' : 'Make Universal'}
+                                                                    {doc.is_universal ? tr("Universal: ON") : tr("Make Universal")}
                                                                 </button>
                                                                 {/* Highlighted Preview Pill Button */}
                                                                 <Link
                                                                     href={route('documents.view', doc.id)}
                                                                     className="px-3 py-1.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold inline-flex items-center gap-1 shadow-sm shadow-brand/25 transition-all hover:scale-105 active:scale-95"
                                                                 >
-                                                                    <Eye className="w-3.5 h-3.5" />
-                                                                    Preview
-                                                                </Link>
+                                                                    <Eye className="w-3.5 h-3.5" />{tr("Preview")}</Link>
                                                                 <button
                                                                     onClick={() => handleDeleteDocument(doc.id, doc.title)}
                                                                     className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-rose-500 transition-colors shadow-xs"
-                                                                    title="Delete file"
+                                                                    title={tr("Delete file")}
                                                                 >
                                                                     <Trash2 className="w-4 h-4" />
                                                                 </button>
@@ -746,15 +728,14 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                     {activeTab === 'assignments' && (
                         <div className="space-y-4">
                             <div className="flex justify-between items-center">
-                                <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300">
-                                    Course Assignments ({(subject.assignments || []).length})
+                                <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300">{tr("Course Assignments (")}{(subject.assignments || []).length})
                                 </h3>
                                 <button
                                     onClick={() => setShowAssignmentModal(true)}
                                     className="px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-sm shadow-brand/25 transition-all hover:scale-105 active:scale-95 flex items-center gap-1.5"
                                 >
                                     <Plus className="w-3.5 h-3.5" />
-                                    <span>Create Assignment</span>
+                                    <span>{tr("Create Assignment")}</span>
                                 </button>
                             </div>
 
@@ -763,16 +744,14 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-brand flex items-center justify-center mx-auto">
                                         <GraduationCap className="w-6 h-6" />
                                     </div>
-                                    <h3 className="text-base font-bold text-slate-900 dark:text-white font-display">No Assignments Created</h3>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
-                                        Create styled tasks, specify rubrics, attach reference materials, and track student submissions.
-                                    </p>
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-white font-display">{tr("No Assignments Created")}</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">{tr("Create styled tasks, specify rubrics, attach reference materials, and track student submissions.")}</p>
                                     <button
                                         onClick={() => setShowAssignmentModal(true)}
                                         className="px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/25 transition-all inline-flex items-center gap-1.5"
                                     >
                                         <Plus className="w-3.5 h-3.5" />
-                                        <span>Create First Assignment</span>
+                                        <span>{tr("Create First Assignment")}</span>
                                     </button>
                                 </div>
                             ) : (
@@ -791,25 +770,19 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                         <h4 className="font-bold text-slate-900 dark:text-white text-base font-display">
                                                             {assign.title}
                                                         </h4>
-                                                        <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/60 text-brand">
-                                                            Max: {assign.max_grade} pts
-                                                        </span>
+                                                        <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/60 text-brand">{tr("Max:")}{" "}{assign.max_grade}{" "}{tr("pts")}</span>
                                                         {assign.allow_late && (
-                                                            <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500">
-                                                                Late Allowed
-                                                            </span>
+                                                            <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500">{tr("Late Allowed")}</span>
                                                         )}
                                                     </div>
 
                                                     <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 pt-0.5">
                                                         <span className="flex items-center gap-1 text-rose-600 dark:text-rose-400 font-medium">
-                                                            <Clock className="w-3.5 h-3.5" />
-                                                            Due: {new Date(assign.deadline).toLocaleString()}
+                                                            <Clock className="w-3.5 h-3.5" />{tr("Due:")}{" "}{new Date(assign.deadline).toLocaleString(dateLocale())}
                                                         </span>
                                                         <span>•</span>
                                                         <span className="font-medium text-slate-600 dark:text-slate-300">
-                                                            {assign.submissions_count || 0} student submission(s)
-                                                        </span>
+                                                            {assign.submissions_count || 0}{" "}{tr("student submission(s)")}</span>
                                                     </div>
                                                 </div>
 
@@ -822,7 +795,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200 dark:border-white/10 shrink-0 transition-colors"
                                                     >
                                                         <Paperclip className="w-3.5 h-3.5 text-brand" />
-                                                        <span>Attached Material</span>
+                                                        <span>{tr("Attached Material")}</span>
                                                     </a>
                                                 )}
                                             </div>
@@ -845,12 +818,12 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                             {isExpanded ? (
                                                                 <>
                                                                     <ChevronUp className="w-3 h-3" />
-                                                                    <span>Show less</span>
+                                                                    <span>{tr("Show less")}</span>
                                                                 </>
                                                             ) : (
                                                                 <>
                                                                     <ChevronDown className="w-3 h-3" />
-                                                                    <span>Read full instructions</span>
+                                                                    <span>{tr("Read full instructions")}</span>
                                                                 </>
                                                             )}
                                                         </button>
@@ -867,7 +840,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                                                     >
                                                         <Edit3 className="w-3.5 h-3.5" />
-                                                        <span>Edit Assignment</span>
+                                                        <span>{tr("Edit Assignment")}</span>
                                                     </button>
                                                     <button
                                                         type="button"
@@ -875,7 +848,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
                                                     >
                                                         <Trash2 className="w-3.5 h-3.5" />
-                                                        <span>Delete</span>
+                                                        <span>{tr("Delete")}</span>
                                                     </button>
                                                 </div>
 
@@ -883,7 +856,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                     href={route('admin.assignments.submissions', assign.id)}
                                                     className="px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-sm shadow-brand/25 text-center shrink-0 transition-all hover:scale-105 active:scale-95 inline-flex items-center gap-1.5"
                                                 >
-                                                    <span>View & Grade Submissions ({assign.submissions_count || 0})</span>
+                                                    <span>{tr("View & Grade Submissions (")}{assign.submissions_count || 0})</span>
                                                     <span>&rarr;</span>
                                                 </Link>
                                             </div>
@@ -901,21 +874,17 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 <button
                                     onClick={() => setShowNoticeModal(true)}
                                     className="px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-sm shadow-brand/25 transition-all hover:scale-105 active:scale-95"
-                                >
-                                    + Post Bulletin
-                                </button>
+                                >{tr("+ Post Bulletin")}</button>
                             </div>
 
                             {(subject.updates || []).length === 0 ? (
-                                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-white/10 p-10 text-center text-xs text-slate-400">
-                                    No announcements posted yet.
-                                </div>
+                                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-white/10 p-10 text-center text-xs text-slate-400">{tr("No announcements posted yet.")}</div>
                             ) : (
                                 subject.updates.map((update) => (
                                     <div key={update.id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-white/10 p-6 shadow-sm space-y-2">
                                         <div className="flex items-center justify-between">
                                             <h4 className="font-bold text-slate-900 dark:text-white text-base">{update.title}</h4>
-                                            <span className="text-xs text-slate-400">{new Date(update.created_at).toLocaleDateString()}</span>
+                                            <span className="text-xs text-slate-400">{new Date(update.created_at).toLocaleDateString(dateLocale())}</span>
                                         </div>
                                         <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">{update.content}</p>
                                     </div>
@@ -930,22 +899,20 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                     {activeTab === 'students' && (
                         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-white/10 shadow-sm overflow-hidden">
                             <div className="p-5 border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between">
-                                <h3 className="font-bold text-slate-900 dark:text-white text-base">Enrolled Class Roster</h3>
-                                <span className="text-xs text-slate-500 dark:text-slate-400">{(subject.active_students || []).length} Students</span>
+                                <h3 className="font-bold text-slate-900 dark:text-white text-base">{tr("Enrolled Class Roster")}</h3>
+                                <span className="text-xs text-slate-500 dark:text-slate-400">{(subject.active_students || []).length}{" "}{tr("Students")}</span>
                             </div>
 
                             {(subject.active_students || []).length === 0 ? (
-                                <div className="p-8 text-center text-xs text-slate-400">
-                                    No students actively enrolled in this subject yet.
-                                </div>
+                                <div className="p-8 text-center text-xs text-slate-400">{tr("No students actively enrolled in this subject yet.")}</div>
                             ) : (
                                 <div className="overflow-x-auto w-full scrollbar-thin">
-                                    <table className="w-full min-w-[500px] text-left text-sm text-slate-600 dark:text-slate-300">
+                                    <table className="w-full min-w-[500px] text-start text-sm text-slate-600 dark:text-slate-300">
                                         <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/10">
                                             <tr>
-                                                <th className="px-6 py-3">Student Name</th>
-                                                <th className="px-6 py-3">Student ID</th>
-                                                <th className="px-6 py-3">Email</th>
+                                                <th className="px-6 py-3">{tr("Student Name")}</th>
+                                                <th className="px-6 py-3">{tr("Student ID")}</th>
+                                                <th className="px-6 py-3">{tr("Email")}</th>
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-slate-150/70 dark:divide-white/5">
@@ -967,20 +934,15 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                     {activeTab === 'network' && (
                         <div className="space-y-6">
                             <div className="bg-gradient-to-r from-slate-900 to-night-800 text-white p-6 sm:p-8 rounded-3xl border border-white/10 shadow-xl relative overflow-hidden">
-                                <div className="absolute -right-16 -top-16 w-64 h-64 bg-brand/20 rounded-full blur-3xl pointer-events-none" />
+                                <div className="absolute -end-16 -top-16 w-64 h-64 bg-brand/20 rounded-full blur-3xl pointer-events-none" />
                                 <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
                                     <div className="space-y-2 max-w-2xl">
                                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/20 text-brand text-xs font-bold border border-brand/30">
                                             <Globe className="w-3.5 h-3.5" />
-                                            <span>Unified Academic Network</span>
+                                            <span>{tr("Unified Academic Network")}</span>
                                         </div>
-                                        <h3 className="text-xl sm:text-2xl font-black font-display tracking-tight">
-                                            Multi-Campus Course Sharing &amp; Independent Analytics
-                                        </h3>
-                                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                            This course syllabus is deployed across <strong>{sharedCampuses.length} partner campus cabinet(s)</strong>.
-                                            Each university maintains strict independence: separate student rosters, isolated assignment submissions &amp; grades, and individual download engagement metrics.
-                                        </p>
+                                        <h3 className="text-xl sm:text-2xl font-black font-display tracking-tight">{tr("Multi-Campus Course Sharing & Independent Analytics")}</h3>
+                                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{tr("This course syllabus is deployed across")}{" "}<strong>{sharedCampuses.length}{" "}{tr("partner campus cabinet(s)")}</strong>{tr(". Each university maintains strict independence: separate student rosters, isolated assignment submissions & grades, and individual download engagement metrics.")}</p>
                                     </div>
                                     <div className="flex flex-wrap sm:flex-col gap-2.5 shrink-0">
                                         <button
@@ -988,16 +950,16 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/30 transition-all hover:scale-105 active:scale-95"
                                         >
                                             <Share2 className="w-4 h-4" />
-                                            <span>Deploy to Another Campus</span>
+                                            <span>{tr("Deploy to Another Campus")}</span>
                                         </button>
                                         {sharedCampuses.length > 1 && (
                                             <button
                                                 onClick={handleSyncMaterials}
                                                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition-all hover:scale-105 active:scale-95"
-                                                title="Push newly added documents to all other campus instances"
+                                                title={tr("Push newly added documents to all other campus instances")}
                                             >
                                                 <RefreshCw className="w-4 h-4 text-cyan-400" />
-                                                <span>Sync Materials to All Campuses</span>
+                                                <span>{tr("Sync Materials to All Campuses")}</span>
                                             </button>
                                         )}
                                     </div>
@@ -1023,16 +985,13 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                 <div>
                                                     <div className="flex items-center gap-2">
                                                         <h4 className="font-bold text-slate-900 dark:text-white text-base">
-                                                            {campus.university?.name || 'Partner Campus'}
+                                                            {campus.university?.name || tr("Partner Campus")}
                                                         </h4>
                                                         {campus.is_current && (
-                                                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand text-white">
-                                                                Viewing Now
-                                                            </span>
+                                                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand text-white">{tr("Viewing Now")}</span>
                                                         )}
                                                     </div>
-                                                    <div className="text-xs text-slate-400 font-medium">
-                                                        Term: <strong>{campus.semester?.name || 'Standard Term'}</strong> • Code: <span className="font-mono">{campus.code || 'COURSE'}</span>
+                                                    <div className="text-xs text-slate-400 font-medium">{tr("Term:")}{" "}<strong>{campus.semester?.name || tr("Standard Term")}</strong>{" "}{tr("• Code:")}{" "}<span className="font-mono">{campus.code || tr("COURSE")}</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1041,28 +1000,26 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                 <Link
                                                     href={route('admin.subjects.show', campus.id)}
                                                     className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-brand hover:text-white text-slate-700 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-brand text-xs font-bold transition-all"
-                                                >
-                                                    Open Cabinet &rarr;
-                                                </Link>
+                                                >{tr("Open Cabinet →")}</Link>
                                             )}
                                         </div>
 
                                         {/* Isolated Analytics Grid for This Campus */}
                                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100 dark:border-white/5">
                                             <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/5">
-                                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Enrolled Students</span>
+                                                <span className="text-[10px] uppercase font-bold text-slate-400 block">{tr("Enrolled Students")}</span>
                                                 <span className="text-lg font-black text-slate-800 dark:text-white">{campus.students_count}</span>
                                             </div>
                                             <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/5">
-                                                <span className="text-[10px] uppercase font-bold text-slate-400 block">File Downloads</span>
+                                                <span className="text-[10px] uppercase font-bold text-slate-400 block">{tr("File Downloads")}</span>
                                                 <span className="text-lg font-black text-brand">{campus.total_downloads}</span>
                                             </div>
                                             <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/5">
-                                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Submissions</span>
+                                                <span className="text-[10px] uppercase font-bold text-slate-400 block">{tr("Submissions")}</span>
                                                 <span className="text-lg font-black text-emerald-600 dark:text-emerald-400">{campus.submissions_count}</span>
                                             </div>
                                             <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/5">
-                                                <span className="text-[10px] uppercase font-bold text-slate-400 block">Avg. Grade</span>
+                                                <span className="text-[10px] uppercase font-bold text-slate-400 block">{tr("Avg. Grade")}</span>
                                                 <span className="text-lg font-black text-indigo-600 dark:text-indigo-400">
                                                     {campus.average_grade ? `${campus.average_grade}%` : 'N/A'}
                                                 </span>
@@ -1087,9 +1044,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     <Edit3 className="w-5 h-5" />
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-slate-900 dark:text-white text-base">
-                                        Edit Document Options
-                                    </h3>
+                                    <h3 className="font-bold text-slate-900 dark:text-white text-base">{tr("Edit Document Options")}</h3>
                                     <p className="text-xs text-slate-400 truncate max-w-xs sm:max-w-sm">
                                         {editingDoc.file_name} ({formatBytes(editingDoc.file_size)})
                                     </p>
@@ -1106,9 +1061,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
 
                         <form onSubmit={handleUpdateDocument} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                                    Document Title
-                                </label>
+                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">{tr("Document Title")}</label>
                                 <input
                                     type="text"
                                     value={editDocData.title}
@@ -1119,14 +1072,12 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                                    Description / Note (Optional)
-                                </label>
+                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">{tr("Description / Note (Optional)")}</label>
                                 <textarea
                                     value={editDocData.description}
                                     onChange={(e) => setEditDocData({ ...editDocData, description: e.target.value })}
                                     rows={2}
-                                    placeholder="Add chapter highlights or instructions for students..."
+                                    placeholder={tr("Add chapter highlights or instructions for students...")}
                                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand"
                                 />
                             </div>
@@ -1148,12 +1099,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     />
                                     <div>
                                         <span className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                                            <Lock className="w-3.5 h-3.5 text-amber-500" />
-                                            View-Only Protection (Strict Anti-Download Mode)
-                                        </span>
-                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-                                            Students view the document directly in the browser canvas. Download, right-click, and printing are strictly disabled.
-                                        </p>
+                                            <Lock className="w-3.5 h-3.5 text-amber-500" />{tr("View-Only Protection (Strict Anti-Download Mode)")}</span>
+                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">{tr("Students view the document directly in the browser canvas. Download, right-click, and printing are strictly disabled.")}</p>
                                     </div>
                                 </label>
 
@@ -1172,9 +1119,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <span className="text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                                        <Download className="w-3.5 h-3.5 text-emerald-500" />
-                                        Allow direct student download (auto-disabled if View-Only is active)
-                                    </span>
+                                        <Download className="w-3.5 h-3.5 text-emerald-500" />{tr("Allow direct student download (auto-disabled if View-Only is active)")}</span>
                                 </label>
 
                                 <label className="flex items-start gap-2.5 cursor-pointer pt-2.5 border-t border-slate-200/60 dark:border-white/10">
@@ -1186,12 +1131,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     />
                                     <div>
                                         <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                                            <Globe className="w-3.5 h-3.5 text-indigo-500" />
-                                            Publish to Universal Library (Maktabadda Guud)
-                                        </span>
-                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-                                            Makes this document accessible to all students across all universities on the central library shelf.
-                                        </p>
+                                            <Globe className="w-3.5 h-3.5 text-indigo-500" />{tr("Publish to Universal Library (Maktabadda Guud)")}</span>
+                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">{tr("Makes this document accessible to all students across all universities on the central library shelf.")}</p>
                                     </div>
                                 </label>
                             </div>
@@ -1202,17 +1143,13 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     disabled={editDocProcessing}
                                     onClick={() => setEditingDoc(null)}
                                     className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-xl transition-colors"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={editDocProcessing}
                                     className="px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-md shadow-brand/25 transition-all flex items-center gap-1.5 disabled:opacity-50"
                                 >
-                                    {editDocProcessing && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                                    Save Document Options
-                                </button>
+                                    {editDocProcessing && <Loader2 className="w-3.5 h-3.5 animate-spin" />}{tr("Save Document Options")}</button>
                             </div>
                         </form>
                     </div>
@@ -1225,10 +1162,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                     <div className="bg-white rounded-3xl border border-slate-200 max-w-xl w-full p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto">
                         <div className="flex items-center justify-between mb-4">
                             <div>
-                                <h3 className="text-lg font-bold text-slate-900 font-display">Upload to File Cabinet</h3>
-                                <p className="text-xs text-slate-500 mt-0.5">
-                                    Course material for {subject.title} (PDF, Word, PPT, Excel, Archives up to 512MB).
-                                </p>
+                                <h3 className="text-lg font-bold text-slate-900 font-display">{tr("Upload to File Cabinet")}</h3>
+                                <p className="text-xs text-slate-500 mt-0.5">{tr("Course material for")}{" "}{subject.title}{" "}{tr("(PDF, Word, PPT, Excel, Archives up to 512MB).")}</p>
                             </div>
                             <button
                                 type="button"
@@ -1248,7 +1183,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 progress={docProgress}
                                 errors={docErrors}
                                 maxFileSizeMB={512}
-                                label="Drop files here or click to select multiple files"
+                                label={tr("Drop files here or click to select multiple files")}
                                 hint="Upload textbooks, slide decks, assignments, or archives (up to 512MB each)."
                             />
 
@@ -1266,7 +1201,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                             ) : (
                                                 <Square className="w-4 h-4" />
                                             )}
-                                            <span>Select All ({docData.files.length})</span>
+                                            <span>{tr("Select All (")}{docData.files.length})</span>
                                         </button>
 
                                         <div className="flex items-center gap-2">
@@ -1282,13 +1217,13 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                                 disabled={!batchDocScheduleDate}
                                                 className="px-3 py-1 rounded-xl bg-brand text-white font-bold text-xs hover:bg-brand-dark disabled:opacity-40 whitespace-nowrap shadow-xs"
                                             >
-                                                {selectedDocIndexes.length > 0 ? `Schedule (${selectedDocIndexes.length})` : 'Schedule All'}
+                                                {selectedDocIndexes.length > 0 ? tr("Schedule ({0})", selectedDocIndexes.length) : tr("Schedule All")}
                                             </button>
                                         </div>
                                     </div>
 
                                     {/* List of files with individual schedule pickers */}
-                                    <div className="max-h-40 overflow-y-auto space-y-1.5 pr-1">
+                                    <div className="max-h-40 overflow-y-auto space-y-1.5 pe-1">
                                         {docData.files.map((file, idx) => {
                                             const isChecked = selectedDocIndexes.includes(idx);
                                             const sched = docSchedules[idx] || '';
@@ -1345,12 +1280,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     />
                                     <div>
                                         <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                                            <Lock className="w-3.5 h-3.5 text-amber-500" />
-                                            View-Only Protection (Strict Anti-Download Mode)
-                                        </span>
-                                        <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                                            Students view the document directly in the browser canvas. Download, right-click, and printing are strictly disabled.
-                                        </p>
+                                            <Lock className="w-3.5 h-3.5 text-amber-500" />{tr("View-Only Protection (Strict Anti-Download Mode)")}</span>
+                                        <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">{tr("Students view the document directly in the browser canvas. Download, right-click, and printing are strictly disabled.")}</p>
                                     </div>
                                 </label>
 
@@ -1361,9 +1292,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         onChange={(e) => setDocData('is_downloadable', e.target.checked)}
                                         className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                                     />
-                                    <span className="text-xs font-medium text-slate-700">
-                                        Allow direct student download (disabled automatically if view-only is active)
-                                    </span>
+                                    <span className="text-xs font-medium text-slate-700">{tr("Allow direct student download (disabled automatically if view-only is active)")}</span>
                                 </label>
 
                                 <label className="flex items-start gap-2.5 cursor-pointer pt-2.5 border-t border-slate-200/60">
@@ -1375,12 +1304,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     />
                                     <div>
                                         <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                                            <Globe className="w-3.5 h-3.5 text-indigo-600" />
-                                            Publish to Universal Library (Maktabadda Guud)
-                                        </span>
-                                        <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                                            Makes this book accessible to all students across all universities on the central library shelf.
-                                        </p>
+                                            <Globe className="w-3.5 h-3.5 text-indigo-600" />{tr("Publish to Universal Library (Maktabadda Guud)")}</span>
+                                        <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">{tr("Makes this book accessible to all students across all universities on the central library shelf.")}</p>
                                     </div>
                                 </label>
                             </div>
@@ -1391,9 +1316,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     disabled={docProcessing}
                                     onClick={() => setShowUploadModal(false)}
                                     className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-xl transition-colors"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={docProcessing || docData.files.length === 0}
@@ -1402,12 +1325,12 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     {docProcessing ? (
                                         <>
                                             <Loader2 className="w-4 h-4 animate-spin" />
-                                            <span>Uploading ({docProgress?.percentage || 0}%)...</span>
+                                            <span>{tr("Uploading (")}{docProgress?.percentage || 0}%)...</span>
                                         </>
                                     ) : (
                                         <>
                                             <Upload className="w-4 h-4" />
-                                            <span>Upload {docData.files.length > 0 ? `${docData.files.length} File(s)` : 'Material'}</span>
+                                            <span>{tr("Upload")}{" "}{docData.files.length > 0 ? tr("{0} File(s)", docData.files.length) : tr("Material")}</span>
                                         </>
                                     )}
                                 </button>
@@ -1423,12 +1346,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                     <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-white/10 max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto space-y-4">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/10">
                             <div>
-                                <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display">
-                                    Create Course Assignment
-                                </h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                    Write styled instructions, set deadlines, and configure scoring criteria.
-                                </p>
+                                <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display">{tr("Create Course Assignment")}</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{tr("Write styled instructions, set deadlines, and configure scoring criteria.")}</p>
                             </div>
                             <button
                                 type="button"
@@ -1441,13 +1360,11 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
 
                         <form onSubmit={handleCreateAssignment} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Assignment Title *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Assignment Title *")}</label>
                                 <input
                                     type="text"
                                     required
-                                    placeholder="e.g., Clinical Case Study: Peripheral Blood Smear Examination"
+                                    placeholder={tr("e.g., Clinical Case Study: Peripheral Blood Smear Examination")}
                                     value={assignData.title}
                                     onChange={(e) => setAssignData('title', e.target.value)}
                                     className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
@@ -1457,10 +1374,10 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
 
                             {/* Rich Styled Description Editor */}
                             <RichTextEditor
-                                label="Assignment Instructions & Guidelines (Rich Text & Formatting) *"
+                                label={tr("Assignment Instructions & Guidelines (Rich Text & Formatting) *")}
                                 value={assignData.description}
                                 onChange={(val) => setAssignData('description', val)}
-                                placeholder="Write clear assignment objectives, step-by-step requirements, submission format, and criteria..."
+                                placeholder={tr("Write clear assignment objectives, step-by-step requirements, submission format, and criteria...")}
                                 minRows={7}
                                 error={assignErrors.description}
                             />
@@ -1469,9 +1386,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="space-y-1.5">
                                     <div className="flex items-center justify-between">
-                                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                            Submission Deadline *
-                                        </label>
+                                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">{tr("Submission Deadline *")}</label>
                                         <div className="flex items-center gap-1">
                                             <button
                                                 type="button"
@@ -1507,9 +1422,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                        Max Grade (Score Base) *
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">{tr("Max Grade (Score Base) *")}</label>
                                     <input
                                         type="number"
                                         required
@@ -1524,42 +1437,34 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                                    Assignment type
-                                    <select value={assignData.type} onChange={(e) => setAssignData('type', e.target.value)} className="mt-1 w-full rounded-2xl border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-sm">
-                                        <option value="standard">Files or written answer</option>
-                                        <option value="code">Coding (students submit code)</option>
+                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">{tr("Assignment type")}<select value={assignData.type} onChange={(e) => setAssignData('type', e.target.value)} className="mt-1 w-full rounded-2xl border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-sm">
+                                        <option value="standard">{tr("Files or written answer")}</option>
+                                        <option value="code">{tr("Coding (students submit code)")}</option>
                                     </select>
                                 </label>
                                 {assignData.type === 'code' && (
-                                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                                        Programming language
-                                        <input value={assignData.code_language} onChange={(e) => setAssignData('code_language', e.target.value)} placeholder="Python, R, Java…" maxLength={30} className="mt-1 w-full rounded-2xl border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-sm" />
+                                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">{tr("Programming language")}<input value={assignData.code_language} onChange={(e) => setAssignData('code_language', e.target.value)} placeholder={tr("Python, R, Java…")} maxLength={30} className="mt-1 w-full rounded-2xl border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-sm" />
                                     </label>
                                 )}
                             </div>
 
                             {/* Optional Reference Attachment */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Assignment Sheet / Reference Document (Optional PDF or Word)
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Assignment Sheet / Reference Document (Optional PDF or Word)")}</label>
                                 <input
                                     type="file"
                                     onChange={(e) => setAssignData('attachment', e.target.files[0] || null)}
-                                    className="w-full text-xs text-slate-600 dark:text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand/10 file:text-brand hover:file:bg-brand/20 cursor-pointer"
+                                    className="w-full text-xs text-slate-600 dark:text-slate-400 file:me-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand/10 file:text-brand hover:file:bg-brand/20 cursor-pointer"
                                 />
                                 {assignErrors.attachment && <p className="text-xs text-rose-600 mt-1">{assignErrors.attachment}</p>}
                             </div>
 
                             {/* Rubric Breakdown */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Rubric & Scoring Breakdown (Optional)
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Rubric & Scoring Breakdown (Optional)")}</label>
                                 <textarea
                                     rows={2}
-                                    placeholder="e.g. Diagnostic Accuracy (40pts), Morphology Description (30pts), Citations (30pts)"
+                                    placeholder={tr("e.g. Diagnostic Accuracy (40pts), Morphology Description (30pts), Citations (30pts)")}
                                     value={assignData.rubric}
                                     onChange={(e) => setAssignData('rubric', e.target.value)}
                                     className="w-full px-3.5 py-2 text-xs font-mono border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
@@ -1575,7 +1480,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         onChange={(e) => setAssignData('allow_late', e.target.checked)}
                                         className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
-                                    <span>Allow Late Submissions</span>
+                                    <span>{tr("Allow Late Submissions")}</span>
                                 </label>
 
                                 <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -1585,7 +1490,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         onChange={(e) => setAssignData('allow_resubmit', e.target.checked)}
                                         className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
-                                    <span>Allow Resubmissions</span>
+                                    <span>{tr("Allow Resubmissions")}</span>
                                 </label>
                             </div>
 
@@ -1594,15 +1499,13 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     type="button"
                                     onClick={() => setShowAssignmentModal(false)}
                                     className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-xl transition-colors"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={assignProcessing}
                                     className="px-6 py-2.5 text-xs font-bold bg-brand hover:bg-brand-dark text-white rounded-xl shadow-md shadow-brand/25 hover:scale-105 active:scale-95 transition-all"
                                 >
-                                    {assignProcessing ? 'Creating...' : 'Publish Assignment'}
+                                    {assignProcessing ? tr("Creating...") : tr("Publish Assignment")}
                                 </button>
                             </div>
                         </form>
@@ -1616,12 +1519,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                     <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-white/10 max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto space-y-4">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/10">
                             <div>
-                                <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display">
-                                    Edit Course Assignment
-                                </h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                    Update instructions, formatting, deadline, or attached sheet.
-                                </p>
+                                <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display">{tr("Edit Course Assignment")}</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{tr("Update instructions, formatting, deadline, or attached sheet.")}</p>
                             </div>
                             <button
                                 type="button"
@@ -1634,9 +1533,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
 
                         <form onSubmit={handleUpdateAssignment} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Assignment Title *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Assignment Title *")}</label>
                                 <input
                                     type="text"
                                     required
@@ -1649,10 +1546,10 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
 
                             {/* Rich Styled Description Editor */}
                             <RichTextEditor
-                                label="Assignment Instructions & Guidelines (Rich Text & Formatting) *"
+                                label={tr("Assignment Instructions & Guidelines (Rich Text & Formatting) *")}
                                 value={editAssignData.description}
                                 onChange={(val) => setEditAssignData('description', val)}
-                                placeholder="Write clear assignment objectives, step-by-step requirements, submission format, and criteria..."
+                                placeholder={tr("Write clear assignment objectives, step-by-step requirements, submission format, and criteria...")}
                                 minRows={7}
                                 error={editAssignErrors.description}
                             />
@@ -1661,9 +1558,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="space-y-1.5">
                                     <div className="flex items-center justify-between">
-                                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                            Submission Deadline *
-                                        </label>
+                                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">{tr("Submission Deadline *")}</label>
                                         <div className="flex items-center gap-1">
                                             <button
                                                 type="button"
@@ -1699,9 +1594,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                        Max Grade (Score Base) *
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">{tr("Max Grade (Score Base) *")}</label>
                                     <input
                                         type="number"
                                         required
@@ -1716,46 +1609,37 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                                    Assignment type
-                                    <select value={editAssignData.type} onChange={(e) => setEditAssignData('type', e.target.value)} className="mt-1 w-full rounded-2xl border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-sm">
-                                        <option value="standard">Files or written answer</option>
-                                        <option value="code">Coding (students submit code)</option>
+                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">{tr("Assignment type")}<select value={editAssignData.type} onChange={(e) => setEditAssignData('type', e.target.value)} className="mt-1 w-full rounded-2xl border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-sm">
+                                        <option value="standard">{tr("Files or written answer")}</option>
+                                        <option value="code">{tr("Coding (students submit code)")}</option>
                                     </select>
                                 </label>
                                 {editAssignData.type === 'code' && (
-                                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                                        Programming language
-                                        <input value={editAssignData.code_language} onChange={(e) => setEditAssignData('code_language', e.target.value)} placeholder="Python, R, Java…" maxLength={30} className="mt-1 w-full rounded-2xl border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-sm" />
+                                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">{tr("Programming language")}<input value={editAssignData.code_language} onChange={(e) => setEditAssignData('code_language', e.target.value)} placeholder={tr("Python, R, Java…")} maxLength={30} className="mt-1 w-full rounded-2xl border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-sm" />
                                     </label>
                                 )}
                             </div>
 
                             {/* Replace Attachment */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Replace Assignment Document (Optional)
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Replace Assignment Document (Optional)")}</label>
                                 {editingAssignment.attachment_path && (
-                                    <p className="text-xs text-slate-400 mb-1">
-                                        Current file attached: <span className="font-mono text-indigo-500">{editingAssignment.attachment_path}</span>
+                                    <p className="text-xs text-slate-400 mb-1">{tr("Current file attached:")}{" "}<span className="font-mono text-indigo-500">{editingAssignment.attachment_path}</span>
                                     </p>
                                 )}
                                 <input
                                     type="file"
                                     onChange={(e) => setEditAssignData('attachment', e.target.files[0] || null)}
-                                    className="w-full text-xs text-slate-600 dark:text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand/10 file:text-brand hover:file:bg-brand/20 cursor-pointer"
+                                    className="w-full text-xs text-slate-600 dark:text-slate-400 file:me-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand/10 file:text-brand hover:file:bg-brand/20 cursor-pointer"
                                 />
                             </div>
 
                             {/* Rubric Breakdown */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Rubric & Scoring Breakdown (Optional)
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Rubric & Scoring Breakdown (Optional)")}</label>
                                 <textarea
                                     rows={2}
-                                    placeholder="e.g. Diagnostic Accuracy (40pts), Morphology Description (30pts), Citations (30pts)"
+                                    placeholder={tr("e.g. Diagnostic Accuracy (40pts), Morphology Description (30pts), Citations (30pts)")}
                                     value={editAssignData.rubric}
                                     onChange={(e) => setEditAssignData('rubric', e.target.value)}
                                     className="w-full px-3.5 py-2 text-xs font-mono border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
@@ -1771,7 +1655,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         onChange={(e) => setEditAssignData('allow_late', e.target.checked)}
                                         className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
-                                    <span>Allow Late Submissions</span>
+                                    <span>{tr("Allow Late Submissions")}</span>
                                 </label>
 
                                 <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -1781,7 +1665,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         onChange={(e) => setEditAssignData('allow_resubmit', e.target.checked)}
                                         className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
-                                    <span>Allow Resubmissions</span>
+                                    <span>{tr("Allow Resubmissions")}</span>
                                 </label>
                             </div>
 
@@ -1790,15 +1674,13 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     type="button"
                                     onClick={() => setEditingAssignment(null)}
                                     className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-xl transition-colors"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={editAssignProcessing}
                                     className="px-6 py-2.5 text-xs font-bold bg-brand hover:bg-brand-dark text-white rounded-xl shadow-md shadow-brand/25 hover:scale-105 active:scale-95 transition-all"
                                 >
-                                    {editAssignProcessing ? 'Updating...' : 'Save Changes'}
+                                    {editAssignProcessing ? tr("Updating...") : tr("Save Changes")}
                                 </button>
                             </div>
                         </form>
@@ -1810,10 +1692,10 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
             {showNoticeModal && (
                 <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
                     <div className="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-2xl">
-                        <h3 className="text-lg font-bold text-slate-900 mb-4">Post Announcement</h3>
+                        <h3 className="text-lg font-bold text-slate-900 mb-4">{tr("Post Announcement")}</h3>
                         <form onSubmit={handlePostNotice} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-semibold text-slate-700 mb-1">Title</label>
+                                <label className="block text-xs font-semibold text-slate-700 mb-1">{tr("Title")}</label>
                                 <input
                                     type="text"
                                     required
@@ -1823,7 +1705,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 />
                             </div>
                             <div>
-                                <label className="block text-xs font-semibold text-slate-700 mb-1">Content</label>
+                                <label className="block text-xs font-semibold text-slate-700 mb-1">{tr("Content")}</label>
                                 <textarea
                                     rows={4}
                                     required
@@ -1837,16 +1719,12 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     type="button"
                                     onClick={() => setShowNoticeModal(false)}
                                     className="px-4 py-2 text-xs font-semibold text-slate-600"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={noticeProcessing}
                                     className="px-5 py-2 text-xs font-semibold bg-slate-900 text-white rounded-xl"
-                                >
-                                    Broadcast Notice
-                                </button>
+                                >{tr("Broadcast Notice")}</button>
                             </div>
                         </form>
                     </div>
@@ -1863,12 +1741,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     <ArrowRightLeft className="w-5 h-5" />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display">
-                                        Transfer Course Cabinet
-                                    </h3>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                        Move '{subject.title}' to another university campus or academic term.
-                                    </p>
+                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display">{tr("Transfer Course Cabinet")}</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{tr("Move '")}{subject.title}{tr("' to another university campus or academic term.")}</p>
                                 </div>
                             </div>
                             <button
@@ -1882,9 +1756,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
 
                         <form onSubmit={handleTransferSubject} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                                    Target Partner University *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">{tr("Target Partner University *")}</label>
                                 <select
                                     required
                                     value={transferData.university_id}
@@ -1899,7 +1771,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     }}
                                     className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                 >
-                                    <option value="">Select University</option>
+                                    <option value="">{tr("Select University")}</option>
                                     {allUniversities.map(u => (
                                         <option key={u.id} value={u.id}>{u.name}</option>
                                     ))}
@@ -1908,16 +1780,14 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                                    Target Academic Semester / Term *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">{tr("Target Academic Semester / Term *")}</label>
                                 <select
                                     required
                                     value={transferData.semester_id}
                                     onChange={(e) => setTransferData('semester_id', e.target.value)}
                                     className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                 >
-                                    <option value="">Select Semester</option>
+                                    <option value="">{tr("Select Semester")}</option>
                                     {transferSemesters.map(s => (
                                         <option key={s.id} value={s.id}>{s.name}</option>
                                     ))}
@@ -1934,12 +1804,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         className="mt-0.5 rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <div>
-                                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                                            Reset Enrollments for Previous University
-                                        </span>
-                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-                                            Removes students registered under the old campus so they no longer have access to this cabinet. (Recommended when transferring across campuses).
-                                        </p>
+                                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{tr("Reset Enrollments for Previous University")}</span>
+                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">{tr("Removes students registered under the old campus so they no longer have access to this cabinet. (Recommended when transferring across campuses).")}</p>
                                     </div>
                                 </label>
                             </div>
@@ -1949,16 +1815,14 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     type="button"
                                     onClick={() => setShowTransferModal(false)}
                                     className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 rounded-xl"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={transferProcessing || !transferData.semester_id}
                                     className="px-5 py-2.5 text-xs font-bold bg-cyan-600 hover:bg-cyan-700 text-white rounded-xl shadow-md shadow-cyan-600/25 transition-all inline-flex items-center gap-1.5 disabled:opacity-50"
                                 >
                                     <ArrowRightLeft className="w-4 h-4" />
-                                    <span>{transferProcessing ? 'Transferring...' : 'Execute Transfer'}</span>
+                                    <span>{transferProcessing ? tr("Transferring...") : tr("Execute Transfer")}</span>
                                 </button>
                             </div>
                         </form>
@@ -1976,12 +1840,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     <Share2 className="w-5 h-5" />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display">
-                                        Share Course Across Campuses
-                                    </h3>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                        Deploy '{subject.title}' to another university with completely isolated analytics.
-                                    </p>
+                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display">{tr("Share Course Across Campuses")}</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{tr("Deploy '")}{subject.title}{tr("' to another university with completely isolated analytics.")}</p>
                                 </div>
                             </div>
                             <button
@@ -1995,9 +1855,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
 
                         <form onSubmit={handleShareSubject} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                                    Deploy to University *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">{tr("Deploy to University *")}</label>
                                 <select
                                     required
                                     value={shareData.target_university_id}
@@ -2012,7 +1870,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     }}
                                     className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                 >
-                                    <option value="">Select University</option>
+                                    <option value="">{tr("Select University")}</option>
                                     {allUniversities.map(u => (
                                         <option key={u.id} value={u.id}>{u.name}</option>
                                     ))}
@@ -2021,16 +1879,14 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                                    Semester / Academic Term *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">{tr("Semester / Academic Term *")}</label>
                                 <select
                                     required
                                     value={shareData.target_semester_id}
                                     onChange={(e) => setShareData('target_semester_id', e.target.value)}
                                     className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                 >
-                                    <option value="">Select Semester</option>
+                                    <option value="">{tr("Select Semester")}</option>
                                     {shareSemesters.map(s => (
                                         <option key={s.id} value={s.id}>{s.name}</option>
                                     ))}
@@ -2047,12 +1903,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         className="mt-0.5 rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <div>
-                                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                                            Replicate Lecture Materials &amp; Slides ({(subject.documents || []).length} Files)
-                                        </span>
-                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-                                            All lecture presentations will be available in the new campus cabinet with fresh, independent download and view metrics.
-                                        </p>
+                                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{tr("Replicate Lecture Materials & Slides (")}{(subject.documents || []).length}{" "}{tr("Files)")}</span>
+                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">{tr("All lecture presentations will be available in the new campus cabinet with fresh, independent download and view metrics.")}</p>
                                     </div>
                                 </label>
 
@@ -2064,12 +1916,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         className="mt-0.5 rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <div>
-                                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                                            Replicate Assignments &amp; Tasks ({(subject.assignments || []).length} Tasks)
-                                        </span>
-                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-                                            Assignment criteria and rubrics will be set up with a clean roster of 0 student submissions.
-                                        </p>
+                                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{tr("Replicate Assignments & Tasks (")}{(subject.assignments || []).length}{" "}{tr("Tasks)")}</span>
+                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">{tr("Assignment criteria and rubrics will be set up with a clean roster of 0 student submissions.")}</p>
                                     </div>
                                 </label>
                             </div>
@@ -2077,8 +1925,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl flex items-start gap-2.5 text-xs text-emerald-700 dark:text-emerald-300">
                                 <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
                                 <p className="leading-relaxed">
-                                    <strong>Complete Isolation:</strong> Students at this new university will never see other campuses' submissions, grades, chat messages, or analytics.
-                                </p>
+                                    <strong>{tr("Complete Isolation:")}</strong>{" "}{tr("Students at this new university will never see other campuses' submissions, grades, chat messages, or analytics.")}</p>
                             </div>
 
                             <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-white/5">
@@ -2086,16 +1933,14 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     type="button"
                                     onClick={() => setShowShareModal(false)}
                                     className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 rounded-xl"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={shareProcessing || !shareData.target_semester_id}
                                     className="px-5 py-2.5 text-xs font-bold bg-brand hover:bg-brand-dark text-white rounded-xl shadow-md shadow-brand/25 transition-all inline-flex items-center gap-1.5 disabled:opacity-50"
                                 >
                                     <Share2 className="w-4 h-4" />
-                                    <span>{shareProcessing ? 'Deploying...' : 'Deploy to Campus'}</span>
+                                    <span>{shareProcessing ? tr("Deploying...") : tr("Deploy to Campus")}</span>
                                 </button>
                             </div>
                         </form>
@@ -2109,9 +1954,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                     <div className="bg-white dark:bg-ink rounded-3xl border border-slate-200/90 dark:border-white/10 max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
                         <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 dark:border-white/10">
                             <div>
-                                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                                    Edit Document Options
-                                </h3>
+                                <h3 className="text-lg font-bold text-slate-900 dark:text-white">{tr("Edit Document Options")}</h3>
                                 <p className="text-xs text-slate-500 font-mono truncate max-w-xs mt-0.5">
                                     {editingDoc.file_name}
                                 </p>
@@ -2127,9 +1970,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
 
                         <form onSubmit={handleUpdateDocument} className="mt-5 space-y-4 text-xs">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Document Title *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Document Title *")}</label>
                                 <input
                                     type="text"
                                     required
@@ -2140,18 +1981,14 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Scheduled Release Date &amp; Time
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Scheduled Release Date & Time")}</label>
                                 <input
                                     type="datetime-local"
                                     value={editDocData.published_at || ''}
                                     onChange={(e) => setEditDocData({ ...editDocData, published_at: e.target.value })}
                                     className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                                 />
-                                <p className="text-[11px] text-slate-400 mt-1">
-                                    If set to a future date, students cannot see, stream, or download this file until that time.
-                                </p>
+                                <p className="text-[11px] text-slate-400 mt-1">{tr("If set to a future date, students cannot see, stream, or download this file until that time.")}</p>
                             </div>
 
                             <div className="pt-2 space-y-2">
@@ -2162,9 +1999,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         onChange={(e) => setEditDocData({ ...editDocData, is_downloadable: e.target.checked })}
                                         className="w-4 h-4 rounded text-brand focus:ring-brand"
                                     />
-                                    <span className="font-semibold text-slate-700 dark:text-slate-300">
-                                        Allow Student Direct Download
-                                    </span>
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">{tr("Allow Student Direct Download")}</span>
                                 </label>
 
                                 <label className="flex items-center gap-2 cursor-pointer">
@@ -2174,9 +2009,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         onChange={(e) => setEditDocData({ ...editDocData, is_view_only: e.target.checked })}
                                         className="w-4 h-4 rounded text-brand focus:ring-brand"
                                     />
-                                    <span className="font-semibold text-slate-700 dark:text-slate-300">
-                                        Strict View-Only Mode (Anti-Download Protection)
-                                    </span>
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">{tr("Strict View-Only Mode (Anti-Download Protection)")}</span>
                                 </label>
 
                                 <label className="flex items-center gap-2 cursor-pointer">
@@ -2186,9 +2019,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                         onChange={(e) => setEditDocData({ ...editDocData, is_universal: e.target.checked })}
                                         className="w-4 h-4 rounded text-brand focus:ring-brand"
                                     />
-                                    <span className="font-semibold text-slate-700 dark:text-slate-300">
-                                        Publish to Universal Library
-                                    </span>
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">{tr("Publish to Universal Library")}</span>
                                 </label>
                             </div>
 
@@ -2197,15 +2028,13 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     type="button"
                                     onClick={() => setEditingDoc(null)}
                                     className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={editDocProcessing}
                                     className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-brand to-brand-two hover:brightness-105 active:scale-95 disabled:opacity-50 shadow-sm"
                                 >
-                                    {editDocProcessing ? 'Saving...' : 'Save Changes'}
+                                    {editDocProcessing ? tr("Saving...") : tr("Save Changes")}
                                 </button>
                             </div>
                         </form>

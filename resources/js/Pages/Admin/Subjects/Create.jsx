@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowLeft, BookOpen } from 'lucide-react';
@@ -45,17 +46,13 @@ export default function SubjectCreate({
                         <ArrowLeft className="w-4 h-4" />
                     </Link>
                     <div>
-                        <h2 className="text-2xl font-bold tracking-tight text-slate-900">
-                            Create Subject Cabinet
-                        </h2>
-                        <p className="text-sm text-slate-500">
-                            Create a course folder to host lectures, textbooks, guidelines, and assignments.
-                        </p>
+                        <h2 className="text-2xl font-bold tracking-tight text-slate-900">{tr("Create Subject Cabinet")}</h2>
+                        <p className="text-sm text-slate-500">{tr("Create a course folder to host lectures, textbooks, guidelines, and assignments.")}</p>
                     </div>
                 </div>
             }
         >
-            <Head title="Create Subject Cabinet" />
+            <Head title={tr("Create Subject Cabinet")} />
 
             <div className="py-8">
                 <div className="mx-auto max-w-3xl sm:px-6 lg:px-8">
@@ -64,16 +61,14 @@ export default function SubjectCreate({
                             
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Partner University *
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Partner University *")}</label>
                                     <select
                                         required
                                         value={data.university_id}
                                         onChange={(e) => handleUniversityChange(e.target.value)}
                                         className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     >
-                                        <option value="">Select University</option>
+                                        <option value="">{tr("Select University")}</option>
                                         {universities.map(u => (
                                             <option key={u.id} value={u.id}>{u.name}</option>
                                         ))}
@@ -82,18 +77,16 @@ export default function SubjectCreate({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Semester / Term *
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Semester / Term *")}</label>
                                     <select
                                         required
                                         value={data.semester_id}
                                         onChange={(e) => setData('semester_id', e.target.value)}
                                         className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     >
-                                        <option value="">Select Semester</option>
+                                        <option value="">{tr("Select Semester")}</option>
                                         {availableSemesters.map(s => (
-                                            <option key={s.id} value={s.id}>{s.name}</option>
+                                            <option key={s.id} value={s.id}>{tr(s.name)}</option>
                                         ))}
                                     </select>
                                     {errors.semester_id && <p className="text-xs text-rose-600 mt-1">{errors.semester_id}</p>}
@@ -102,13 +95,11 @@ export default function SubjectCreate({
 
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div className="sm:col-span-2">
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Subject Title *
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Subject Title *")}</label>
                                     <input
                                         type="text"
                                         required
-                                        placeholder="e.g. Advanced Operating Systems"
+                                        placeholder={tr("e.g. Advanced Operating Systems")}
                                         value={data.title}
                                         onChange={(e) => setData('title', e.target.value)}
                                         className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
@@ -116,12 +107,10 @@ export default function SubjectCreate({
                                     {errors.title && <p className="text-xs text-rose-600 mt-1">{errors.title}</p>}
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Course Code
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Course Code")}</label>
                                     <input
                                         type="text"
-                                        placeholder="e.g. CS401"
+                                        placeholder={tr("e.g. CS401")}
                                         value={data.code}
                                         onChange={(e) => setData('code', e.target.value)}
                                         className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl font-mono focus:ring-2 focus:ring-brand/20 focus:border-brand"
@@ -131,12 +120,10 @@ export default function SubjectCreate({
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                    Course Description & Syllabus Summary
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Course Description & Syllabus Summary")}</label>
                                 <textarea
                                     rows={3}
-                                    placeholder="Overview of topics, lecture roadmap, objectives..."
+                                    placeholder={tr("Overview of topics, lecture roadmap, objectives...")}
                                     value={data.description}
                                     onChange={(e) => setData('description', e.target.value)}
                                     className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
@@ -144,12 +131,10 @@ export default function SubjectCreate({
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                    Course Guidelines & Student Instructions (Markdown supported)
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Course Guidelines & Student Instructions (Markdown supported)")}</label>
                                 <textarea
                                     rows={4}
-                                    placeholder="Attendance policy, grading breakdown, exam rules, lab environment instructions..."
+                                    placeholder={tr("Attendance policy, grading breakdown, exam rules, lab environment instructions...")}
                                     value={data.guidelines}
                                     onChange={(e) => setData('guidelines', e.target.value)}
                                     className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand font-mono text-xs"
@@ -160,16 +145,12 @@ export default function SubjectCreate({
                                 <Link
                                     href={route('admin.subjects.index')}
                                     className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-sm font-semibold"
-                                >
-                                    Cancel
-                                </Link>
+                                >{tr("Cancel")}</Link>
                                 <button
                                     type="submit"
                                     disabled={processing}
                                     className="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-bold shadow-md shadow-brand/25 transition-all disabled:opacity-50"
-                                >
-                                    Create Subject
-                                </button>
+                                >{tr("Create Subject")}</button>
                             </div>
                         </form>
                     </div>

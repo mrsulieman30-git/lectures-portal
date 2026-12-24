@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { useTranslation, LanguageSwitcher } from '@/Context/LanguageContext';
 
@@ -20,13 +21,13 @@ export default function PendingApproval() {
             <Head title={t('registrationUnderReview')} />
 
             {/* Language Switcher in top corner */}
-            <div className="absolute top-6 right-6 z-20">
+            <div className="absolute top-6 end-6 z-20">
                 <LanguageSwitcher className="bg-slate-900 border-slate-800" />
             </div>
 
             {/* Background Decorative Glows */}
-            <div className="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-cyan-600/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -top-40 -start-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-40 -end-40 w-96 h-96 bg-cyan-600/20 rounded-full blur-3xl pointer-events-none" />
 
             <div className="w-full max-w-lg z-10">
                 <div className="bg-slate-900/80 backdrop-blur-xl border border-slate-800 shadow-2xl rounded-2xl p-8 sm:p-10 text-center relative">
@@ -46,7 +47,7 @@ export default function PendingApproval() {
                     </p>
 
                     {/* Account Details Box */}
-                    <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4 mb-6 text-left space-y-2 text-xs sm:text-sm">
+                    <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4 mb-6 text-start space-y-2 text-xs sm:text-sm">
                         <div className="flex justify-between py-1 border-b border-slate-800/50">
                             <span className="text-slate-500">{t('studentId')}:</span>
                             <span className="text-slate-200 font-mono font-medium">{auth?.user?.student_id_no || 'N/A'}</span>
@@ -57,7 +58,7 @@ export default function PendingApproval() {
                         </div>
                         <div className="flex justify-between py-1 border-b border-slate-800/50">
                             <span className="text-slate-500">{t('academicTerm')}:</span>
-                            <span className="text-slate-200">{auth?.user?.semester || 'Fall 2026'} ({auth?.user?.year || 'Current'})</span>
+                            <span className="text-slate-200">{auth?.user?.semester || tr("Fall 2026")} ({auth?.user?.year || tr("Current")})</span>
                         </div>
                         <div className="flex justify-between py-1">
                             <span className="text-slate-500">{t('status')}:</span>

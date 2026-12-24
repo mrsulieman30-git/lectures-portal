@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { Building2, ArrowLeft } from 'lucide-react';
@@ -28,30 +29,24 @@ export default function UniversityCreate() {
                         <ArrowLeft className="w-4 h-4" />
                     </Link>
                     <div>
-                        <h2 className="text-2xl font-bold tracking-tight text-slate-900">
-                            Add University
-                        </h2>
-                        <p className="text-sm text-slate-500">
-                            Register a new partner university or institute to organize lecture materials.
-                        </p>
+                        <h2 className="text-2xl font-bold tracking-tight text-slate-900">{tr("Add University")}</h2>
+                        <p className="text-sm text-slate-500">{tr("Register a new partner university or institute to organize lecture materials.")}</p>
                     </div>
                 </div>
             }
         >
-            <Head title="Add University" />
+            <Head title={tr("Add University")} />
 
             <div className="py-8">
                 <div className="mx-auto max-w-3xl sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-ink rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 shadow-sm">
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                    University / Institution Name *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("University / Institution Name *")}</label>
                                 <input
                                     type="text"
                                     required
-                                    placeholder="e.g. University of Technology & Applied Sciences"
+                                    placeholder={tr("e.g. University of Technology & Applied Sciences")}
                                     value={data.name}
                                     onChange={(e) => setData('name', e.target.value)}
                                     className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all"
@@ -60,12 +55,10 @@ export default function UniversityCreate() {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                    Description & Overview
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Description & Overview")}</label>
                                 <textarea
                                     rows={3}
-                                    placeholder="Brief summary of your department or faculty role..."
+                                    placeholder={tr("Brief summary of your department or faculty role...")}
                                     value={data.description}
                                     onChange={(e) => setData('description', e.target.value)}
                                     className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all"
@@ -75,12 +68,10 @@ export default function UniversityCreate() {
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Website URL
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Website URL")}</label>
                                     <input
                                         type="url"
-                                        placeholder="https://example.edu"
+                                        placeholder={tr("https://example.edu")}
                                         value={data.website}
                                         onChange={(e) => setData('website', e.target.value)}
                                         className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
@@ -88,9 +79,7 @@ export default function UniversityCreate() {
                                     {errors.website && <p className="text-xs text-rose-600 mt-1">{errors.website}</p>}
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Official Contact Email
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Official Contact Email")}</label>
                                     <input
                                         type="email"
                                         placeholder="dept@example.edu"
@@ -104,9 +93,7 @@ export default function UniversityCreate() {
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Phone Number
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Phone Number")}</label>
                                     <input
                                         type="text"
                                         placeholder="+1 (555) 000-0000"
@@ -116,12 +103,10 @@ export default function UniversityCreate() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Campus Address
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Campus Address")}</label>
                                     <input
                                         type="text"
-                                        placeholder="City, Campus Location"
+                                        placeholder={tr("City, Campus Location")}
                                         value={data.address}
                                         onChange={(e) => setData('address', e.target.value)}
                                         className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
@@ -133,16 +118,12 @@ export default function UniversityCreate() {
                                 <Link
                                     href={route('admin.universities.index')}
                                     className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-sm font-semibold transition-all"
-                                >
-                                    Cancel
-                                </Link>
+                                >{tr("Cancel")}</Link>
                                 <button
                                     type="submit"
                                     disabled={processing}
                                     className="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-bold shadow-md shadow-brand/20 transition-all disabled:opacity-50"
-                                >
-                                    Save University
-                                </button>
+                                >{tr("Save University")}</button>
                             </div>
                         </form>
                     </div>

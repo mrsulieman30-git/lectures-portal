@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm, router } from '@inertiajs/react';
 import { ArrowLeft, BookOpen, Trash2, ArrowRightLeft, Share2 } from 'lucide-react';
@@ -58,15 +59,11 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                     className="px-2.5 py-0.5 rounded text-xs font-mono font-bold"
                                     style={{ backgroundColor: `${data.color}20`, color: data.color }}
                                 >
-                                    {data.code || 'COURSE'}
+                                    {data.code || tr("COURSE")}
                                 </span>
-                                <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                                    Edit Course Cabinet
-                                </h2>
+                                <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{tr("Edit Course Cabinet")}</h2>
                             </div>
-                            <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                                Modify course title, syllabus guidelines, and campus assignment.
-                            </p>
+                            <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">{tr("Modify course title, syllabus guidelines, and campus assignment.")}</p>
                         </div>
                     </div>
 
@@ -76,14 +73,12 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                             onClick={handleDelete}
                             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/30 dark:text-rose-400 border border-rose-200 dark:border-rose-900 rounded-xl transition-colors"
                         >
-                            <Trash2 className="w-3.5 h-3.5" />
-                            Delete Cabinet (Recycle Bin)
-                        </button>
+                            <Trash2 className="w-3.5 h-3.5" />{tr("Delete Cabinet (Recycle Bin)")}</button>
                     </div>
                 </div>
             }
         >
-            <Head title={`Edit ${subject.title}`} />
+            <Head title={tr("Edit {0}", subject.title)} />
 
             <div className="py-8">
                 <div className="mx-auto max-w-3xl sm:px-6 lg:px-8">
@@ -93,15 +88,13 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                             {/* Campus and Term Selection */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-slate-50 dark:bg-white/5 rounded-2xl border border-slate-200/60 dark:border-white/5">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Partner University
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Partner University")}</label>
                                     <select
                                         value={data.university_id}
                                         onChange={(e) => handleUniversityChange(e.target.value)}
                                         className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     >
-                                        <option value="">Select University</option>
+                                        <option value="">{tr("Select University")}</option>
                                         {universities.map(u => (
                                             <option key={u.id} value={u.id}>{u.name}</option>
                                         ))}
@@ -110,15 +103,13 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Semester / Term
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Semester / Term")}</label>
                                     <select
                                         value={data.semester_id}
                                         onChange={(e) => setData('semester_id', e.target.value)}
                                         className="w-full px-4 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                     >
-                                        <option value="">Select Semester</option>
+                                        <option value="">{tr("Select Semester")}</option>
                                         {availableSemesters.map(s => (
                                             <option key={s.id} value={s.id}>{s.name}</option>
                                         ))}
@@ -130,9 +121,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                             {/* Title & Code */}
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div className="sm:col-span-2">
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Subject Title *
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Subject Title *")}</label>
                                     <input
                                         type="text"
                                         required
@@ -143,9 +132,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                     {errors.title && <p className="text-xs text-rose-600 mt-1">{errors.title}</p>}
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Course Code
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Course Code")}</label>
                                     <input
                                         type="text"
                                         value={data.code}
@@ -158,9 +145,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
 
                             {/* Theme Color Picker */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                    Cabinet Theme Accent
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Cabinet Theme Accent")}</label>
                                 <div className="flex items-center gap-3">
                                     {colorPalette.map(color => (
                                         <button
@@ -176,16 +161,14 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                         value={data.color}
                                         onChange={(e) => setData('color', e.target.value)}
                                         className="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0"
-                                        title="Custom Color"
+                                        title={tr("Custom Color")}
                                     />
                                 </div>
                             </div>
 
                             {/* Description */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                    Course Description & Syllabus Summary
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Course Description & Syllabus Summary")}</label>
                                 <textarea
                                     rows={3}
                                     value={data.description}
@@ -196,9 +179,7 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
 
                             {/* Guidelines */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                    Course Guidelines & Student Instructions
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Course Guidelines & Student Instructions")}</label>
                                 <textarea
                                     rows={5}
                                     value={data.guidelines}
@@ -217,12 +198,8 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                         className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
                                     <div>
-                                        <span className="text-xs font-bold text-slate-800 dark:text-white block">
-                                            Cabinet is Active & Published
-                                        </span>
-                                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                                            When inactive, enrolled students cannot see or download new materials from this cabinet.
-                                        </span>
+                                        <span className="text-xs font-bold text-slate-800 dark:text-white block">{tr("Cabinet is Active & Published")}</span>
+                                        <span className="text-[11px] text-slate-500 dark:text-slate-400">{tr("When inactive, enrolled students cannot see or download new materials from this cabinet.")}</span>
                                     </div>
                                 </label>
                             </div>
@@ -232,15 +209,13 @@ export default function SubjectEdit({ subject = {}, universities = [] }) {
                                 <Link
                                     href={route('admin.subjects.show', subject.id)}
                                     className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-slate-900 text-sm font-semibold"
-                                >
-                                    Cancel
-                                </Link>
+                                >{tr("Cancel")}</Link>
                                 <button
                                     type="submit"
                                     disabled={processing}
                                     className="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-bold shadow-md shadow-brand/25 transition-all disabled:opacity-50"
                                 >
-                                    {processing ? 'Saving Changes...' : 'Save Subject Changes'}
+                                    {processing ? tr("Saving Changes...") : tr("Save Subject Changes")}
                                 </button>
                             </div>
                         </form>

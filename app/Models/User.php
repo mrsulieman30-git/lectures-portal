@@ -77,6 +77,7 @@ class User extends Authenticatable
             'registered_device_at' => 'datetime',
             'pending_device_requested_at' => 'datetime',
             'password' => 'hashed',
+            'assistant' => 'array',
         ];
     }
 

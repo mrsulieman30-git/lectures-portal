@@ -1,3 +1,4 @@
+import { tr, dateLocale } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm, router } from '@inertiajs/react';
 import { useState, useMemo, useRef } from 'react';
@@ -206,7 +207,7 @@ export default function PendingCabinetIndex({
         const maxBytes = 512 * 1024 * 1024;
         const oversized = newFiles.filter(f => f.size > maxBytes);
         if (oversized.length > 0) {
-            alert(`Files exceed 512MB limit: ${oversized.map(f => f.name).join(', ')}`);
+            alert(tr("Files exceed 512MB limit: {0}", oversized.map(f => f.name).join(', ')));
             return;
         }
 
@@ -374,7 +375,7 @@ export default function PendingCabinetIndex({
     };
 
     const handleDeleteSingle = (id) => {
-        if (!confirm('Are you sure you want to delete this file from the pending cabinet?')) return;
+        if (!confirm(tr("Are you sure you want to delete this file from the pending cabinet?"))) return;
         router.delete(route('admin.documents.destroy', id));
     };
 
@@ -394,16 +395,11 @@ export default function PendingCabinetIndex({
                             </div>
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                                        Pending Cabinet
-                                    </h2>
+                                    <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{tr("Pending Cabinet")}</h2>
                                     <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand/15 text-brand dark:text-brand-light border border-brand/20">
-                                        {stats.total_pending} Staged
-                                    </span>
+                                        {stats.total_pending}{" "}{tr("Staged")}</span>
                                 </div>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                    Central staging area: upload materials now, schedule releases, and assign them later to universities and classes.
-                                </p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{tr("Central staging area: upload materials now, schedule releases, and assign them later to universities and classes.")}</p>
                             </div>
                         </div>
                     </div>
@@ -415,13 +411,13 @@ export default function PendingCabinetIndex({
                             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand to-brand-two hover:brightness-105 active:scale-95 text-white text-xs font-bold uppercase tracking-wider shadow-sm shadow-brand/30 transition-all"
                         >
                             <UploadCloud className="w-4 h-4" />
-                            <span>Upload Files</span>
+                            <span>{tr("Upload Files")}</span>
                         </button>
                     </div>
                 </div>
             }
         >
-            <Head title="Pending Cabinet - Staging & Class Assignment" />
+            <Head title={tr("Pending Cabinet - Staging & Class Assignment")} />
 
             <div className="py-8">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
@@ -430,13 +426,11 @@ export default function PendingCabinetIndex({
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div className="liquid-glass p-5 rounded-2xl border border-white/70 dark:border-white/10 shadow-xs flex items-center justify-between">
                             <div className="space-y-1">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono">
-                                    Total Staged Files
-                                </span>
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono">{tr("Total Staged Files")}</span>
                                 <div className="text-2xl font-black text-slate-900 dark:text-white">
                                     {stats.total_pending}
                                 </div>
-                                <p className="text-[11px] text-slate-500">Unassigned pending materials</p>
+                                <p className="text-[11px] text-slate-500">{tr("Unassigned pending materials")}</p>
                             </div>
                             <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
                                 <Layers className="w-6 h-6" />
@@ -445,13 +439,11 @@ export default function PendingCabinetIndex({
 
                         <div className="liquid-glass p-5 rounded-2xl border border-white/70 dark:border-white/10 shadow-xs flex items-center justify-between">
                             <div className="space-y-1">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono">
-                                    Scheduled for Future
-                                </span>
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono">{tr("Scheduled for Future")}</span>
                                 <div className="text-2xl font-black text-amber-600 dark:text-amber-400">
                                     {stats.scheduled}
                                 </div>
-                                <p className="text-[11px] text-slate-500">Auto-release timed release</p>
+                                <p className="text-[11px] text-slate-500">{tr("Auto-release timed release")}</p>
                             </div>
                             <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-orange-500 flex items-center justify-center">
                                 <Clock className="w-6 h-6" />
@@ -460,13 +452,11 @@ export default function PendingCabinetIndex({
 
                         <div className="liquid-glass p-5 rounded-2xl border border-white/70 dark:border-white/10 shadow-xs flex items-center justify-between">
                             <div className="space-y-1">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono">
-                                    Staged Footprint
-                                </span>
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono">{tr("Staged Footprint")}</span>
                                 <div className="text-2xl font-black text-slate-900 dark:text-white">
                                     {formatBytes(stats.total_bytes)}
                                 </div>
-                                <p className="text-[11px] text-slate-500">Fast Cloud & Local Storage</p>
+                                <p className="text-[11px] text-slate-500">{tr("Fast Cloud & Local Storage")}</p>
                             </div>
                             <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
                                 <CheckCircle2 className="w-6 h-6" />
@@ -477,18 +467,18 @@ export default function PendingCabinetIndex({
                     {/* ─── Search & Filters Bar ───────────────────────────────── */}
                     <div className="liquid-glass p-4 rounded-2xl border border-white/70 dark:border-white/10 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3">
                         <div className="relative w-full md:w-80">
-                            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                            <Search className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder="Search by title, filename..."
-                                className="w-full pl-10 pr-4 py-2 text-xs font-medium rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-800/80 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
+                                placeholder={tr("Search by title, filename...")}
+                                className="w-full ps-10 pe-4 py-2 text-xs font-medium rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-800/80 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                             />
                             {searchQuery && (
                                 <button
                                     onClick={() => setSearchQuery('')}
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"
+                                    className="absolute end-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"
                                 >
                                     ✕
                                 </button>
@@ -502,12 +492,12 @@ export default function PendingCabinetIndex({
                                 onChange={(e) => setSelectedType(e.target.value)}
                                 className="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-800/80 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                             >
-                                <option value="all">All File Types</option>
-                                <option value="pdf">PDF Documents</option>
-                                <option value="presentation">PowerPoint (PPT/PPTX)</option>
-                                <option value="document">Word Documents (DOC/DOCX)</option>
-                                <option value="archive">Archives (ZIP/RAR)</option>
-                                <option value="media">Audio & Video</option>
+                                <option value="all">{tr("All File Types")}</option>
+                                <option value="pdf">{tr("PDF Documents")}</option>
+                                <option value="presentation">{tr("PowerPoint (PPT/PPTX)")}</option>
+                                <option value="document">{tr("Word Documents (DOC/DOCX)")}</option>
+                                <option value="archive">{tr("Archives (ZIP/RAR)")}</option>
+                                <option value="media">{tr("Audio & Video")}</option>
                             </select>
 
                             {/* Status filter */}
@@ -516,9 +506,9 @@ export default function PendingCabinetIndex({
                                 onChange={(e) => setSelectedStatus(e.target.value)}
                                 className="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-800/80 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                             >
-                                <option value="all">All Publish Status</option>
-                                <option value="scheduled">Scheduled for Future</option>
-                                <option value="ready">Ready / Unscheduled</option>
+                                <option value="all">{tr("All Publish Status")}</option>
+                                <option value="scheduled">{tr("Scheduled for Future")}</option>
+                                <option value="ready">{tr("Ready / Unscheduled")}</option>
                             </select>
                         </div>
                     </div>
@@ -531,7 +521,7 @@ export default function PendingCabinetIndex({
                                     {selectedDocIds.length}
                                 </span>
                                 <span className="text-xs font-bold text-slate-200">
-                                    {selectedDocIds.length === 1 ? 'file selected' : 'files selected'}
+                                    {selectedDocIds.length === 1 ? tr("file selected") : tr("files selected")}
                                 </span>
                             </div>
 
@@ -542,7 +532,7 @@ export default function PendingCabinetIndex({
                                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-brand to-brand-two hover:brightness-105 active:scale-95 text-xs font-bold text-white shadow-sm"
                                 >
                                     <Send className="w-3.5 h-3.5" />
-                                    <span>Assign to Class</span>
+                                    <span>{tr("Assign to Class")}</span>
                                 </button>
 
                                 {/* Batch Schedule */}
@@ -551,7 +541,7 @@ export default function PendingCabinetIndex({
                                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-xs font-bold text-white shadow-sm"
                                 >
                                     <Clock className="w-3.5 h-3.5" />
-                                    <span>Schedule Release</span>
+                                    <span>{tr("Schedule Release")}</span>
                                 </button>
 
                                 {/* Bulk Delete */}
@@ -560,16 +550,14 @@ export default function PendingCabinetIndex({
                                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-xs font-bold text-white shadow-sm"
                                 >
                                     <Trash2 className="w-3.5 h-3.5" />
-                                    <span>Delete</span>
+                                    <span>{tr("Delete")}</span>
                                 </button>
 
                                 {/* Deselect All */}
                                 <button
                                     onClick={() => setSelectedDocIds([])}
                                     className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-slate-300"
-                                >
-                                    Deselect
-                                </button>
+                                >{tr("Deselect")}</button>
                             </div>
                         </div>
                     )}
@@ -581,25 +569,23 @@ export default function PendingCabinetIndex({
                                 <div className="w-16 h-16 rounded-3xl bg-orange-500/10 text-brand flex items-center justify-center mx-auto">
                                     <UploadCloud className="w-8 h-8" />
                                 </div>
-                                <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">
-                                    No documents in Pending Cabinet
-                                </h3>
+                                <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">{tr("No documents in Pending Cabinet")}</h3>
                                 <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
                                     {searchQuery || selectedType !== 'all' || selectedStatus !== 'all'
-                                        ? 'No files matched your filters. Try clearing search or filters.'
-                                        : 'Upload files here to stage them in advance, set scheduled releases, and assign them to specific classes later.'}
+                                        ? tr("No files matched your filters. Try clearing search or filters.")
+                                        : tr("Upload files here to stage them in advance, set scheduled releases, and assign them to specific classes later.")}
                                 </p>
                                 <button
                                     onClick={() => setShowUploadModal(true)}
                                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand to-brand-two text-white text-xs font-bold uppercase tracking-wider shadow-sm mt-2"
                                 >
                                     <UploadCloud className="w-4 h-4" />
-                                    <span>Upload Files Now</span>
+                                    <span>{tr("Upload Files Now")}</span>
                                 </button>
                             </div>
                         ) : (
                             <div className="overflow-x-auto">
-                                <table className="w-full text-left text-xs">
+                                <table className="w-full text-start text-xs">
                                     <thead className="bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200/80 dark:border-white/10 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 select-none">
                                         <tr>
                                             <th className="py-3.5 px-4 w-10 text-center">
@@ -607,7 +593,7 @@ export default function PendingCabinetIndex({
                                                     type="button"
                                                     onClick={toggleSelectAllDocs}
                                                     className="text-slate-400 hover:text-slate-600 dark:hover:text-white"
-                                                    title={allFilteredSelected ? 'Deselect All' : 'Select All'}
+                                                    title={allFilteredSelected ? tr("Deselect All") : tr("Select All")}
                                                 >
                                                     {allFilteredSelected ? (
                                                         <CheckSquare className="w-4 h-4 text-brand" />
@@ -616,12 +602,12 @@ export default function PendingCabinetIndex({
                                                     )}
                                                 </button>
                                             </th>
-                                            <th className="py-3.5 px-4">Document Title & Filename</th>
-                                            <th className="py-3.5 px-4">Size</th>
-                                            <th className="py-3.5 px-4">Status & Schedule</th>
-                                            <th className="py-3.5 px-4">Permissions</th>
-                                            <th className="py-3.5 px-4">Uploaded</th>
-                                            <th className="py-3.5 px-4 text-right">Actions</th>
+                                            <th className="py-3.5 px-4">{tr("Document Title & Filename")}</th>
+                                            <th className="py-3.5 px-4">{tr("Size")}</th>
+                                            <th className="py-3.5 px-4">{tr("Status & Schedule")}</th>
+                                            <th className="py-3.5 px-4">{tr("Permissions")}</th>
+                                            <th className="py-3.5 px-4">{tr("Uploaded")}</th>
+                                            <th className="py-3.5 px-4 text-end">{tr("Actions")}</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-100 dark:divide-white/5 font-normal">
@@ -676,12 +662,12 @@ export default function PendingCabinetIndex({
                                                         {isScheduledFuture ? (
                                                             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                                                                 <Clock className="w-3 h-3 shrink-0" />
-                                                                <span>Release: {new Date(doc.published_at).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                                                                <span>{tr("Release:")}{" "}{new Date(doc.published_at).toLocaleString(dateLocale(), { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
                                                             </div>
                                                         ) : (
                                                             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                                                                 <CheckCircle2 className="w-3 h-3 shrink-0" />
-                                                                <span>Ready to Assign</span>
+                                                                <span>{tr("Ready to Assign")}</span>
                                                             </div>
                                                         )}
                                                     </td>
@@ -691,43 +677,37 @@ export default function PendingCabinetIndex({
                                                         <div className="flex items-center gap-1.5">
                                                             {doc.is_downloadable ? (
                                                                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                                                                    <Download className="w-2.5 h-2.5" />
-                                                                    Download
-                                                                </span>
+                                                                    <Download className="w-2.5 h-2.5" />{tr("Download")}</span>
                                                             ) : (
                                                                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400">
-                                                                    <Eye className="w-2.5 h-2.5" />
-                                                                    View Only
-                                                                </span>
+                                                                    <Eye className="w-2.5 h-2.5" />{tr("View Only")}</span>
                                                             )}
                                                         </div>
                                                     </td>
 
                                                     {/* Upload Date */}
                                                     <td className="py-3.5 px-4 text-[11px] text-slate-400 whitespace-nowrap font-mono">
-                                                        {new Date(doc.created_at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
+                                                        {new Date(doc.created_at).toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric', year: 'numeric' })}
                                                     </td>
 
                                                     {/* Action Buttons */}
-                                                    <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                                                    <td className="py-3.5 px-4 text-end whitespace-nowrap">
                                                         <div className="flex items-center justify-end gap-1.5">
                                                             {/* Assign single file */}
                                                             <button
                                                                 type="button"
                                                                 onClick={() => openAssignSingle(doc)}
                                                                 className="px-2.5 py-1 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 text-brand text-[11px] font-bold transition-all flex items-center gap-1"
-                                                                title="Assign to university class"
+                                                                title={tr("Assign to university class")}
                                                             >
-                                                                <Send className="w-3 h-3" />
-                                                                Assign
-                                                            </button>
+                                                                <Send className="w-3 h-3" />{tr("Assign")}</button>
 
                                                             {/* Edit options */}
                                                             <button
                                                                 type="button"
                                                                 onClick={() => openEditModal(doc)}
                                                                 className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                                                                title="Edit details & schedule"
+                                                                title={tr("Edit details & schedule")}
                                                             >
                                                                 <Edit3 className="w-3.5 h-3.5" />
                                                             </button>
@@ -736,7 +716,7 @@ export default function PendingCabinetIndex({
                                                             <Link
                                                                 href={route('documents.view', doc.id)}
                                                                 className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors"
-                                                                title="Preview Document"
+                                                                title={tr("Preview Document")}
                                                             >
                                                                 <Eye className="w-3.5 h-3.5" />
                                                             </Link>
@@ -746,7 +726,7 @@ export default function PendingCabinetIndex({
                                                                 type="button"
                                                                 onClick={() => handleDeleteSingle(doc.id)}
                                                                 className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-slate-800 transition-colors"
-                                                                title="Delete file"
+                                                                title={tr("Delete file")}
                                                             >
                                                                 <Trash2 className="w-3.5 h-3.5" />
                                                             </button>
@@ -777,12 +757,8 @@ export default function PendingCabinetIndex({
                                     <UploadCloud className="w-5 h-5" />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                                        Upload to Pending Cabinet
-                                    </h3>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                                        Bulk stage files, configure permissions, and schedule release times individually or all at once.
-                                    </p>
+                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">{tr("Upload to Pending Cabinet")}</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">{tr("Bulk stage files, configure permissions, and schedule release times individually or all at once.")}</p>
                                 </div>
                             </div>
                             <button
@@ -830,12 +806,8 @@ export default function PendingCabinetIndex({
                                     <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-brand flex items-center justify-center">
                                         <UploadCloud className="w-6 h-6" />
                                     </div>
-                                    <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                                        Drop files here or click to browse
-                                    </p>
-                                    <p className="text-xs text-slate-400">
-                                        Supports PDF, Word, PowerPoint, Excel, Audio/Video &amp; Archives up to 512MB per file.
-                                    </p>
+                                    <p className="text-sm font-bold text-slate-800 dark:text-slate-200">{tr("Drop files here or click to browse")}</p>
+                                    <p className="text-xs text-slate-400">{tr("Supports PDF, Word, PowerPoint, Excel, Audio/Video & Archives up to 512MB per file.")}</p>
                                 </div>
                             </div>
 
@@ -855,13 +827,12 @@ export default function PendingCabinetIndex({
                                                 ) : (
                                                     <Square className="w-4 h-4" />
                                                 )}
-                                                <span>Select All ({uploadFiles.length})</span>
+                                                <span>{tr("Select All (")}{uploadFiles.length})</span>
                                             </button>
 
                                             {selectedUploadIndexes.length > 0 && (
                                                 <span className="text-[11px] font-mono font-semibold text-brand">
-                                                    • {selectedUploadIndexes.length} chosen
-                                                </span>
+                                                    • {selectedUploadIndexes.length}{" "}{tr("chosen")}</span>
                                             )}
                                         </div>
 
@@ -879,23 +850,21 @@ export default function PendingCabinetIndex({
                                                 className="px-3 py-1.5 rounded-xl bg-brand text-white font-bold text-xs hover:brightness-105 disabled:opacity-40 whitespace-nowrap shadow-xs"
                                             >
                                                 {selectedUploadIndexes.length > 0 
-                                                    ? `Apply to Selected (${selectedUploadIndexes.length})` 
-                                                    : 'Apply to All'}
+                                                    ? tr("Apply to Selected ({0})", selectedUploadIndexes.length) 
+                                                    : tr("Apply to All")}
                                             </button>
                                             {Object.keys(fileSchedules).length > 0 && (
                                                 <button
                                                     type="button"
                                                     onClick={clearAllUploadSchedules}
                                                     className="text-slate-400 hover:text-rose-500 text-[11px] whitespace-nowrap"
-                                                >
-                                                    Clear Schedules
-                                                </button>
+                                                >{tr("Clear Schedules")}</button>
                                             )}
                                         </div>
                                     </div>
 
                                     {/* Scrollable File Items List */}
-                                    <div className="max-h-60 overflow-y-auto space-y-2 pr-1">
+                                    <div className="max-h-60 overflow-y-auto space-y-2 pe-1">
                                         {uploadFiles.map((file, idx) => {
                                             const isChecked = selectedUploadIndexes.includes(idx);
                                             const scheduledTime = fileSchedules[idx] || '';
@@ -940,7 +909,7 @@ export default function PendingCabinetIndex({
                                                                 type="datetime-local"
                                                                 value={scheduledTime}
                                                                 onChange={(e) => setIndividualFileSchedule(idx, e.target.value)}
-                                                                placeholder="Schedule publish"
+                                                                placeholder={tr("Schedule publish")}
                                                                 className="px-2 py-1 text-xs rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 dark:text-white"
                                                             />
                                                         </div>
@@ -949,7 +918,7 @@ export default function PendingCabinetIndex({
                                                             type="button"
                                                             onClick={() => removeUploadFile(idx)}
                                                             className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-slate-800 transition-colors"
-                                                            title="Remove file"
+                                                            title={tr("Remove file")}
                                                         >
                                                             <X className="w-4 h-4" />
                                                         </button>
@@ -963,9 +932,7 @@ export default function PendingCabinetIndex({
 
                             {/* Global Permissions & Settings */}
                             <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10 space-y-3">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono block">
-                                    Default Upload Permissions
-                                </span>
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono block">{tr("Default Upload Permissions")}</span>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                                     <label className="flex items-center gap-2.5 cursor-pointer">
                                         <input
@@ -974,9 +941,7 @@ export default function PendingCabinetIndex({
                                             onChange={(e) => setUploadDefaultDownloadable(e.target.checked)}
                                             className="w-4 h-4 rounded text-brand focus:ring-brand"
                                         />
-                                        <span className="font-semibold text-slate-700 dark:text-slate-300">
-                                            Allow Students to Download Files
-                                        </span>
+                                        <span className="font-semibold text-slate-700 dark:text-slate-300">{tr("Allow Students to Download Files")}</span>
                                     </label>
 
                                     <label className="flex items-center gap-2.5 cursor-pointer">
@@ -986,9 +951,7 @@ export default function PendingCabinetIndex({
                                             onChange={(e) => setUploadDefaultViewOnly(e.target.checked)}
                                             className="w-4 h-4 rounded text-brand focus:ring-brand"
                                         />
-                                        <span className="font-semibold text-slate-700 dark:text-slate-300">
-                                            Strict Anti-Download / View-Only Mode
-                                        </span>
+                                        <span className="font-semibold text-slate-700 dark:text-slate-300">{tr("Strict Anti-Download / View-Only Mode")}</span>
                                     </label>
                                 </div>
                             </div>
@@ -999,10 +962,10 @@ export default function PendingCabinetIndex({
                                     <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
                                         <span className="flex items-center gap-2">
                                             <Loader2 className="w-4 h-4 text-brand animate-spin" />
-                                            <span>Uploading {uploadFiles.length} file(s) into Pending Cabinet...</span>
+                                            <span>{tr("Uploading")}{" "}{uploadFiles.length}{" "}{tr("file(s) into Pending Cabinet...")}</span>
                                         </span>
                                         <span className="font-mono text-brand font-bold">
-                                            {uploadProgress?.percentage ? `${uploadProgress.percentage}%` : 'Transferring...'}
+                                            {uploadProgress?.percentage ? `${uploadProgress.percentage}%` : tr("Transferring...")}
                                         </span>
                                     </div>
                                     <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
@@ -1024,9 +987,7 @@ export default function PendingCabinetIndex({
                                         setFileSchedules({});
                                     }}
                                     className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={uploadFiles.length === 0 || uploadProcessing}
@@ -1035,12 +996,12 @@ export default function PendingCabinetIndex({
                                     {uploadProcessing ? (
                                         <>
                                             <Loader2 className="w-4 h-4 animate-spin" />
-                                            <span>Staging Files...</span>
+                                            <span>{tr("Staging Files...")}</span>
                                         </>
                                     ) : (
                                         <>
                                             <UploadCloud className="w-4 h-4" />
-                                            <span>Stage {uploadFiles.length} File(s)</span>
+                                            <span>{tr("Stage")}{" "}{uploadFiles.length}{" "}{tr("File(s)")}</span>
                                         </>
                                     )}
                                 </button>
@@ -1062,12 +1023,8 @@ export default function PendingCabinetIndex({
                                     <Send className="w-5 h-5" />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                                        Assign to Class / Course Cabinet
-                                    </h3>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                                        Assigning {selectedDocIds.length} staged file(s) to a university semester &amp; subject.
-                                    </p>
+                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">{tr("Assign to Class / Course Cabinet")}</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">{tr("Assigning")}{" "}{selectedDocIds.length}{" "}{tr("staged file(s) to a university semester & subject.")}</p>
                                 </div>
                             </div>
                             <button
@@ -1081,9 +1038,7 @@ export default function PendingCabinetIndex({
                         <form onSubmit={submitAssignment} className="mt-5 space-y-4">
                             {/* University Selector */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                                    1. Select University / Campus *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">{tr("1. Select University / Campus *")}</label>
                                 <select
                                     required
                                     value={targetUniversityId}
@@ -1094,20 +1049,17 @@ export default function PendingCabinetIndex({
                                     }}
                                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                                 >
-                                    <option value="">-- Choose University --</option>
+                                    <option value="">{tr("-- Choose University --")}</option>
                                     {universities.map((u) => (
                                         <option key={u.id} value={u.id}>
-                                            {u.name} ({u.semesters?.length || 0} Semesters)
-                                        </option>
+                                            {u.name} ({u.semesters?.length || 0}{" "}{tr("Semesters)")}</option>
                                     ))}
                                 </select>
                             </div>
 
                             {/* Semester Selector */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                                    2. Select Semester / Year *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">{tr("2. Select Semester / Year *")}</label>
                                 <select
                                     required
                                     disabled={!targetUniversityId}
@@ -1118,20 +1070,17 @@ export default function PendingCabinetIndex({
                                     }}
                                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand disabled:opacity-50"
                                 >
-                                    <option value="">-- Choose Semester --</option>
+                                    <option value="">{tr("-- Choose Semester --")}</option>
                                     {availableSemesters.map((sem) => (
                                         <option key={sem.id} value={sem.id}>
-                                            {sem.name} ({sem.subjects?.length || 0} Subjects)
-                                        </option>
+                                            {tr(sem.name)} ({sem.subjects?.length || 0}{" "}{tr("Subjects)")}</option>
                                     ))}
                                 </select>
                             </div>
 
                             {/* Subject / Class Selector */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                                    3. Select Course Cabinet / Class *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">{tr("3. Select Course Cabinet / Class *")}</label>
                                 <select
                                     required
                                     disabled={!targetSemesterId}
@@ -1139,10 +1088,10 @@ export default function PendingCabinetIndex({
                                     onChange={(e) => setTargetSubjectId(e.target.value)}
                                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand disabled:opacity-50 font-bold"
                                 >
-                                    <option value="">-- Choose Course Cabinet --</option>
+                                    <option value="">{tr("-- Choose Course Cabinet --")}</option>
                                     {availableSubjects.map((sub) => (
                                         <option key={sub.id} value={sub.id}>
-                                            {sub.title} ({sub.code || 'Cabinet'})
+                                            {sub.title} ({sub.code || tr("Cabinet")})
                                         </option>
                                     ))}
                                 </select>
@@ -1150,18 +1099,14 @@ export default function PendingCabinetIndex({
 
                             {/* Optional Scheduled Release override */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                                    Schedule Availability / Release Date (Optional)
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">{tr("Schedule Availability / Release Date (Optional)")}</label>
                                 <input
                                     type="datetime-local"
                                     value={assignPublishDate}
                                     onChange={(e) => setAssignPublishDate(e.target.value)}
                                     className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                                 />
-                                <p className="text-[11px] text-slate-400 mt-1">
-                                    Leave blank to publish immediately upon assignment, or pick a date to keep it hidden from students until that time.
-                                </p>
+                                <p className="text-[11px] text-slate-400 mt-1">{tr("Leave blank to publish immediately upon assignment, or pick a date to keep it hidden from students until that time.")}</p>
                             </div>
 
                             {/* Permissions */}
@@ -1173,9 +1118,7 @@ export default function PendingCabinetIndex({
                                         onChange={(e) => setAssignDownloadable(e.target.checked)}
                                         className="w-4 h-4 rounded text-brand focus:ring-brand"
                                     />
-                                    <span className="font-semibold text-slate-700 dark:text-slate-300">
-                                        Downloadable
-                                    </span>
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">{tr("Downloadable")}</span>
                                 </label>
                                 <label className="flex items-center gap-2 cursor-pointer">
                                     <input
@@ -1184,9 +1127,7 @@ export default function PendingCabinetIndex({
                                         onChange={(e) => setAssignViewOnly(e.target.checked)}
                                         className="w-4 h-4 rounded text-brand focus:ring-brand"
                                     />
-                                    <span className="font-semibold text-slate-700 dark:text-slate-300">
-                                        Strict View-Only
-                                    </span>
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">{tr("Strict View-Only")}</span>
                                 </label>
                             </div>
 
@@ -1196,15 +1137,12 @@ export default function PendingCabinetIndex({
                                     type="button"
                                     onClick={() => setShowAssignModal(false)}
                                     className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={!targetSubjectId}
                                     className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-brand to-brand-two hover:brightness-105 active:scale-95 disabled:opacity-50 shadow-sm"
-                                >
-                                    Confirm Assignment ({selectedDocIds.length})
+                                >{tr("Confirm Assignment (")}{selectedDocIds.length})
                                 </button>
                             </div>
                         </form>
@@ -1220,12 +1158,8 @@ export default function PendingCabinetIndex({
                     <div className="liquid-glass border border-white/60 dark:border-white/10 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
                         <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 dark:border-white/10">
                             <div>
-                                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                                    Batch Schedule Release
-                                </h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">
-                                    Set publication release time for {selectedDocIds.length} staged file(s).
-                                </p>
+                                <h3 className="text-lg font-bold text-slate-900 dark:text-white">{tr("Batch Schedule Release")}</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">{tr("Set publication release time for")}{" "}{selectedDocIds.length}{" "}{tr("staged file(s).")}</p>
                             </div>
                             <button
                                 onClick={() => setShowScheduleModal(false)}
@@ -1237,18 +1171,14 @@ export default function PendingCabinetIndex({
 
                         <form onSubmit={submitBatchSchedule} className="mt-5 space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                                    Scheduled Release Date &amp; Time
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">{tr("Scheduled Release Date & Time")}</label>
                                 <input
                                     type="datetime-local"
                                     value={batchScheduleDate}
                                     onChange={(e) => setBatchScheduleDate(e.target.value)}
                                     className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                                 />
-                                <p className="text-[11px] text-slate-400 mt-1">
-                                    Clear this field to remove existing schedule and make files ready immediately when assigned.
-                                </p>
+                                <p className="text-[11px] text-slate-400 mt-1">{tr("Clear this field to remove existing schedule and make files ready immediately when assigned.")}</p>
                             </div>
 
                             <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200/80 dark:border-white/10">
@@ -1256,15 +1186,11 @@ export default function PendingCabinetIndex({
                                     type="button"
                                     onClick={() => setShowScheduleModal(false)}
                                     className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-amber-500 hover:bg-amber-600 active:scale-95 shadow-sm"
-                                >
-                                    Apply Schedule
-                                </button>
+                                >{tr("Apply Schedule")}</button>
                             </div>
                         </form>
                     </div>
@@ -1279,9 +1205,7 @@ export default function PendingCabinetIndex({
                     <div className="liquid-glass border border-white/60 dark:border-white/10 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
                         <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 dark:border-white/10">
                             <div>
-                                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                                    Edit Document Options
-                                </h3>
+                                <h3 className="text-lg font-bold text-slate-900 dark:text-white">{tr("Edit Document Options")}</h3>
                                 <p className="text-xs text-slate-500 dark:text-slate-400 font-mono truncate max-w-xs">
                                     {editingDoc.file_name}
                                 </p>
@@ -1296,9 +1220,7 @@ export default function PendingCabinetIndex({
 
                         <form onSubmit={submitSingleEdit} className="mt-5 space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Document Title *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Document Title *")}</label>
                                 <input
                                     type="text"
                                     required
@@ -1309,9 +1231,7 @@ export default function PendingCabinetIndex({
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Scheduled Release Date & Time
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Scheduled Release Date & Time")}</label>
                                 <input
                                     type="datetime-local"
                                     value={editData.published_at}
@@ -1328,9 +1248,7 @@ export default function PendingCabinetIndex({
                                         onChange={(e) => setEditData('is_downloadable', e.target.checked)}
                                         className="w-4 h-4 rounded text-brand focus:ring-brand"
                                     />
-                                    <span className="font-semibold text-slate-700 dark:text-slate-300">
-                                        Allow Download
-                                    </span>
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">{tr("Allow Download")}</span>
                                 </label>
 
                                 <label className="flex items-center gap-2 cursor-pointer">
@@ -1340,9 +1258,7 @@ export default function PendingCabinetIndex({
                                         onChange={(e) => setEditData('is_view_only', e.target.checked)}
                                         className="w-4 h-4 rounded text-brand focus:ring-brand"
                                     />
-                                    <span className="font-semibold text-slate-700 dark:text-slate-300">
-                                        Strict Anti-Download / View-Only Mode
-                                    </span>
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">{tr("Strict Anti-Download / View-Only Mode")}</span>
                                 </label>
                             </div>
 
@@ -1351,15 +1267,13 @@ export default function PendingCabinetIndex({
                                     type="button"
                                     onClick={() => setShowEditModal(false)}
                                     className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={editProcessing}
                                     className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-brand to-brand-two hover:brightness-105 active:scale-95 disabled:opacity-50 shadow-sm"
                                 >
-                                    {editProcessing ? 'Saving...' : 'Save Changes'}
+                                    {editProcessing ? tr("Saving...") : tr("Save Changes")}
                                 </button>
                             </div>
                         </form>

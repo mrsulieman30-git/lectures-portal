@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import React from 'react';
 import { ExternalLink, CheckCircle2, ChevronRight } from 'lucide-react';
 
@@ -36,7 +37,7 @@ function parseInline(text) {
                     className="inline-flex items-center gap-0.5 text-brand hover:text-brand-dark hover:underline font-semibold"
                 >
                     <span>{match[2]}</span>
-                    <ExternalLink className="w-3 h-3 inline ml-0.5 opacity-70" />
+                    <ExternalLink className="w-3 h-3 inline ms-0.5 opacity-70" />
                 </a>
             );
         } else if (match[4] || match[5]) {
@@ -74,7 +75,7 @@ function parseInline(text) {
                     className="inline-flex items-center gap-0.5 text-brand hover:underline break-all"
                 >
                     <span>{match[9]}</span>
-                    <ExternalLink className="w-3 h-3 inline ml-0.5 opacity-70 shrink-0" />
+                    <ExternalLink className="w-3 h-3 inline ms-0.5 opacity-70 shrink-0" />
                 </a>
             );
         }
@@ -94,7 +95,7 @@ function parseInline(text) {
  */
 export default function RichTextRenderer({ content = '', className = '' }) {
     if (!content || !content.trim()) {
-        return <p className={`text-slate-400 italic text-xs ${className}`}>No description provided.</p>;
+        return <p className={`text-slate-400 italic text-xs ${className}`}>{tr("No description provided.")}</p>;
     }
 
     const lines = content.replace(/\r\n/g, '\n').split('\n');
@@ -181,7 +182,7 @@ export default function RichTextRenderer({ content = '', className = '' }) {
                 i++;
             }
             nodes.push(
-                <blockquote key={`bq-${nodeKey++}`} className="border-l-4 border-brand bg-brand/5 dark:bg-brand/10 px-3.5 py-2 my-2 rounded-r-xl text-xs sm:text-sm text-slate-700 dark:text-slate-300 italic space-y-1">
+                <blockquote key={`bq-${nodeKey++}`} className="border-s-4 border-brand bg-brand/5 dark:bg-brand/10 px-3.5 py-2 my-2 rounded-e-xl text-xs sm:text-sm text-slate-700 dark:text-slate-300 italic space-y-1">
                     {quoteLines.map((ql, idx) => (
                         <p key={idx}>{parseInline(ql)}</p>
                     ))}
@@ -199,7 +200,7 @@ export default function RichTextRenderer({ content = '', className = '' }) {
                 i++;
             }
             nodes.push(
-                <ul key={`ul-${nodeKey++}`} className="space-y-1.5 my-2 pl-1">
+                <ul key={`ul-${nodeKey++}`} className="space-y-1.5 my-2 ps-1">
                     {listItems.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                             <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0 shadow-xs" />
@@ -223,7 +224,7 @@ export default function RichTextRenderer({ content = '', className = '' }) {
                 i++;
             }
             nodes.push(
-                <ol key={`ol-${nodeKey++}`} className="space-y-1.5 my-2 pl-1">
+                <ol key={`ol-${nodeKey++}`} className="space-y-1.5 my-2 ps-1">
                     {listItems.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                             <span className="flex items-center justify-center w-4 h-4 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-brand border border-slate-200 dark:border-white/10 shrink-0 mt-0.5">

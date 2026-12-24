@@ -1,3 +1,4 @@
+import { tr, dateLocale } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { useState, useMemo } from 'react';
@@ -126,7 +127,7 @@ export default function ScheduleIndex({
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
 
-    const monthName = currentDate.toLocaleString('default', { month: 'long', year: 'numeric' });
+    const monthName = currentDate.toLocaleString(dateLocale(), { month: 'long', year: 'numeric' });
 
     // Days in current month
     const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -219,7 +220,7 @@ export default function ScheduleIndex({
     };
 
     const handleDeleteLecture = (id) => {
-        if (confirm('Are you sure you want to cancel and remove this lecture?')) {
+        if (confirm(tr("Are you sure you want to cancel and remove this lecture?"))) {
             destroyLec(route('admin.schedule.destroy', id));
         }
     };
@@ -259,7 +260,7 @@ export default function ScheduleIndex({
             ...prev,
             document_id: docId,
             title: (!prev.title || prev.title.trim() === '') && chosenDoc ? chosenDoc.title : prev.title,
-            description: (!prev.description || prev.description.trim() === '') && chosenDoc ? `Discussion and materials for ${chosenDoc.title}` : prev.description,
+            description: (!prev.description || prev.description.trim() === '') && chosenDoc ? tr("Discussion and materials for {0}", chosenDoc.title) : prev.description,
         }));
     };
 
@@ -307,9 +308,7 @@ export default function ScheduleIndex({
                             </h2>
                             {isFemale && (
                                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60 shadow-xs">
-                                    <Sparkles className="w-3 h-3 text-rose-500" />
-                                    Rose Theme
-                                </span>
+                                    <Sparkles className="w-3 h-3 text-rose-500" />{tr("Rose Theme")}</span>
                             )}
                         </div>
                         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -321,10 +320,10 @@ export default function ScheduleIndex({
                         <button
                             onClick={() => setShowSettingsModal(true)}
                             className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold shadow-xs transition-all"
-                            title="Calendar Settings"
+                            title={tr("Calendar Settings")}
                         >
                             <SlidersHorizontal className="w-3.5 h-3.5 text-slate-500" />
-                            <span className="hidden sm:inline">Settings</span>
+                            <span className="hidden sm:inline">{tr("Settings")}</span>
                         </button>
                         <button
                             onClick={() => openReminderModalForDate(selectedDate)}
@@ -350,7 +349,7 @@ export default function ScheduleIndex({
                 </div>
             }
         >
-            <Head title="Interactive Academic Calendar & Schedule" />
+            <Head title={tr("Interactive Academic Calendar & Schedule")} />
 
             <div className="py-8">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
@@ -362,7 +361,7 @@ export default function ScheduleIndex({
                             <div className="flex items-center bg-white/80 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-white/10 p-1 shadow-xs">
                                 <button
                                     onClick={prevMonth}
-                                    title="Previous Month"
+                                    title={tr("Previous Month")}
                                     className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
                                 >
                                     <ChevronLeft className="w-4 h-4" />
@@ -372,7 +371,7 @@ export default function ScheduleIndex({
                                 </span>
                                 <button
                                     onClick={nextMonth}
-                                    title="Next Month"
+                                    title={tr("Next Month")}
                                     className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
                                 >
                                     <ChevronRight className="w-4 h-4" />
@@ -382,22 +381,18 @@ export default function ScheduleIndex({
                             <button
                                 onClick={goToToday}
                                 className="px-3 py-1.5 rounded-xl text-xs font-bold text-brand bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/60 hover:bg-orange-100 dark:hover:bg-orange-900/60 transition-colors"
-                            >
-                                Today
-                            </button>
+                            >{tr("Today")}</button>
                         </div>
 
                         {/* Subject Filter */}
                         <div className="flex items-center gap-2 w-full md:w-auto">
-                            <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                                Filter:
-                            </label>
+                            <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">{tr("Filter:")}</label>
                             <select
                                 value={selectedSubjectFilter}
                                 onChange={(e) => setSelectedSubjectFilter(e.target.value)}
                                 className="w-full md:w-64 px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-800/80 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                             >
-                                <option value="all">All Cabinets / Subjects</option>
+                                <option value="all">{tr("All Cabinets / Subjects")}</option>
                                 {subjects.map((s) => (
                                     <option key={s.id} value={s.id}>
                                         {s.title}
@@ -416,7 +411,7 @@ export default function ScheduleIndex({
                                 
                                 {/* Day of Week Headers */}
                                 <div className="grid grid-cols-7 gap-2 mb-3 text-center">
-                                    {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day, idx) => (
+                                    {[tr("Sun"), tr("Mon"), tr("Tue"), tr("Wed"), tr("Thu"), tr("Fri"), tr("Sat")].map((day, idx) => (
                                         <div 
                                             key={day} 
                                             className={`text-[11px] font-bold uppercase tracking-wider py-1 ${
@@ -443,7 +438,7 @@ export default function ScheduleIndex({
                                                 key={index}
                                                 type="button"
                                                 onClick={() => setSelectedDate(cell.date)}
-                                                className={`calendar-cell-glass min-h-20 sm:min-h-24 p-2 rounded-2xl flex flex-col justify-between text-left transition-all relative ${
+                                                className={`calendar-cell-glass min-h-20 sm:min-h-24 p-2 rounded-2xl flex flex-col justify-between text-start transition-all relative ${
                                                     !cell.isCurrentMonth
                                                         ? 'opacity-35 hover:opacity-60'
                                                         : ''
@@ -477,7 +472,7 @@ export default function ScheduleIndex({
                                                     {cellEvents.slice(0, 2).map((evt) => (
                                                         <div
                                                             key={evt.id}
-                                                            title={`${evt.title} (${new Date(evt.start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`}
+                                                            title={`${evt.title} (${new Date(evt.start).toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit' })})`}
                                                             className="text-[10px] font-semibold truncate px-1.5 py-0.5 rounded-md text-white shadow-xs"
                                                             style={{
                                                                 backgroundColor: evt.color || '#FF5E36'
@@ -487,9 +482,8 @@ export default function ScheduleIndex({
                                                         </div>
                                                     ))}
                                                     {cellEvents.length > 2 && (
-                                                        <span className="text-[9px] font-mono font-bold text-slate-500 dark:text-slate-400 block text-right">
-                                                            +{cellEvents.length - 2} more
-                                                        </span>
+                                                        <span className="text-[9px] font-mono font-bold text-slate-500 dark:text-slate-400 block text-end">
+                                                            +{cellEvents.length - 2}{" "}{tr("more")}</span>
                                                     )}
                                                 </div>
                                             </button>
@@ -501,19 +495,13 @@ export default function ScheduleIndex({
                                 <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/10 flex flex-wrap items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-2">
                                     <div className="flex items-center gap-3">
                                         <span className="flex items-center gap-1.5">
-                                            <span className="w-2.5 h-2.5 rounded-full bg-brand" />
-                                            Active Schedule
-                                        </span>
+                                            <span className="w-2.5 h-2.5 rounded-full bg-brand" />{tr("Active Schedule")}</span>
                                         <span className="flex items-center gap-1.5">
                                             <span className="w-4 h-4 rounded-full bg-brand text-white text-[9px] font-bold flex items-center justify-center">
                                                 •
-                                            </span>
-                                            Today
-                                        </span>
+                                            </span>{tr("Today")}</span>
                                     </div>
-                                    <span className="text-[11px] font-mono">
-                                        Click any date to inspect details
-                                    </span>
+                                    <span className="text-[11px] font-mono">{tr("Click any date to inspect details")}</span>
                                 </div>
 
                             </div>
@@ -530,7 +518,7 @@ export default function ScheduleIndex({
                                             {t('dayScheduleInspector')}
                                         </div>
                                         <h3 className="font-bold text-slate-900 dark:text-white text-base">
-                                            {selectedDate.toLocaleDateString('default', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}
+                                            {selectedDate.toLocaleDateString(dateLocale(), { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}
                                         </h3>
                                     </div>
 
@@ -538,11 +526,9 @@ export default function ScheduleIndex({
                                         <button
                                             onClick={() => openLectureModalForDate(selectedDate)}
                                             className="p-1.5 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-brand hover:bg-orange-100 dark:hover:bg-orange-900/60 transition-colors text-xs font-bold flex items-center gap-1"
-                                            title="Schedule lecture on this date"
+                                            title={tr("Schedule lecture on this date")}
                                         >
-                                            <Plus className="w-3.5 h-3.5" />
-                                            Add
-                                        </button>
+                                            <Plus className="w-3.5 h-3.5" />{tr("Add")}</button>
                                     )}
                                 </div>
 
@@ -567,9 +553,7 @@ export default function ScheduleIndex({
                                                 <button
                                                     onClick={() => openReminderModalForDate(selectedDate)}
                                                     className="mt-3 text-xs font-bold text-amber-600 hover:underline"
-                                                >
-                                                    + Set personal study reminder
-                                                </button>
+                                                >{tr("+ Set personal study reminder")}</button>
                                             )}
                                         </div>
                                     ) : (
@@ -606,7 +590,7 @@ export default function ScheduleIndex({
                                                             <button
                                                                 onClick={() => handleDeleteLecture(evt.id)}
                                                                 className="text-slate-400 hover:text-rose-600 p-1"
-                                                                title="Cancel Lecture"
+                                                                title={tr("Cancel Lecture")}
                                                             >
                                                                 <Trash2 className="w-3.5 h-3.5" />
                                                             </button>
@@ -627,8 +611,7 @@ export default function ScheduleIndex({
                                                                     <span className="font-bold text-xs text-slate-800 dark:text-slate-100 truncate block">
                                                                         {evt.extendedProps.document.title || evt.extendedProps.document.file_name}
                                                                     </span>
-                                                                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
-                                                                        Class Material • {evt.extendedProps.document.file_type?.toUpperCase()}
+                                                                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">{tr("Class Material •")}{" "}{evt.extendedProps.document.file_type?.toUpperCase()}
                                                                     </span>
                                                                 </div>
                                                             </div>
@@ -637,7 +620,7 @@ export default function ScheduleIndex({
                                                                 className="px-2.5 py-1 rounded-lg bg-brand hover:bg-brand-dark text-white text-[11px] font-bold shrink-0 shadow-xs flex items-center gap-1 transition-all"
                                                             >
                                                                 <Eye className="w-3 h-3" />
-                                                                <span>Open</span>
+                                                                <span>{tr("Open")}</span>
                                                             </Link>
                                                         </div>
                                                     )}
@@ -645,7 +628,7 @@ export default function ScheduleIndex({
                                                     <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-white/5 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                                                         <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200">
                                                             <Clock className="w-3.5 h-3.5 text-brand" />
-                                                            {start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} - {end.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                                            {start.toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit' })} - {end.toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit' })}
                                                             <span className="text-[10px] text-slate-400 font-normal">({durationMins} {t('mins')})</span>
                                                         </span>
 
@@ -670,18 +653,15 @@ export default function ScheduleIndex({
                                         <div className="text-[10px] font-bold uppercase tracking-wider text-amber-500 font-mono">
                                             {t('upcomingWithProfessor')}
                                         </div>
-                                        <h3 className="font-bold text-slate-900 dark:text-white text-sm">
-                                            Upcoming Professor Sessions ({upcomingLectures.length})
+                                        <h3 className="font-bold text-slate-900 dark:text-white text-sm">{tr("Upcoming Professor Sessions (")}{upcomingLectures.length})
                                         </h3>
                                     </div>
                                     <GraduationCap className="w-5 h-5 text-brand" />
                                 </div>
 
-                                <div className="mt-4 space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                                <div className="mt-4 space-y-2.5 max-h-64 overflow-y-auto pe-1">
                                     {upcomingLectures.length === 0 ? (
-                                        <div className="text-center py-6 text-xs text-slate-400">
-                                            No upcoming lectures in the immediate pipeline.
-                                        </div>
+                                        <div className="text-center py-6 text-xs text-slate-400">{tr("No upcoming lectures in the immediate pipeline.")}</div>
                                     ) : (
                                         upcomingLectures.map((lec) => {
                                             const start = new Date(lec.start_time);
@@ -703,12 +683,12 @@ export default function ScheduleIndex({
                                                             {lec.location && <span>• {lec.location}</span>}
                                                         </div>
                                                     </div>
-                                                    <div className="text-right shrink-0">
+                                                    <div className="text-end shrink-0">
                                                         <div className="text-[11px] font-bold text-brand">
-                                                            {start.toLocaleDateString([], { month: 'short', day: 'numeric' })}
+                                                            {start.toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' })}
                                                         </div>
                                                         <div className="text-[10px] text-slate-400 font-mono">
-                                                            {start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                                            {start.toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit' })}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -722,8 +702,7 @@ export default function ScheduleIndex({
                                     <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/10">
                                         <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
                                             <span className="flex items-center gap-1">
-                                                <Bell className="w-3.5 h-3.5 text-amber-500" />
-                                                Active Reminders ({reminders.length})
+                                                <Bell className="w-3.5 h-3.5 text-amber-500" />{tr("Active Reminders (")}{reminders.length})
                                             </span>
                                         </div>
                                         <div className="space-y-2">
@@ -734,13 +713,13 @@ export default function ScheduleIndex({
                                                             {rem.title}
                                                         </div>
                                                         <div className="text-[10px] text-amber-700 dark:text-amber-400">
-                                                            {new Date(rem.remind_at).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                                                            {new Date(rem.remind_at).toLocaleString(dateLocale(), { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                                                         </div>
                                                     </div>
                                                     <button
                                                         onClick={() => handleDeleteReminder(rem.id)}
                                                         className="text-slate-400 hover:text-rose-600 p-1"
-                                                        title="Dismiss"
+                                                        title={tr("Dismiss")}
                                                     >
                                                         <Trash2 className="w-3.5 h-3.5" />
                                                     </button>
@@ -767,9 +746,7 @@ export default function ScheduleIndex({
                                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                                     {t('scheduleLecture')}
                                 </h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                    Schedule a course session for enrolled students.
-                                </p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{tr("Schedule a course session for enrolled students.")}</p>
                             </div>
                             <button
                                 onClick={() => setShowLectureModal(false)}
@@ -781,9 +758,7 @@ export default function ScheduleIndex({
 
                         <form onSubmit={handleCreateLecture} className="mt-5 space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Subject / Cabinet *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Subject / Cabinet *")}</label>
                                 <select
                                     required
                                     value={lecData.subject_id}
@@ -792,7 +767,7 @@ export default function ScheduleIndex({
                                 >
                                     {subjects.map((s) => (
                                         <option key={s.id} value={s.id}>
-                                            {s.title} ({s.university?.name || 'Cabinet'})
+                                            {s.title} ({tr(s.university?.name) || tr("Cabinet")})
                                         </option>
                                     ))}
                                 </select>
@@ -803,19 +778,16 @@ export default function ScheduleIndex({
                                 <div className="p-3.5 rounded-2xl bg-orange-50/70 dark:bg-orange-950/30 border border-orange-200/80 dark:border-orange-900/50 space-y-2">
                                     <label className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-brand dark:text-brand-light">
                                         <span className="flex items-center gap-1.5">
-                                            <UploadCloud className="w-4 h-4" />
-                                            Attach from Pending Cabinet
-                                        </span>
+                                            <UploadCloud className="w-4 h-4" />{tr("Attach from Pending Cabinet")}</span>
                                         <span className="text-[10px] font-mono lowercase font-normal bg-orange-100 dark:bg-orange-900/60 px-2 py-0.5 rounded-full">
-                                            {pendingDocuments.length} files staged
-                                        </span>
+                                            {pendingDocuments.length}{" "}{tr("files staged")}</span>
                                     </label>
                                     <select
                                         value={lecData.document_id}
                                         onChange={(e) => handleSelectPendingDocument(e.target.value)}
                                         className="w-full px-3 py-2 rounded-xl border border-orange-200 dark:border-orange-800 bg-white dark:bg-slate-900 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand"
                                     >
-                                        <option value="">-- None (Lecture Without Staged File) --</option>
+                                        <option value="">{tr("-- None (Lecture Without Staged File) --")}</option>
                                         {pendingDocuments.map((doc) => (
                                             <option key={doc.id} value={doc.id}>
                                                 📄 {doc.title} ({doc.file_name}) - {formatBytes(doc.file_size)}
@@ -824,31 +796,26 @@ export default function ScheduleIndex({
                                     </select>
                                     {lecData.document_id && (
                                         <p className="text-[11px] text-orange-900 dark:text-orange-200 leading-relaxed font-medium">
-                                            💡 <strong>Scheduled Release Active:</strong> This document will be automatically assigned to the chosen class and unlocked for students on this exact session date at the scheduled start time!
-                                        </p>
+                                            💡 <strong>{tr("Scheduled Release Active:")}</strong>{" "}{tr("This document will be automatically assigned to the chosen class and unlocked for students on this exact session date at the scheduled start time!")}</p>
                                     )}
                                 </div>
                             )}
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Lecture Topic / Title *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Lecture Topic / Title *")}</label>
                                 <input
                                     type="text"
                                     required
                                     value={lecData.title}
                                     onChange={(e) => setLecData('title', e.target.value)}
-                                    placeholder="e.g. System Pharmacology: Antibiotic Mechanisms"
+                                    placeholder={tr("e.g. System Pharmacology: Antibiotic Mechanisms")}
                                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                                 />
                             </div>
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                        Start Time *
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Start Time *")}</label>
                                     <input
                                         type="datetime-local"
                                         required
@@ -858,9 +825,7 @@ export default function ScheduleIndex({
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                        End Time *
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("End Time *")}</label>
                                     <input
                                         type="datetime-local"
                                         required
@@ -872,27 +837,23 @@ export default function ScheduleIndex({
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Location / Room / Hall
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Location / Room / Hall")}</label>
                                 <input
                                     type="text"
                                     value={lecData.location}
                                     onChange={(e) => setLecData('location', e.target.value)}
-                                    placeholder="e.g. Hall 3B or Zoom Lab Link"
+                                    placeholder={tr("e.g. Hall 3B or Zoom Lab Link")}
                                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Description / Session Agenda
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Description / Session Agenda")}</label>
                                 <textarea
                                     rows={3}
                                     value={lecData.description}
                                     onChange={(e) => setLecData('description', e.target.value)}
-                                    placeholder="Optional preparation instructions for students..."
+                                    placeholder={tr("Optional preparation instructions for students...")}
                                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand resize-none"
                                 />
                             </div>
@@ -902,15 +863,13 @@ export default function ScheduleIndex({
                                     type="button"
                                     onClick={() => setShowLectureModal(false)}
                                     className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={lecProcessing}
                                     className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-brand to-brand-two shadow-sm hover:brightness-105 active:scale-95 disabled:opacity-50"
                                 >
-                                    {lecProcessing ? 'Scheduling...' : 'Save Lecture'}
+                                    {lecProcessing ? tr("Scheduling...") : tr("Save Lecture")}
                                 </button>
                             </div>
                         </form>
@@ -927,9 +886,7 @@ export default function ScheduleIndex({
                                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                                     {t('setReminder')}
                                 </h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                    Personal reminder for upcoming tasks, revisions or lectures.
-                                </p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{tr("Personal reminder for upcoming tasks, revisions or lectures.")}</p>
                             </div>
                             <button
                                 onClick={() => setShowReminderModal(false)}
@@ -941,23 +898,19 @@ export default function ScheduleIndex({
 
                         <form onSubmit={handleCreateReminder} className="mt-5 space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Reminder Title *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Reminder Title *")}</label>
                                 <input
                                     type="text"
                                     required
                                     value={remData.title}
                                     onChange={(e) => setRemData('title', e.target.value)}
-                                    placeholder="e.g. Review slides before afternoon quiz"
+                                    placeholder={tr("e.g. Review slides before afternoon quiz")}
                                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Remind Date & Time *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Remind Date & Time *")}</label>
                                 <input
                                     type="datetime-local"
                                     required
@@ -968,14 +921,12 @@ export default function ScheduleIndex({
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Notes / Details
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Notes / Details")}</label>
                                 <textarea
                                     rows={3}
                                     value={remData.description}
                                     onChange={(e) => setRemData('description', e.target.value)}
-                                    placeholder="Optional notes..."
+                                    placeholder={tr("Optional notes...")}
                                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand resize-none"
                                 />
                             </div>
@@ -985,15 +936,13 @@ export default function ScheduleIndex({
                                     type="button"
                                     onClick={() => setShowReminderModal(false)}
                                     className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={remProcessing}
                                     className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-amber-500 hover:bg-amber-600 shadow-sm transition-all"
                                 >
-                                    {remProcessing ? 'Saving...' : 'Set Reminder'}
+                                    {remProcessing ? tr("Saving...") : tr("Set Reminder")}
                                 </button>
                             </div>
                         </form>
@@ -1011,12 +960,8 @@ export default function ScheduleIndex({
                                     <SlidersHorizontal className="w-4 h-4" />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                                        Calendar &amp; Schedule Settings
-                                    </h3>
-                                    <p className="text-[11px] text-slate-400">
-                                        Customize default session timings and preferences.
-                                    </p>
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">{tr("Calendar & Schedule Settings")}</h3>
+                                    <p className="text-[11px] text-slate-400">{tr("Customize default session timings and preferences.")}</p>
                                 </div>
                             </div>
                             <button
@@ -1030,35 +975,29 @@ export default function ScheduleIndex({
                         <div className="mt-5 space-y-4 text-xs">
                             {/* Default Lecture Duration */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                                    Default Session Duration
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">{tr("Default Session Duration")}</label>
                                 <select
                                     value={calendarSettings.defaultDurationMins || 90}
                                     onChange={(e) => updateCalendarSettings({ defaultDurationMins: parseInt(e.target.value) })}
                                     className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 dark:text-white"
                                 >
-                                    <option value={45}>45 Minutes (Express / Quiz)</option>
-                                    <option value={60}>60 Minutes (1 Hour Lecture)</option>
-                                    <option value={90}>90 Minutes (Standard Academic Block)</option>
-                                    <option value={120}>120 Minutes (2 Hour Seminar)</option>
-                                    <option value={180}>180 Minutes (3 Hour Lab / Practical)</option>
+                                    <option value={45}>{tr("45 Minutes (Express / Quiz)")}</option>
+                                    <option value={60}>{tr("60 Minutes (1 Hour Lecture)")}</option>
+                                    <option value={90}>{tr("90 Minutes (Standard Academic Block)")}</option>
+                                    <option value={120}>{tr("120 Minutes (2 Hour Seminar)")}</option>
+                                    <option value={180}>{tr("180 Minutes (3 Hour Lab / Practical)")}</option>
                                 </select>
-                                <p className="text-[11px] text-slate-400 mt-1">
-                                    When you select any date on the calendar, the end time automatically defaults to this duration.
-                                </p>
+                                <p className="text-[11px] text-slate-400 mt-1">{tr("When you select any date on the calendar, the end time automatically defaults to this duration.")}</p>
                             </div>
 
                             {/* Default Location */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                                    Default Location / Hall
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">{tr("Default Location / Hall")}</label>
                                 <input
                                     type="text"
                                     value={calendarSettings.defaultLocation || ''}
                                     onChange={(e) => updateCalendarSettings({ defaultLocation: e.target.value })}
-                                    placeholder="e.g. Main Lecture Hall"
+                                    placeholder={tr("e.g. Main Lecture Hall")}
                                     className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 dark:text-white"
                                 />
                             </div>
@@ -1073,12 +1012,8 @@ export default function ScheduleIndex({
                                         className="w-4 h-4 rounded text-brand focus:ring-brand"
                                     />
                                     <div>
-                                        <span className="font-semibold text-slate-800 dark:text-slate-200 block">
-                                            Dim Past Sessions
-                                        </span>
-                                        <span className="text-[11px] text-slate-400 block">
-                                            Focus primarily on today and future upcoming lectures.
-                                        </span>
+                                        <span className="font-semibold text-slate-800 dark:text-slate-200 block">{tr("Dim Past Sessions")}</span>
+                                        <span className="text-[11px] text-slate-400 block">{tr("Focus primarily on today and future upcoming lectures.")}</span>
                                     </div>
                                 </label>
                             </div>
@@ -1088,9 +1023,7 @@ export default function ScheduleIndex({
                                     type="button"
                                     onClick={() => setShowSettingsModal(false)}
                                     className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-brand to-brand-two hover:brightness-105 active:scale-95 shadow-sm"
-                                >
-                                    Done
-                                </button>
+                                >{tr("Done")}</button>
                             </div>
                         </div>
                     </div>

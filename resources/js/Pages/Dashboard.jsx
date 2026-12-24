@@ -1,3 +1,4 @@
+import { tr, dateLocale } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { 
@@ -40,7 +41,7 @@ export default function Dashboard({
                     <div>
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-xs font-semibold text-brand dark:text-brand-light mb-2 border border-orange-200 dark:border-orange-900/50">
                             <Sparkles className="w-3.5 h-3.5 text-brand animate-pulse" />
-                            <span>{portal.academics ? 'Batch 7' : 'Academic Cabinet OS Active'}</span>
+                            <span>{portal.academics ? tr("Batch 7") : tr("Academic Cabinet OS Active")}</span>
                         </div>
                         <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
                             {t('welcomeBack')}, <span className={`text-transparent bg-clip-text ${
@@ -51,10 +52,10 @@ export default function Dashboard({
                         </h2>
                         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5 font-medium">
                             <Building2 className="w-3.5 h-3.5 text-slate-400" />
-                            <span>{user.university?.name || 'Academic Portal'}</span>
+                            <span>{tr(user.university?.name) || tr("Academic Portal")}</span>
                             <span>•</span>
-                            <span className="font-semibold text-slate-700 dark:text-slate-200">{user.semester || user.semester_relation?.name || 'Fall 2026'}</span>
-                            <span className="font-mono text-slate-400">({user.student_id_no || 'Student'})</span>
+                            <span className="font-semibold text-slate-700 dark:text-slate-200">{tr(user.semester || user.semester_relation?.name) || tr("Fall 2026")}</span>
+                            <span className="font-mono text-slate-400">({user.student_id_no || tr("Student")})</span>
                         </p>
                     </div>
 
@@ -69,7 +70,7 @@ export default function Dashboard({
                 </div>
             }
         >
-            <Head title="Student Portal" />
+            <Head title={tr("Student Portal")} />
 
             <div className="py-8">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
@@ -87,7 +88,7 @@ export default function Dashboard({
                                 <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1 font-display group-hover:text-brand transition-colors">
                                     {enrolledSubjects.length}
                                 </div>
-                                <span className="text-[11px] font-medium text-brand dark:text-brand-light mt-0.5 block">Active Curriculums</span>
+                                <span className="text-[11px] font-medium text-brand dark:text-brand-light mt-0.5 block">{tr("Active Curriculums")}</span>
                             </div>
                             <div className="w-14 h-14 rounded-2xl bg-orange-50/80 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/60 text-brand flex items-center justify-center font-bold shadow-md shadow-orange-500/10 translate-z-30 group-hover:scale-110 group-hover:rotate-6 transition-transform">
                                 <BookOpen className="w-7 h-7" />
@@ -105,7 +106,7 @@ export default function Dashboard({
                                 <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1 font-display group-hover:text-amber-500 transition-colors">
                                     {upcomingAssignments.length}
                                 </div>
-                                <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400 mt-0.5 block">Pending Deadlines</span>
+                                <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400 mt-0.5 block">{tr("Pending Deadlines")}</span>
                             </div>
                             <div className="w-14 h-14 rounded-2xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold shadow-md shadow-amber-500/10 translate-z-30 group-hover:scale-110 group-hover:rotate-6 transition-transform">
                                 <Clock className="w-7 h-7" />
@@ -123,7 +124,7 @@ export default function Dashboard({
                                 <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1 font-display group-hover:text-emerald-500 transition-colors">
                                     {recentGrades.length}
                                 </div>
-                                <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 mt-0.5 block">Graded & Feedback</span>
+                                <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 mt-0.5 block">{tr("Graded & Feedback")}</span>
                             </div>
                             <div className="w-14 h-14 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold shadow-md shadow-emerald-500/10 translate-z-30 group-hover:scale-110 group-hover:rotate-6 transition-transform">
                                 <Award className="w-7 h-7" />
@@ -169,8 +170,7 @@ export default function Dashboard({
                                     <span>{t('upcomingDeadlines')}</span>
                                 </h3>
                                 <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">
-                                    {upcomingAssignments.length} pending
-                                </span>
+                                    {upcomingAssignments.length}{" "}{tr("pending")}</span>
                             </div>
 
                             {upcomingAssignments.length === 0 ? (
@@ -191,7 +191,7 @@ export default function Dashboard({
                                                 </div>
                                                 <div className="flex flex-wrap items-center gap-2 mt-2">
                                                     <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                                                        {t('due')}: {new Date(assign.deadline).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                                                        {t('due')}: {new Date(assign.deadline).toLocaleString(dateLocale(), { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                                                     </span>
                                                     <CountdownTimer deadline={assign.deadline} allowLate={assign.allow_late} />
                                                 </div>
@@ -220,8 +220,7 @@ export default function Dashboard({
                                     <span>{t('recentGradesFeedback')}</span>
                                 </h3>
                                 <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">
-                                    {recentGrades.length} graded
-                                </span>
+                                    {recentGrades.length}{" "}{tr("graded")}</span>
                             </div>
 
                             {recentGrades.length === 0 ? (

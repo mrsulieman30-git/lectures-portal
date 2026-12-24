@@ -71,7 +71,7 @@ export default function DnaField({ className = '' }) {
                 pair.a.z = Math.sin(angle);
                 pair.b.z = -pair.a.z;
                 if (tall) {
-                    const cx = w * 0.76 + (t - 0.5) * w * 0.08, cy = t * h * 1.08 - h * 0.04;
+                    const cx = w * (document.documentElement.dir === 'rtl' ? 0.24 : 0.76) + (t - 0.5) * w * 0.08, cy = t * h * 1.08 - h * 0.04;
                     spring(pair.a, cx + off, cy + pair.a.z * 10);
                     spring(pair.b, cx - off, cy + pair.b.z * 10);
                 } else {

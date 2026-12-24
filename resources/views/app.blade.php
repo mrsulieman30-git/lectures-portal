@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="{{ config('portal.edition') === 'uob' ? 'uob' : '' }}" lang="{{ str_replace('_', '-', app()->getLocale()) }}" prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
+<html class="{{ config('portal.edition') === 'uob' ? 'uob' : '' }}" lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}" prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
     <head prefix="og: http://ogp.me/ns#">
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -76,6 +76,10 @@
                     if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
                 })();
             </script>
+        @endif
+
+        @if(app()->getLocale() === 'ar')
+            <link href="https://fonts.bunny.net/css?family=ibm-plex-sans-arabic:400,500,600,700&display=swap" rel="stylesheet" />
         @endif
 
         <!-- Fonts -->

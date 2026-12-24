@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Sun, Moon } from 'lucide-react';
 
@@ -63,8 +64,8 @@ export function ThemeToggle({ className = '' }) {
         <button
             type="button"
             onClick={toggleTheme}
-            aria-label="Toggle Light / Dark Mode"
-            title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            aria-label={tr("Toggle Light / Dark Mode")}
+            title={isDark ? tr("Switch to Light Mode") : tr("Switch to Dark Mode")}
             className={`p-2 rounded-xl transition-all duration-200 border flex items-center justify-center ${
                 isDark
                     ? 'bg-slate-800/80 text-amber-400 border-slate-700 hover:bg-slate-700/80 hover:text-amber-300 shadow-sm'

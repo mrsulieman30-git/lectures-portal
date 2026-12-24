@@ -1,3 +1,4 @@
+import { tr, dateLocale } from '@/i18n/tr';
 import Panel, { button, card, ghost, input } from '@/Components/Panel';
 import { usePage } from '@inertiajs/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -15,8 +16,8 @@ const api = (url, options = {}) => fetch(url, {
 function conversations(c) {
     const dm = (u, group, unread) => ({ key: `direct-${u.id}`, type: 'direct', id: u.id, title: u.name, group, sub: u.student_id_no, unread: Number(unread?.[u.id] || 0) });
     const list = [];
-    if (c.semester_chat) list.push({ key: `semester-${c.semester_chat.id}`, type: 'semester', id: c.semester_chat.id, title: c.semester_chat.title, group: 'Class rooms' });
-    (c.semesters || []).forEach((s) => list.push({ key: `semester-${s.id}`, type: 'semester', id: s.id, title: s.name, sub: s.university?.name, group: 'Class rooms' }));
+    if (c.semester_chat) list.push({ key: `semester-${c.semester_chat.id}`, type: 'semester', id: c.semester_chat.id, title: tr(c.semester_chat.title), group: 'Class rooms' });
+    (c.semesters || []).forEach((s) => list.push({ key: `semester-${s.id}`, type: 'semester', id: s.id, title: tr(s.name), sub: tr(s.university?.name), group: 'Class rooms' }));
     (c.subjects || []).forEach((s) => list.push({ key: `subject-${s.id}`, type: 'subject', id: s.id, title: s.title, sub: s.code, group: 'Subject rooms' }));
     if (c.professor) list.push(dm(c.professor, 'Teachers', c.unread_counts));
     (c.teachers || []).forEach((u) => list.push(dm(u, 'Teachers', c.unread_counts)));
@@ -65,7 +66,7 @@ export default function ChatIndex() {
     useEffect(() => { end.current?.scrollIntoView({ block: 'nearest' }); }, [messages.length]);
 
     const pick = (f) => {
-        if (f && f.size > MAX) return setError('Files must be 20 MB or smaller.');
+        if (f && f.size > MAX) return setError(tr("Files must be 20 MB or smaller."));
         setError('');
         setFile(f);
     };
@@ -98,7 +99,7 @@ export default function ChatIndex() {
     };
 
     const remove = async (id) => {
-        if (!confirm('Delete this message?')) return;
+        if (!confirm(tr("Delete this message?"))) return;
         const res = await api(`/chat/messages/${id}`, { method: 'DELETE' });
         if (res.ok) loadThread(active);
     };
@@ -106,16 +107,16 @@ export default function ChatIndex() {
     const shown = (list || []).filter((c) => `${c.title} ${c.sub || ''}`.toLowerCase().includes(search.toLowerCase()));
 
     return (
-        <Panel title="Messages">
+        <Panel title={tr("Messages")}>
             <div className={`${card} grid md:grid-cols-[18rem_1fr] h-[70vh] min-h-[420px] overflow-hidden`}>
-                <aside className={`${active ? 'hidden md:flex' : 'flex'} flex-col min-h-0 border-r border-slate-200 dark:border-white/10`}>
-                    <input className={`${input} m-3`} placeholder="Search people and rooms" value={search} onChange={(e) => setSearch(e.target.value)} />
+                <aside className={`${active ? 'hidden md:flex' : 'flex'} flex-col min-h-0 border-e border-slate-200 dark:border-white/10`}>
+                    <input className={`${input} m-3`} placeholder={tr("Search people and rooms")} value={search} onChange={(e) => setSearch(e.target.value)} />
                     <div className="flex-1 overflow-y-auto px-2 pb-2">
-                        {list === null && <p className="p-3 text-sm text-slate-500">Loading…</p>}
+                        {list === null && <p className="p-3 text-sm text-slate-500">{tr("Loading…")}</p>}
                         {shown.map((c, i) => (
                             <div key={c.key}>
-                                {c.group !== shown[i - 1]?.group && <p className="px-2 pt-3 pb-1 text-xs font-bold uppercase text-slate-400">{c.group}</p>}
-                                <button onClick={() => setActive(c)} className={`w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-left ${active?.key === c.key ? 'bg-brand/15' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
+                                {c.group !== shown[i - 1]?.group && <p className="px-2 pt-3 pb-1 text-xs font-bold uppercase text-slate-400">{tr(c.group)}</p>}
+                                <button onClick={() => setActive(c)} className={`w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-start ${active?.key === c.key ? 'bg-brand/15' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
                                     <span className="min-w-0">
                                         <span className="block truncate text-sm font-bold">{c.title}</span>
                                         {c.sub && <span className="block truncate text-xs text-slate-500">{c.sub}</span>}
@@ -129,18 +130,18 @@ export default function ChatIndex() {
 
                 <section className={`${active ? 'flex' : 'hidden md:flex'} flex-col min-h-0 min-w-0`}>
                     {!active ? (
-                        <p className="m-auto text-sm text-slate-500">Choose a conversation.</p>
+                        <p className="m-auto text-sm text-slate-500">{tr("Choose a conversation.")}</p>
                     ) : (
                         <>
                             <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 p-3">
-                                <button className="md:hidden" aria-label="Back to conversations" onClick={() => setActive(null)}><ArrowLeft className="w-5 h-5" /></button>
+                                <button className="md:hidden" aria-label={tr("Back to conversations")} onClick={() => setActive(null)}><ArrowLeft className="w-5 h-5" /></button>
                                 <div className="min-w-0">
                                     <p className="truncate font-black">{active.title}</p>
-                                    <p className="text-xs text-slate-500">{active.type === 'direct' ? 'Private conversation' : 'Everyone in this room can read'}</p>
+                                    <p className="text-xs text-slate-500">{active.type === 'direct' ? tr("Private conversation") : tr("Everyone in this room can read")}</p>
                                 </div>
                             </div>
                             <div className="flex-1 overflow-y-auto p-3 space-y-2">
-                                {messages.length === 0 && <p className="text-center text-sm text-slate-500">No messages yet.</p>}
+                                {messages.length === 0 && <p className="text-center text-sm text-slate-500">{tr("No messages yet.")}</p>}
                                 {messages.map((m) => {
                                     const mine = m.user_id === auth.user.id;
                                     return (
@@ -164,8 +165,8 @@ export default function ChatIndex() {
                                                     </p>
                                                 )}
                                                 <p className="mt-0.5 flex items-center justify-end gap-2 text-[11px] opacity-70">
-                                                    {new Date(m.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
-                                                    {(mine || auth.user.role === 'admin') && <button aria-label="Delete message" onClick={() => remove(m.id)}><Trash2 className="w-3 h-3" /></button>}
+                                                    {new Date(m.created_at).toLocaleString(dateLocale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                                                    {(mine || auth.user.role === 'admin') && <button aria-label={tr("Delete message")} onClick={() => remove(m.id)}><Trash2 className="w-3 h-3" /></button>}
                                                 </p>
                                             </div>
                                         </div>
@@ -178,14 +179,14 @@ export default function ChatIndex() {
                                 {file && (
                                     <p className="flex items-center gap-2 text-xs font-bold">
                                         <FileText className="w-4 h-4" /><span className="truncate">{file.name}</span>
-                                        <button type="button" aria-label="Remove attachment" onClick={() => { setFile(null); picker.current.value = ''; }}><X className="w-4 h-4" /></button>
+                                        <button type="button" aria-label={tr("Remove attachment")} onClick={() => { setFile(null); picker.current.value = ''; }}><X className="w-4 h-4" /></button>
                                     </p>
                                 )}
                                 <div className="flex gap-2">
                                     <input ref={picker} type="file" className="hidden" onChange={(e) => pick(e.target.files[0])} />
-                                    <button type="button" className={ghost} aria-label="Attach a file or image" onClick={() => picker.current.click()}><Paperclip className="w-4 h-4" /></button>
-                                    <input className={`${input} flex-1 min-w-0`} placeholder="Write a message" value={text} onChange={(e) => setText(e.target.value)} />
-                                    <button className={button} disabled={sending} aria-label="Send"><Send className="w-4 h-4" /></button>
+                                    <button type="button" className={ghost} aria-label={tr("Attach a file or image")} onClick={() => picker.current.click()}><Paperclip className="w-4 h-4" /></button>
+                                    <input className={`${input} flex-1 min-w-0`} placeholder={tr("Write a message")} value={text} onChange={(e) => setText(e.target.value)} />
+                                    <button className={button} disabled={sending} aria-label={tr("Send")}><Send className="w-4 h-4" /></button>
                                 </div>
                             </form>
                         </>

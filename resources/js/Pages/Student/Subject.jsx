@@ -1,3 +1,4 @@
+import { tr, dateLocale } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { useState, useMemo } from 'react';
@@ -103,7 +104,7 @@ export default function StudentSubject({
 
         let letterGrade = 'N/A';
         let gradeBadgeColor = 'slate';
-        let gradeVerdict = 'Awaiting Evaluation';
+        let gradeVerdict = tr("Awaiting Evaluation");
 
         if (cumulativePercentage !== null) {
             if (cumulativePercentage >= 90) {
@@ -199,7 +200,7 @@ export default function StudentSubject({
                                         color: subjectColor
                                     }}
                                 >
-                                    {subject.code || 'COURSE'}
+                                    {subject.code || tr("COURSE")}
                                 </span>
                                 <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
                                     {subject.title}
@@ -208,12 +209,12 @@ export default function StudentSubject({
                             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-1">
                                 <span className="inline-flex items-center gap-1 font-medium text-slate-700 dark:text-slate-300">
                                     <Building2 className="w-3.5 h-3.5 text-slate-400" />
-                                    {subject.university?.name}
+                                    {tr(subject.university?.name)}
                                 </span>
                                 <span>•</span>
                                 <span className="inline-flex items-center gap-1 font-medium text-slate-700 dark:text-slate-300">
                                     <GraduationCap className="w-3.5 h-3.5 text-slate-400" />
-                                    {subject.semester?.name}
+                                    {tr(subject.semester?.name)}
                                 </span>
                             </div>
                         </div>
@@ -238,8 +239,8 @@ export default function StudentSubject({
                                 background: portal.academics ? '#115e59' : `linear-gradient(135deg, ${subjectColor}ee 0%, #0f172a 100%)`
                             }}
                         />
-                        <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-white/10 blur-3xl pointer-events-none" />
-                        <div className="absolute right-12 bottom-4 opacity-10 hidden md:flex items-end gap-2 pointer-events-none">
+                        <div className="absolute -end-20 -top-20 w-80 h-80 rounded-full bg-white/10 blur-3xl pointer-events-none" />
+                        <div className="absolute end-12 bottom-4 opacity-10 hidden md:flex items-end gap-2 pointer-events-none">
                             <div className="w-12 h-44 rounded-t-lg bg-white/30 transform -skew-x-3" />
                             <div className="w-10 h-52 rounded-t-lg bg-white/40 transform -skew-x-1" />
                             <div className="w-14 h-40 rounded-t-lg bg-white/20 transform skew-x-2" />
@@ -250,13 +251,13 @@ export default function StudentSubject({
                             <div className="space-y-3 max-w-2xl">
                                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-md border border-white/20 text-white shadow-sm">
                                     <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
-                                    <span>{portal.academics ? 'Course' : 'Interactive 3D Course Cabinet'}</span>
+                                    <span>{portal.academics ? tr("Course") : tr("Interactive 3D Course Cabinet")}</span>
                                 </div>
                                 <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-display tracking-tight">
                                     {subject.title}
                                 </h1>
                                 <p className="text-sm text-white/80 leading-relaxed font-sans">
-                                    {subject.description || (portal.academics ? 'Lessons, files and assignments for this course.' : 'Welcome to this interactive course cabinet. Explore verified slides, documents, syllabus notes, and active assignments with 3D interactions.')}
+                                    {subject.description || (portal.academics ? tr("Lessons, files and assignments for this course.") : tr("Welcome to this interactive course cabinet. Explore verified slides, documents, syllabus notes, and active assignments with 3D interactions."))}
                                 </p>
                                 <div className="flex flex-wrap items-center gap-3 pt-1">
                                     <span className="px-3 py-1 rounded-xl bg-black/25 backdrop-blur-md text-xs font-mono border border-white/10">
@@ -273,7 +274,7 @@ export default function StudentSubject({
                                     <a
                                         href={route('subjects.download-pack', subject.id)}
                                         className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white text-slate-900 text-xs font-extrabold shadow-lg hover:shadow-2xl hover:scale-105 active:scale-95 transition-all group"
-                                        title="Download all downloadable lecture slides as a single ZIP file"
+                                        title={tr("Download all downloadable lecture slides as a single ZIP file")}
                                     >
                                         <DownloadCloud className="w-4 h-4 text-indigo-600 group-hover:animate-bounce" />
                                         <span>{t('downloadCoursePack', 'Download Course Pack (.zip)')}</span>
@@ -285,14 +286,14 @@ export default function StudentSubject({
 
                     {attendance && attendance.rate !== null && (
                         <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-slate-900 p-4 text-sm">
-                            <span className="font-black">Your attendance: {attendance.rate}%</span>
-                            <span className="text-slate-500"> · present {attendance.present}, late {attendance.late}, absent {attendance.absent}, excused {attendance.excused}</span>
+                            <span className="font-black">{tr("Your attendance:")}{" "}{attendance.rate}%</span>
+                            <span className="text-slate-500">{" "}{tr("· present")}{" "}{attendance.present}{tr(", late")}{" "}{attendance.late}{tr(", absent")}{" "}{attendance.absent}{tr(", excused")}{" "}{attendance.excused}</span>
                         </div>
                     )}
 
                     {links.length > 0 && (
                         <div>
-                            <h3 className="font-black text-slate-900 dark:text-white mb-2">Lesson links</h3>
+                            <h3 className="font-black text-slate-900 dark:text-white mb-2">{tr("Lesson links")}</h3>
                             <LessonLinks subjectId={subject.id} links={links} />
                         </div>
                     )}
@@ -336,9 +337,7 @@ export default function StudentSubject({
                                         <h3 className="font-bold text-slate-900 dark:text-white text-base font-display">{t('lectureMaterialsBooks')}</h3>
                                         {isFemale && (
                                             <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60 flex items-center gap-1">
-                                                <Sparkles className="w-2.5 h-2.5" />
-                                                Rose Tab
-                                            </span>
+                                                <Sparkles className="w-2.5 h-2.5" />{tr("Rose Tab")}</span>
                                         )}
                                     </div>
                                     <p className="text-xs text-slate-500 dark:text-slate-400">{t('officialPresentationsSubtitle')}</p>
@@ -369,7 +368,7 @@ export default function StudentSubject({
                                                         color: subjectColor
                                                     }}
                                                 >
-                                                    {doc.file_type || 'DOC'}
+                                                    {tr(doc.file_type) || 'DOC'}
                                                 </div>
                                                 <div className="min-w-0">
                                                     <h4 className="font-bold text-slate-900 dark:text-white text-sm group-hover:text-brand transition-colors font-display truncate">{doc.title}</h4>
@@ -434,8 +433,7 @@ export default function StudentSubject({
                                 <div>
                                     <h3 className="font-bold text-slate-900 dark:text-white text-base font-display">{t('assignmentsAndProjects')}</h3>
                                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                                        {(subject.assignments || []).length} Course Task(s) • Cumulative Evaluation Enabled
-                                    </p>
+                                        {(subject.assignments || []).length}{" "}{tr("Course Task(s) • Cumulative Evaluation Enabled")}</p>
                                 </div>
                             </div>
 
@@ -446,7 +444,7 @@ export default function StudentSubject({
                                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200/80 dark:border-white/10 shadow-xs transition-all hover:scale-105 active:scale-95"
                                 >
                                     <BarChart3 className="w-3.5 h-3.5 text-brand" />
-                                    <span>Detailed Grade Transcript</span>
+                                    <span>{tr("Detailed Grade Transcript")}</span>
                                 </button>
                             )}
                         </div>
@@ -471,15 +469,13 @@ export default function StudentSubject({
                                                 {cumulativeStats.cumulativePercentage !== null ? `${cumulativeStats.cumulativePercentage}%` : '--'}
                                             </span>
                                             <span className="text-[10px] font-bold uppercase tracking-wider opacity-75">
-                                                {cumulativeStats.letterGrade !== 'N/A' ? `Grade ${cumulativeStats.letterGrade}` : 'No Score'}
+                                                {cumulativeStats.letterGrade !== 'N/A' ? tr("Grade {0}", cumulativeStats.letterGrade) : tr("No Score")}
                                             </span>
                                         </div>
 
                                         <div className="space-y-1">
                                             <div className="flex flex-wrap items-center gap-2">
-                                                <h4 className="text-base font-bold text-slate-900 dark:text-white font-display">
-                                                    Cumulative Assignment Score
-                                                </h4>
+                                                <h4 className="text-base font-bold text-slate-900 dark:text-white font-display">{tr("Cumulative Assignment Score")}</h4>
                                                 <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
                                                     cumulativeStats.cumulativePercentage !== null
                                                         ? cumulativeStats.cumulativePercentage >= 80
@@ -489,17 +485,15 @@ export default function StudentSubject({
                                                             : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30'
                                                         : 'bg-slate-100 dark:bg-slate-800 text-slate-500 border-slate-200 dark:border-white/10'
                                                 }`}>
-                                                    {cumulativeStats.gradeVerdict}
+                                                    {tr(cumulativeStats.gradeVerdict)}
                                                 </span>
                                             </div>
 
                                             <p className="text-xs text-slate-500 dark:text-slate-400">
                                                 {cumulativeStats.totalGradedAssignments > 0 ? (
-                                                    <>
-                                                        Total Evaluated: <span className="font-bold text-slate-800 dark:text-slate-200 font-mono">{cumulativeStats.earnedPoints}</span> / <span className="font-mono">{cumulativeStats.maxGradedPoints} pts</span> ({cumulativeStats.totalGradedAssignments} of {cumulativeStats.totalAssignments} tasks evaluated)
-                                                    </>
+                                                    <>{tr("Total Evaluated:")}{" "}<span className="font-bold text-slate-800 dark:text-slate-200 font-mono">{cumulativeStats.earnedPoints}</span> / <span className="font-mono">{cumulativeStats.maxGradedPoints}{" "}{tr("pts")}</span> ({cumulativeStats.totalGradedAssignments}{" "}{tr("of")}{" "}{cumulativeStats.totalAssignments}{" "}{tr("tasks evaluated)")}</>
                                                 ) : (
-                                                    'Complete and turn in your assignments below. Your cumulative grade is calculated as your work is graded.'
+                                                    tr("Complete and turn in your assignments below. Your cumulative grade is calculated as your work is graded.")
                                                 )}
                                             </p>
 
@@ -521,8 +515,8 @@ export default function StudentSubject({
                                                 </div>
                                                 <div className="flex justify-between text-[10px] text-slate-400 font-mono mt-0.5">
                                                     <span>0%</span>
-                                                    <span>60% (Pass)</span>
-                                                    <span>80% (Merit)</span>
+                                                    <span>{tr("60% (Pass)")}</span>
+                                                    <span>{tr("80% (Merit)")}</span>
                                                     <span>100%</span>
                                                 </div>
                                             </div>
@@ -532,33 +526,31 @@ export default function StudentSubject({
                                     {/* Right: 3 Quick Metric Stat Cards */}
                                     <div className="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
                                         <div className="p-3 rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-white/10 text-center shadow-xs">
-                                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Graded</span>
+                                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">{tr("Graded")}</span>
                                             <span className="text-lg font-black text-slate-900 dark:text-white font-display">
                                                 {cumulativeStats.totalGradedAssignments} <span className="text-xs font-normal text-slate-400">/ {cumulativeStats.totalAssignments}</span>
                                             </span>
                                             <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold block mt-0.5">
-                                                {cumulativeStats.totalGradedAssignments > 0 ? `${Math.round((cumulativeStats.totalGradedAssignments / cumulativeStats.totalAssignments) * 100)}% Evaluated` : '0 Evaluated'}
+                                                {cumulativeStats.totalGradedAssignments > 0 ? tr("{0}% Evaluated", Math.round((cumulativeStats.totalGradedAssignments / cumulativeStats.totalAssignments) * 100)) : tr("0 Evaluated")}
                                             </span>
                                         </div>
 
                                         <div className="p-3 rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-white/10 text-center shadow-xs">
-                                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Turned In</span>
+                                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">{tr("Turned In")}</span>
                                             <span className="text-lg font-black text-slate-900 dark:text-white font-display">
                                                 {cumulativeStats.submittedCount}
                                             </span>
                                             <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold block mt-0.5">
-                                                {cumulativeStats.pendingReviewCount > 0 ? `${cumulativeStats.pendingReviewCount} in Review` : 'All Graded'}
+                                                {cumulativeStats.pendingReviewCount > 0 ? tr("{0} in Review", cumulativeStats.pendingReviewCount) : tr("All Graded")}
                                             </span>
                                         </div>
 
                                         <div className="p-3 rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-white/10 text-center shadow-xs">
-                                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Course Total</span>
+                                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">{tr("Course Total")}</span>
                                             <span className="text-lg font-black text-slate-900 dark:text-white font-display">
-                                                {cumulativeStats.earnedPoints} <span className="text-xs font-normal text-slate-400">pts</span>
+                                                {cumulativeStats.earnedPoints} <span className="text-xs font-normal text-slate-400">{tr("pts")}</span>
                                             </span>
-                                            <span className="text-[10px] text-slate-500 font-mono block mt-0.5">
-                                                Max {cumulativeStats.totalCoursePoints} pts
-                                            </span>
+                                            <span className="text-[10px] text-slate-500 font-mono block mt-0.5">{tr("Max")}{" "}{cumulativeStats.totalCoursePoints}{" "}{tr("pts")}</span>
                                         </div>
                                     </div>
 
@@ -621,7 +613,7 @@ export default function StudentSubject({
                                                 <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 pt-1">
                                                     <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 font-medium">
                                                         <Clock className="w-3.5 h-3.5 text-brand" />
-                                                        {t('deadline')}: {new Date(assign.deadline).toLocaleString()}
+                                                        {t('deadline')}: {new Date(assign.deadline).toLocaleString(dateLocale())}
                                                     </span>
                                                     <CountdownTimer deadline={assign.deadline} allowLate={assign.allow_late} />
                                                 </div>
@@ -640,7 +632,7 @@ export default function StudentSubject({
                                                             </div>
                                                             {submission.feedback && (
                                                                 <div className="text-[11px] text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-slate-800/80 p-2.5 rounded-xl border border-slate-200/80 dark:border-white/10 max-w-xs shadow-xs">
-                                                                    <span className="font-bold text-slate-800 dark:text-white">Feedback: </span>
+                                                                    <span className="font-bold text-slate-800 dark:text-white">{tr("Feedback:")}{" "}</span>
                                                                     "{submission.feedback}"
                                                                 </div>
                                                             )}
@@ -652,7 +644,7 @@ export default function StudentSubject({
                                                                     className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 hover:text-brand dark:text-slate-400 hover:underline pt-0.5"
                                                                 >
                                                                     <Paperclip className="w-3 h-3 text-brand" />
-                                                                    <span className="truncate max-w-[140px]">{submission.file_name || 'My Uploaded Work'}</span>
+                                                                    <span className="truncate max-w-[140px]">{submission.file_name || tr("My Uploaded Work")}</span>
                                                                     <ExternalLink className="w-3 h-3 text-slate-400" />
                                                                 </a>
                                                             ))}
@@ -663,7 +655,7 @@ export default function StudentSubject({
                                                                 <CheckCircle2 className="w-3.5 h-3.5 text-amber-600" />
                                                                 {t('submittedPending')}
                                                             </span>
-                                                            <span className="text-[10px] text-slate-400">Under review by your teacher</span>
+                                                            <span className="text-[10px] text-slate-400">{tr("Under review by your teacher")}</span>
                                                             {submission.files?.length ? <SubmissionFiles files={submission.files} /> : (submission.file_path && (
                                                                 <a
                                                                     href={submission.file_url || `/submissions/${submission.id}/file`}
@@ -672,7 +664,7 @@ export default function StudentSubject({
                                                                     className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 hover:text-brand dark:text-slate-400 hover:underline pt-0.5"
                                                                 >
                                                                     <Paperclip className="w-3 h-3 text-brand" />
-                                                                    <span className="truncate max-w-[140px]">{submission.file_name || 'My Uploaded Work'}</span>
+                                                                    <span className="truncate max-w-[140px]">{submission.file_name || tr("My Uploaded Work")}</span>
                                                                     <ExternalLink className="w-3 h-3 text-slate-400" />
                                                                 </a>
                                                             ))}
@@ -713,7 +705,7 @@ export default function StudentSubject({
             {submittingAssignment && (
                 <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-4">
                     <div className="liquid-glass rounded-3xl border border-white/60 dark:border-white/10 max-w-lg w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden bg-white/95 dark:bg-night-800/95 max-h-[92vh] overflow-y-auto">
-                        <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-brand/15 blur-2xl pointer-events-none" />
+                        <div className="absolute -top-12 -end-12 w-32 h-32 rounded-full bg-brand/15 blur-2xl pointer-events-none" />
                         
                         <div className="flex items-center justify-between mb-4">
                             <div>
@@ -736,17 +728,15 @@ export default function StudentSubject({
                         <form onSubmit={handleSubmitAssignment} className="space-y-4">
                             {/* Upload Options: Regular File OR Camera Photo Scan */}
                             <div className="space-y-3">
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                    Submission File or Handwritten Report Scan
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">{tr("Submission File or Handwritten Report Scan")}</label>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                     {/* Direct Mobile Camera Capture Button */}
                                     <label className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border-2 border-dashed border-brand/50 bg-brand/5 hover:bg-brand/10 text-brand cursor-pointer transition-all hover:scale-[1.02] active:scale-95 text-center">
                                         <Camera className="w-6 h-6" />
                                         <div>
-                                            <span className="text-xs font-bold block">Snap with Camera</span>
-                                            <span className="text-[10px] opacity-75">Scan handwritten paper</span>
+                                            <span className="text-xs font-bold block">{tr("Snap with Camera")}</span>
+                                            <span className="text-[10px] opacity-75">{tr("Scan handwritten paper")}</span>
                                         </div>
                                         <input
                                             type="file"
@@ -764,8 +754,8 @@ export default function StudentSubject({
                                     <label className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border-2 border-dashed border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-slate-800/40 hover:bg-slate-100 text-slate-600 dark:text-slate-300 cursor-pointer transition-all hover:scale-[1.02] active:scale-95 text-center">
                                         <Upload className="w-6 h-6 text-slate-400" />
                                         <div>
-                                            <span className="text-xs font-bold block">Browse Files</span>
-                                            <span className="text-[10px] text-slate-400">PDF, Word, or Image</span>
+                                            <span className="text-xs font-bold block">{tr("Browse Files")}</span>
+                                            <span className="text-[10px] text-slate-400">{tr("PDF, Word, or Image")}</span>
                                         </div>
                                         <input
                                             type="file"
@@ -784,25 +774,23 @@ export default function StudentSubject({
                                         <div className="flex items-center gap-2 truncate">
                                             <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
                                             <span className="font-semibold truncate">{file.name}</span>
-                                            <span className="text-[10px] font-mono text-emerald-600">({(file.size / 1024).toFixed(0)} KB)</span>
+                                            <span className="text-[10px] font-mono text-emerald-600">({(file.size / 1024).toFixed(0)}{" "}{tr("KB)")}</span>
                                         </div>
-                                        <button type="button" onClick={() => setData('files', data.files.filter((_, i) => i !== index))} className="text-xs text-rose-600 hover:underline font-bold shrink-0 ml-2">
-                                            Remove
-                                        </button>
+                                        <button type="button" onClick={() => setData('files', data.files.filter((_, i) => i !== index))} className="text-xs text-rose-600 hover:underline font-bold shrink-0 ms-2">{tr("Remove")}</button>
                                     </div>
                                 ))}
-                                <p className="text-[11px] text-slate-500">You can add up to 10 images or files, 20 MB each.</p>
+                                <p className="text-[11px] text-slate-500">{tr("You can add up to 10 images or files, 20 MB each.")}</p>
 
                                 {uploadError && <p className="text-xs text-rose-600">{uploadError}</p>}
                             </div>
 
                             <div>
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                                    {isCode ? `Your code${submittingAssignment.code_language ? ` (${submittingAssignment.code_language})` : ''}` : t('notesRepoLink')}
+                                    {isCode ? tr("Your code{0}", submittingAssignment.code_language ? ` (${submittingAssignment.code_language})` : '') : t('notesRepoLink')}
                                 </label>
                                 <textarea
                                     rows={isCode ? 12 : 3}
-                                    placeholder={isCode ? 'Paste or type your code here, or attach the source files above.' : t('notesPlaceholder')}
+                                    placeholder={isCode ? tr("Paste or type your code here, or attach the source files above.") : t('notesPlaceholder')}
                                     spellCheck={!isCode}
                                     autoCapitalize={isCode ? 'off' : 'sentences'}
                                     autoCorrect={isCode ? 'off' : 'on'}
@@ -838,7 +826,7 @@ export default function StudentSubject({
                                     disabled={processing || (!data.files.length && !data.text_content.trim())}
                                     className="px-5 py-2.5 text-xs font-bold bg-gradient-to-r from-brand to-brand-two text-white rounded-xl shadow-md shadow-brand/25 hover:brightness-105 active:scale-95 transition-all disabled:opacity-50"
                                 >
-                                    {processing ? 'Submitting...' : t('submitWork')}
+                                    {processing ? tr("Submitting...") : t('submitWork')}
                                 </button>
                             </div>
                         </form>
@@ -853,14 +841,11 @@ export default function StudentSubject({
                             <div>
                                 <div className="flex items-center gap-2 mb-1">
                                     <span className="text-xs font-bold uppercase text-brand bg-orange-50 dark:bg-orange-950/40 px-2 py-0.5 rounded-lg border border-orange-200 dark:border-orange-900/60 font-mono">
-                                        {subject.code || 'COURSE'}
+                                        {subject.code || tr("COURSE")}
                                     </span>
-                                    <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display">
-                                        Assignment Grade Transcript
-                                    </h3>
+                                    <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display">{tr("Assignment Grade Transcript")}</h3>
                                 </div>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">
-                                    Official cumulative marks for {subject.title} • Student: <span className="font-semibold text-slate-800 dark:text-slate-200">{user?.name}</span> ({user?.student_id_no || user?.email})
+                                <p className="text-xs text-slate-500 dark:text-slate-400">{tr("Official cumulative marks for")}{" "}{subject.title}{" "}{tr("• Student:")}{" "}<span className="font-semibold text-slate-800 dark:text-slate-200">{user?.name}</span> ({user?.student_id_no || user?.email})
                                 </p>
                             </div>
                             <button
@@ -875,14 +860,11 @@ export default function StudentSubject({
                         {/* Cumulative Banner inside Modal */}
                         <div className="p-5 rounded-2xl bg-gradient-to-r from-orange-500/10 via-amber-500/5 to-transparent border border-orange-200/80 dark:border-orange-900/40 flex flex-wrap items-center justify-between gap-4">
                             <div>
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-brand block">
-                                    Cumulative Performance
-                                </span>
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-brand block">{tr("Cumulative Performance")}</span>
                                 <div className="text-3xl font-black text-slate-900 dark:text-white font-display flex items-baseline gap-2 mt-0.5">
                                     <span>{cumulativeStats.cumulativePercentage !== null ? `${cumulativeStats.cumulativePercentage}%` : 'N/A'}</span>
                                     <span className="text-sm font-bold text-slate-500 font-sans">
-                                        ({cumulativeStats.earnedPoints} / {cumulativeStats.maxGradedPoints} pts evaluated)
-                                    </span>
+                                        ({cumulativeStats.earnedPoints} / {cumulativeStats.maxGradedPoints}{" "}{tr("pts evaluated)")}</span>
                                 </div>
                             </div>
 
@@ -895,23 +877,22 @@ export default function StudentSubject({
                                             ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
                                             : 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30'
                                         : 'bg-slate-100 text-slate-600 border-slate-200'
-                                }`}>
-                                    Standing: {cumulativeStats.gradeVerdict} ({cumulativeStats.letterGrade})
+                                }`}>{tr("Standing:")}{" "}{cumulativeStats.gradeVerdict} ({cumulativeStats.letterGrade})
                                 </span>
                             </div>
                         </div>
 
                         {/* Transcript Table */}
                         <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 overflow-hidden">
-                            <table className="w-full text-left text-xs text-slate-600 dark:text-slate-300">
+                            <table className="w-full text-start text-xs text-slate-600 dark:text-slate-300">
                                 <thead className="bg-slate-50 dark:bg-slate-800/60 uppercase tracking-wider text-[11px] font-bold text-slate-400 border-b border-slate-200/80 dark:border-white/10">
                                     <tr>
-                                        <th className="px-4 py-3">Assignment</th>
-                                        <th className="px-4 py-3">Due Date</th>
-                                        <th className="px-4 py-3">Status</th>
-                                        <th className="px-4 py-3">Max Pts</th>
-                                        <th className="px-4 py-3">Your Score</th>
-                                        <th className="px-4 py-3">Feedback</th>
+                                        <th className="px-4 py-3">{tr("Assignment")}</th>
+                                        <th className="px-4 py-3">{tr("Due Date")}</th>
+                                        <th className="px-4 py-3">{tr("Status")}</th>
+                                        <th className="px-4 py-3">{tr("Max Pts")}</th>
+                                        <th className="px-4 py-3">{tr("Your Score")}</th>
+                                        <th className="px-4 py-3">{tr("Feedback")}</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 dark:divide-white/10">
@@ -926,21 +907,15 @@ export default function StudentSubject({
                                                     {assign.title}
                                                 </td>
                                                 <td className="px-4 py-3 text-slate-400 font-mono">
-                                                    {new Date(assign.deadline).toLocaleDateString()}
+                                                    {new Date(assign.deadline).toLocaleDateString(dateLocale())}
                                                 </td>
                                                 <td className="px-4 py-3">
                                                     {isGraded ? (
-                                                        <span className="px-2 py-0.5 rounded-full font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                                                            Graded
-                                                        </span>
+                                                        <span className="px-2 py-0.5 rounded-full font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">{tr("Graded")}</span>
                                                     ) : sub ? (
-                                                        <span className="px-2 py-0.5 rounded-full font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                                                            In Review
-                                                        </span>
+                                                        <span className="px-2 py-0.5 rounded-full font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800">{tr("In Review")}</span>
                                                     ) : (
-                                                        <span className="px-2 py-0.5 rounded-full font-medium bg-slate-100 text-slate-500 dark:bg-slate-800">
-                                                            Not Submitted
-                                                        </span>
+                                                        <span className="px-2 py-0.5 rounded-full font-medium bg-slate-100 text-slate-500 dark:bg-slate-800">{tr("Not Submitted")}</span>
                                                     )}
                                                 </td>
                                                 <td className="px-4 py-3 font-mono">
@@ -966,16 +941,12 @@ export default function StudentSubject({
                         </div>
 
                         <div className="flex items-center justify-between pt-2">
-                            <span className="text-xs text-slate-400">
-                                Evaluated by your teacher
-                            </span>
+                            <span className="text-xs text-slate-400">{tr("Evaluated by your teacher")}</span>
                             <button
                                 type="button"
                                 onClick={() => setShowCumulativeBreakdown(false)}
                                 className="px-5 py-2 text-xs font-bold bg-slate-900 dark:bg-slate-700 text-white rounded-xl hover:bg-slate-800 transition-colors"
-                            >
-                                Close Transcript
-                            </button>
+                            >{tr("Close Transcript")}</button>
                         </div>
                     </div>
                 </div>

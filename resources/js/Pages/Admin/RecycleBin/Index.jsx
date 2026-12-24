@@ -1,3 +1,4 @@
+import { tr, dateLocale } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
@@ -50,13 +51,13 @@ export default function RecycleBinIndex({
     };
 
     const handleRestoreAll = () => {
-        if (confirm('Restore all items in the Recycle Bin back to active status?')) {
+        if (confirm(tr("Restore all items in the Recycle Bin back to active status?"))) {
             router.post(route('admin.recycle-bin.restore-all'), {}, { preserveScroll: true });
         }
     };
 
     const handleEmptyTrash = () => {
-        if (confirm('Are you sure you want to completely empty the Recycle Bin? All items will be permanently erased forever.')) {
+        if (confirm(tr("Are you sure you want to completely empty the Recycle Bin? All items will be permanently erased forever."))) {
             router.delete(route('admin.recycle-bin.empty'), {}, { preserveScroll: true });
         }
     };
@@ -68,7 +69,7 @@ export default function RecycleBinIndex({
             const [y, m, d] = clean.split('-');
             if (y && m && d) {
                 const dateObj = new Date(parseInt(y, 10), parseInt(m, 10) - 1, parseInt(d, 10));
-                return dateObj.toLocaleDateString(undefined, {
+                return dateObj.toLocaleDateString(dateLocale(), {
                     year: 'numeric',
                     month: 'short',
                     day: 'numeric',
@@ -114,12 +115,9 @@ export default function RecycleBinIndex({
                                     {t('recycleBin', 'Recycle Bin')}
                                 </h2>
                                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
-                                    {counts.total} in trash
-                                </span>
+                                    {counts.total}{" "}{tr("in trash")}</span>
                             </div>
-                            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                                Restore deleted course modules, academic semesters, and campus cabinets, or erase them permanently.
-                            </p>
+                            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{tr("Restore deleted course modules, academic semesters, and campus cabinets, or erase them permanently.")}</p>
                         </div>
                     </div>
 
@@ -130,21 +128,21 @@ export default function RecycleBinIndex({
                                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/25 transition-all hover:scale-105 active:scale-95"
                             >
                                 <RotateCcw className="w-4 h-4" />
-                                <span>Restore All Items</span>
+                                <span>{tr("Restore All Items")}</span>
                             </button>
                             <button
                                 onClick={handleEmptyTrash}
                                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm shadow-rose-600/25 transition-all hover:scale-105 active:scale-95"
                             >
                                 <Trash2 className="w-4 h-4" />
-                                <span>Empty Trash</span>
+                                <span>{tr("Empty Trash")}</span>
                             </button>
                         </div>
                     )}
                 </div>
             }
         >
-            <Head title="Recycle Bin - Lecture Portal" />
+            <Head title={tr("Recycle Bin - Lecture Portal")} />
 
             <div className="py-8">
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8 space-y-6">
@@ -152,33 +150,27 @@ export default function RecycleBinIndex({
                     {/* Stat Badges / Quick Glance */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                         <div className="bg-white dark:bg-ink p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-xs">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Total in Trash</span>
+                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{tr("Total in Trash")}</span>
                             <div className="text-2xl font-black text-slate-900 dark:text-white mt-1">{counts.total}</div>
-                            <span className="text-[11px] text-slate-400">Eligible for 1-click restore</span>
+                            <span className="text-[11px] text-slate-400">{tr("Eligible for 1-click restore")}</span>
                         </div>
                         <div className="bg-white dark:bg-ink p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-xs">
                             <span className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                                <BookOpen className="w-3.5 h-3.5 text-brand" />
-                                Trashed Subjects
-                            </span>
+                                <BookOpen className="w-3.5 h-3.5 text-brand" />{tr("Trashed Subjects")}</span>
                             <div className="text-2xl font-black text-slate-900 dark:text-white mt-1">{counts.subjects}</div>
-                            <span className="text-[11px] text-slate-400">Course cabinets</span>
+                            <span className="text-[11px] text-slate-400">{tr("Course cabinets")}</span>
                         </div>
                         <div className="bg-white dark:bg-ink p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-xs">
                             <span className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                                <Calendar className="w-3.5 h-3.5 text-indigo-500" />
-                                Trashed Semesters
-                            </span>
+                                <Calendar className="w-3.5 h-3.5 text-indigo-500" />{tr("Trashed Semesters")}</span>
                             <div className="text-2xl font-black text-slate-900 dark:text-white mt-1">{counts.semesters}</div>
-                            <span className="text-[11px] text-slate-400">Academic terms</span>
+                            <span className="text-[11px] text-slate-400">{tr("Academic terms")}</span>
                         </div>
                         <div className="bg-white dark:bg-ink p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-xs">
                             <span className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                                <Building2 className="w-3.5 h-3.5 text-amber-500" />
-                                Trashed Campuses
-                            </span>
+                                <Building2 className="w-3.5 h-3.5 text-amber-500" />{tr("Trashed Campuses")}</span>
                             <div className="text-2xl font-black text-slate-900 dark:text-white mt-1">{counts.universities}</div>
-                            <span className="text-[11px] text-slate-400">Universities</span>
+                            <span className="text-[11px] text-slate-400">{tr("Universities")}</span>
                         </div>
                     </div>
 
@@ -192,8 +184,7 @@ export default function RecycleBinIndex({
                                         ? 'bg-brand text-white shadow-sm shadow-brand/25'
                                         : 'bg-white dark:bg-ink text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-200/80 dark:border-white/10'
                                 }`}
-                            >
-                                All Items ({counts.total})
+                            >{tr("All Items (")}{counts.total})
                             </button>
                             <button
                                 onClick={() => setActiveTab('subjects')}
@@ -202,8 +193,7 @@ export default function RecycleBinIndex({
                                         ? 'bg-brand text-white shadow-sm shadow-brand/25'
                                         : 'bg-white dark:bg-ink text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-200/80 dark:border-white/10'
                                 }`}
-                            >
-                                Subjects ({counts.subjects})
+                            >{tr("Subjects (")}{counts.subjects})
                             </button>
                             <button
                                 onClick={() => setActiveTab('semesters')}
@@ -212,8 +202,7 @@ export default function RecycleBinIndex({
                                         ? 'bg-brand text-white shadow-sm shadow-brand/25'
                                         : 'bg-white dark:bg-ink text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-200/80 dark:border-white/10'
                                 }`}
-                            >
-                                Semesters ({counts.semesters})
+                            >{tr("Semesters (")}{counts.semesters})
                             </button>
                             <button
                                 onClick={() => setActiveTab('universities')}
@@ -222,19 +211,18 @@ export default function RecycleBinIndex({
                                         ? 'bg-brand text-white shadow-sm shadow-brand/25'
                                         : 'bg-white dark:bg-ink text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-200/80 dark:border-white/10'
                                 }`}
-                            >
-                                Universities ({counts.universities})
+                            >{tr("Universities (")}{counts.universities})
                             </button>
                         </div>
 
                         <div className="relative min-w-[260px]">
-                            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                            <Search className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
-                                placeholder="Search trashed items..."
+                                placeholder={tr("Search trashed items...")}
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full pl-9 pr-4 py-2 text-xs border border-slate-200/80 dark:border-white/10 bg-white dark:bg-ink text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
+                                className="w-full ps-9 pe-4 py-2 text-xs border border-slate-200/80 dark:border-white/10 bg-white dark:bg-ink text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                             />
                         </div>
                     </div>
@@ -245,23 +233,21 @@ export default function RecycleBinIndex({
                             <div className="w-16 h-16 rounded-3xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-4 border border-emerald-500/20">
                                 <CheckCircle2 className="w-8 h-8" />
                             </div>
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Recycle Bin is Completely Empty</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
-                                No deleted subjects, semesters, or campuses are currently in the trash. When you delete items, you can always recover them here.
-                            </p>
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white">{tr("Recycle Bin is Completely Empty")}</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">{tr("No deleted subjects, semesters, or campuses are currently in the trash. When you delete items, you can always recover them here.")}</p>
                             <div className="mt-6">
                                 <Link
                                     href={route('admin.subjects.index')}
                                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 text-white text-xs font-bold transition-all shadow-sm"
                                 >
                                     <BookOpen className="w-4 h-4" />
-                                    <span>Browse Active Course Cabinets</span>
+                                    <span>{tr("Browse Active Course Cabinets")}</span>
                                 </Link>
                             </div>
                         </div>
                     ) : totalFiltered === 0 ? (
                         <div className="bg-white dark:bg-ink rounded-2xl border border-slate-200/80 dark:border-white/10 p-12 text-center">
-                            <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">No items match your filter criteria.</p>
+                            <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">{tr("No items match your filter criteria.")}</p>
                         </div>
                     ) : (
                         <div className="space-y-4">
@@ -270,8 +256,7 @@ export default function RecycleBinIndex({
                             {(activeTab === 'all' || activeTab === 'subjects') && filteredSubjects.length > 0 && (
                                 <div className="space-y-3">
                                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 px-1">
-                                        <BookOpen className="w-3.5 h-3.5 text-brand" />
-                                        Trashed Subjects ({filteredSubjects.length})
+                                        <BookOpen className="w-3.5 h-3.5 text-brand" />{tr("Trashed Subjects (")}{filteredSubjects.length})
                                     </h3>
                                     <div className="grid grid-cols-1 gap-3">
                                         {filteredSubjects.map((subj) => (
@@ -291,28 +276,23 @@ export default function RecycleBinIndex({
                                                             <h4 className="font-bold text-slate-900 dark:text-white text-base group-hover:text-brand transition-colors">
                                                                 {subj.title}
                                                             </h4>
-                                                            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400">
-                                                                Deleted Subject
-                                                            </span>
+                                                            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400">{tr("Deleted Subject")}</span>
                                                         </div>
                                                         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-1">
-                                                            <span>Campus: <strong>{subj.university?.name || 'Unknown Campus'}</strong></span>
+                                                            <span>{tr("Campus:")}{" "}<strong>{tr(subj.university?.name) || tr("Unknown Campus")}</strong></span>
                                                             <span>•</span>
-                                                            <span>Term: <strong>{subj.semester?.name || 'Unassigned'}</strong></span>
+                                                            <span>{tr("Term:")}{" "}<strong>{tr(subj.semester?.name) || tr("Unassigned")}</strong></span>
                                                             <span>•</span>
                                                             <span className="flex items-center gap-1 text-slate-400">
                                                                 <FileText className="w-3 h-3" />
-                                                                {subj.documents_count || 0} Files
-                                                            </span>
+                                                                {subj.documents_count || 0}{" "}{tr("Files")}</span>
                                                             <span>•</span>
                                                             <span className="flex items-center gap-1 text-slate-400">
                                                                 <GraduationCap className="w-3 h-3" />
-                                                                {subj.assignments_count || 0} Tasks
-                                                            </span>
+                                                                {subj.assignments_count || 0}{" "}{tr("Tasks")}</span>
                                                         </div>
                                                         <div className="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
-                                                            <Clock className="w-3 h-3" />
-                                                            Deleted: {new Date(subj.deleted_at).toLocaleString()}
+                                                            <Clock className="w-3 h-3" />{tr("Deleted:")}{" "}{new Date(subj.deleted_at).toLocaleString(dateLocale())}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -323,12 +303,12 @@ export default function RecycleBinIndex({
                                                         className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-bold transition-all hover:scale-105 active:scale-95"
                                                     >
                                                         <RotateCcw className="w-3.5 h-3.5" />
-                                                        <span>Restore Subject</span>
+                                                        <span>{tr("Restore Subject")}</span>
                                                     </button>
                                                     <button
                                                         onClick={() => handleForceDelete('subject', subj.id, subj.title)}
                                                         className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-rose-600 dark:hover:bg-rose-600 transition-colors"
-                                                        title="Delete Permanently"
+                                                        title={tr("Delete Permanently")}
                                                     >
                                                         <Trash2 className="w-4 h-4" />
                                                     </button>
@@ -343,8 +323,7 @@ export default function RecycleBinIndex({
                             {(activeTab === 'all' || activeTab === 'semesters') && filteredSemesters.length > 0 && (
                                 <div className="space-y-3 pt-4">
                                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 px-1">
-                                        <Calendar className="w-3.5 h-3.5 text-indigo-500" />
-                                        Trashed Semesters & Terms ({filteredSemesters.length})
+                                        <Calendar className="w-3.5 h-3.5 text-indigo-500" />{tr("Trashed Semesters & Terms (")}{filteredSemesters.length})
                                     </h3>
                                     <div className="grid grid-cols-1 gap-3">
                                         {filteredSemesters.map((sem) => (
@@ -359,26 +338,23 @@ export default function RecycleBinIndex({
                                                     <div>
                                                         <div className="flex items-center gap-2">
                                                             <h4 className="font-bold text-slate-900 dark:text-white text-base">
-                                                                {sem.name}
+                                                                {tr(sem.name)}
                                                             </h4>
-                                                            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-                                                                Academic Semester
-                                                            </span>
+                                                            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">{tr("Academic Semester")}</span>
                                                         </div>
                                                         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-1">
-                                                            <span>Campus: <strong>{sem.university?.name || 'Unknown'}</strong></span>
+                                                            <span>{tr("Campus:")}{" "}<strong>{tr(sem.university?.name) || tr("Unknown")}</strong></span>
                                                             <span>•</span>
-                                                            <span>Subjects Attached: <strong>{sem.subjects_count || 0}</strong></span>
+                                                            <span>{tr("Subjects Attached:")}{" "}<strong>{sem.subjects_count || 0}</strong></span>
                                                             {sem.start_date && (
                                                                 <>
                                                                     <span>•</span>
-                                                                    <span>Duration: {formatDate(sem.start_date)} to {sem.end_date ? formatDate(sem.end_date) : 'Ongoing'}</span>
+                                                                    <span>{tr("Duration:")}{" "}{formatDate(sem.start_date)}{" "}{tr("to")}{" "}{sem.end_date ? formatDate(sem.end_date) : tr("Ongoing")}</span>
                                                                 </>
                                                             )}
                                                         </div>
                                                         <div className="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
-                                                            <Clock className="w-3 h-3" />
-                                                            Deleted: {new Date(sem.deleted_at).toLocaleString()}
+                                                            <Clock className="w-3 h-3" />{tr("Deleted:")}{" "}{new Date(sem.deleted_at).toLocaleString(dateLocale())}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -389,12 +365,12 @@ export default function RecycleBinIndex({
                                                         className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-bold transition-all hover:scale-105 active:scale-95"
                                                     >
                                                         <RotateCcw className="w-3.5 h-3.5" />
-                                                        <span>Restore Semester</span>
+                                                        <span>{tr("Restore Semester")}</span>
                                                     </button>
                                                     <button
                                                         onClick={() => handleForceDelete('semester', sem.id, sem.name)}
                                                         className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-rose-600 transition-colors"
-                                                        title="Delete Permanently"
+                                                        title={tr("Delete Permanently")}
                                                     >
                                                         <Trash2 className="w-4 h-4" />
                                                     </button>
@@ -409,8 +385,7 @@ export default function RecycleBinIndex({
                             {(activeTab === 'all' || activeTab === 'universities') && filteredUniversities.length > 0 && (
                                 <div className="space-y-3 pt-4">
                                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 px-1">
-                                        <Building2 className="w-3.5 h-3.5 text-amber-500" />
-                                        Trashed Universities & Campuses ({filteredUniversities.length})
+                                        <Building2 className="w-3.5 h-3.5 text-amber-500" />{tr("Trashed Universities & Campuses (")}{filteredUniversities.length})
                                     </h3>
                                     <div className="grid grid-cols-1 gap-3">
                                         {filteredUniversities.map((uni) => (
@@ -427,18 +402,15 @@ export default function RecycleBinIndex({
                                                             <h4 className="font-bold text-slate-900 dark:text-white text-base">
                                                                 {uni.name}
                                                             </h4>
-                                                            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                                                                Partner Campus
-                                                            </span>
+                                                            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">{tr("Partner Campus")}</span>
                                                         </div>
                                                         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-1">
-                                                            <span>Semesters: <strong>{uni.semesters_count || 0}</strong></span>
+                                                            <span>{tr("Semesters:")}{" "}<strong>{uni.semesters_count || 0}</strong></span>
                                                             <span>•</span>
-                                                            <span>Subjects: <strong>{uni.subjects_count || 0}</strong></span>
+                                                            <span>{tr("Subjects:")}{" "}<strong>{uni.subjects_count || 0}</strong></span>
                                                         </div>
                                                         <div className="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
-                                                            <Clock className="w-3 h-3" />
-                                                            Deleted: {new Date(uni.deleted_at).toLocaleString()}
+                                                            <Clock className="w-3 h-3" />{tr("Deleted:")}{" "}{new Date(uni.deleted_at).toLocaleString(dateLocale())}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -449,12 +421,12 @@ export default function RecycleBinIndex({
                                                         className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-bold transition-all hover:scale-105 active:scale-95"
                                                     >
                                                         <RotateCcw className="w-3.5 h-3.5" />
-                                                        <span>Restore Campus</span>
+                                                        <span>{tr("Restore Campus")}</span>
                                                     </button>
                                                     <button
                                                         onClick={() => handleForceDelete('university', uni.id, uni.name)}
                                                         className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-rose-600 transition-colors"
-                                                        title="Delete Permanently"
+                                                        title={tr("Delete Permanently")}
                                                     >
                                                         <Trash2 className="w-4 h-4" />
                                                     </button>

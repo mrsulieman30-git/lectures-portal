@@ -1,6 +1,7 @@
+import { isArabic, tr } from '@/i18n/tr';
 import { useEffect, useState } from 'react';
 import { Link, router } from '@inertiajs/react';
-import { Dna, Download, Moon, Sun } from 'lucide-react';
+import { Dna, Download, Languages, Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/Context/ThemeContext';
 
 export function DnaLoader({ label = 'Loading' }) {
@@ -29,7 +30,7 @@ export function PageLoader() {
         <div className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center">
             <div className="u-card u-rise flex flex-col items-center gap-2 px-6 py-4 shadow-xl">
                 <DnaLoader />
-                <span className="u-muted text-sm">Loading…</span>
+                <span className="u-muted text-sm">{tr("Loading…")}</span>
             </div>
         </div>
     );
@@ -39,11 +40,23 @@ export function Brand({ href = '/' }) {
     return (
         <Link href={href} className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-700 text-white"><Dna className="h-5 w-5" /></span>
-            <span className="leading-tight">
-                <span className="block text-base font-bold">UOB Bioinformatics</span>
-                <span className="u-muted block text-xs">University of Bahri · Batch 7</span>
+            <span className="leading-tight max-[420px]:hidden">
+                <span className="block text-base font-bold">{tr("UOB Bioinformatics")}</span>
+                <span className="u-muted block text-xs">{tr("University of Bahri · Batch 7")}</span>
             </span>
         </Link>
+    );
+}
+
+/** Always shows the other language, written in that language. Saved and remembered. */
+export function LanguageSwitch() {
+    const next = isArabic ? 'en' : 'ar';
+
+    return (
+        <button type="button" lang={next} className="u-btn u-btn-plain !min-h-0 !px-3 !py-2 !text-sm"
+            onClick={() => window.axios.post(route('locale.update'), { locale: next }).then(() => window.location.reload())}>
+            <Languages className="h-4 w-4" /> {isArabic ? 'English' : 'العربية'}
+        </button>
     );
 }
 
@@ -51,7 +64,7 @@ export function ThemeButton() {
     const { isDark, toggleTheme } = useTheme();
 
     return (
-        <button type="button" onClick={toggleTheme} className="u-btn u-btn-plain !min-h-0 !p-2.5" aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>
+        <button type="button" onClick={toggleTheme} className="u-btn u-btn-plain !min-h-0 !p-2.5" aria-label={isDark ? tr("Switch to light mode") : tr("Switch to dark mode")}>
             {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
         </button>
     );
@@ -81,7 +94,6 @@ export function InstallButton({ className = 'u-btn u-btn-plain' }) {
 
     return (
         <button type="button" className={className} onClick={async () => { installEvent.prompt(); await installEvent.userChoice; installEvent = null; setReady(false); }}>
-            <Download className="h-4 w-4" /> Install app
-        </button>
+            <Download className="h-4 w-4" />{" "}{tr("Install app")}</button>
     );
 }

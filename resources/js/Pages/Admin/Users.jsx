@@ -1,3 +1,4 @@
+import { tr, dateLocale } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { usePage, Head, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
@@ -82,7 +83,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
     };
 
     const handleReject = (userId) => {
-        if (confirm('Are you sure you want to reject this user?')) {
+        if (confirm(tr("Are you sure you want to reject this user?"))) {
             post(route('admin.users.reject', userId), { preserveScroll: true });
         }
     };
@@ -93,7 +94,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
     };
 
     const handleRejectName = (userId) => {
-        if (confirm('Are you sure you want to decline this name change request?')) {
+        if (confirm(tr("Are you sure you want to decline this name change request?"))) {
             post(route('admin.users.reject-name', userId), { preserveScroll: true });
         }
     };
@@ -104,7 +105,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
     };
 
     const handleRejectDevice = (userId) => {
-        if (confirm('Are you sure you want to decline this device authorization request?')) {
+        if (confirm(tr("Are you sure you want to decline this device authorization request?"))) {
             post(route('admin.users.reject-device', userId), { preserveScroll: true });
         }
     };
@@ -117,21 +118,21 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
 
     // Enrollment Sync
     const handleSyncEnrollments = () => {
-        if (confirm('Sync all approved students with active subjects of their universities?')) {
+        if (confirm(tr("Sync all approved students with active subjects of their universities?"))) {
             router.post(route('admin.users.sync-enrollments'));
         }
     };
 
     // Helper: Infer Year from Semester name
     const inferYearFromSemester = (semName) => {
-        if (!semName) return 'Year 1';
+        if (!semName) return tr("Year 1");
         const match = semName.match(/\d+/);
-        if (!match) return 'Year 1';
+        if (!match) return tr("Year 1");
         const num = parseInt(match[0], 10);
-        if (num <= 2) return 'Year 1';
-        if (num <= 4) return 'Year 2';
-        if (num <= 6) return 'Year 3';
-        return 'Year 4';
+        if (num <= 2) return tr("Year 1");
+        if (num <= 4) return tr("Year 2");
+        if (num <= 6) return tr("Year 3");
+        return tr("Year 4");
     };
 
     // Open Edit User Modal
@@ -238,16 +239,11 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <div className="flex items-center gap-2">
-                            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                                Student & User Directory
-                            </h2>
+                            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{tr("Student & User Directory")}</h2>
                             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand/10 text-brand border border-brand/20">
-                                {users.total || users.data?.length || 0} Registered
-                            </span>
+                                {users.total || users.data?.length || 0}{" "}{tr("Registered")}</span>
                         </div>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                            Fully manage user profiles, university/semester assignments, device authorizations, and password resets.
-                        </p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{tr("Fully manage user profiles, university/semester assignments, device authorizations, and password resets.")}</p>
                     </div>
 
                     <div className="flex items-center gap-2 self-start sm:self-auto">
@@ -257,13 +253,13 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 dark:bg-orange-950/40 dark:hover:bg-orange-900/50 text-brand text-xs font-bold border border-orange-200 dark:border-orange-800 transition shadow-2xs"
                         >
                             <RefreshCw className="w-3.5 h-3.5" />
-                            <span>Sync Course Enrollments</span>
+                            <span>{tr("Sync Course Enrollments")}</span>
                         </button>
                     </div>
                 </div>
             }
         >
-            <Head title="User Directory & Management" />
+            <Head title={tr("User Directory & Management")} />
 
             <div className="py-8">
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8 space-y-6">
@@ -272,13 +268,13 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                     <div className="bg-white dark:bg-ink rounded-2xl border border-slate-200/80 dark:border-white/10 p-5 shadow-sm">
                         <form onSubmit={handleFilter} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 [&>*]:min-w-0">
                             <div className="relative lg:col-span-2">
-                                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3.5" />
+                                <Search className="w-4 h-4 text-slate-400 absolute start-3 top-3.5" />
                                 <input
                                     type="text"
-                                    placeholder="Search by name, email, student ID, phone..."
+                                    placeholder={tr("Search by name, email, student ID, phone...")}
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
-                                    className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all"
+                                    className="w-full ps-9 pe-3 py-2 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all"
                                 />
                             </div>
 
@@ -290,7 +286,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                 }}
                                 className="w-full py-2 px-3 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                             >
-                                <option value="">All Universities</option>
+                                <option value="">{tr("All Universities")}</option>
                                 {universities.map((uni) => (
                                     <option key={uni.id} value={uni.id}>{uni.name}</option>
                                 ))}
@@ -302,9 +298,9 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                 disabled={filterSemesters.length === 0}
                                 className="w-full py-2 px-3 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand disabled:opacity-50"
                             >
-                                <option value="">All Semesters</option>
+                                <option value="">{tr("All Semesters")}</option>
                                 {filterSemesters.map((s) => (
-                                    <option key={s.id} value={s.id}>{s.name}</option>
+                                    <option key={s.id} value={s.id}>{tr(s.name)}</option>
                                 ))}
                             </select>
 
@@ -313,11 +309,11 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                 onChange={(e) => setRole(e.target.value)}
                                 className="w-full py-2 px-3 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                             >
-                                <option value="">All Roles</option>
-                                <option value="student">Student</option>
-                                <option value="admin">Administrator</option>
-                                <option value="teacher">Teacher</option>
-                                                <option value="university">University Representative</option>
+                                <option value="">{tr("All Roles")}</option>
+                                <option value="student">{tr("Student")}</option>
+                                <option value="admin">{tr("Administrator")}</option>
+                                <option value="teacher">{tr("Teacher")}</option>
+                                                <option value="university">{tr("University Representative")}</option>
                             </select>
 
                             <div className="flex gap-2">
@@ -326,23 +322,21 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                     onChange={(e) => setStatus(e.target.value)}
                                     className="flex-1 py-2 px-3 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                 >
-                                    <option value="">All Statuses</option>
-                                    <option value="approved">Approved</option>
-                                    <option value="pending">Pending Review</option>
-                                    <option value="rejected">Rejected</option>
+                                    <option value="">{tr("All Statuses")}</option>
+                                    <option value="approved">{tr("Approved")}</option>
+                                    <option value="pending">{tr("Pending Review")}</option>
+                                    <option value="rejected">{tr("Rejected")}</option>
                                 </select>
 
                                 <button
                                     type="submit"
                                     className="px-4 py-2 bg-brand hover:bg-brand-dark text-white rounded-xl text-xs font-bold shadow-md shadow-brand/20 transition-all"
-                                >
-                                    Filter
-                                </button>
+                                >{tr("Filter")}</button>
                                 <button
                                     type="button"
                                     onClick={handleReset}
                                     className="px-3 py-2 bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 rounded-xl text-xs font-semibold transition-all"
-                                    title="Reset filters"
+                                    title={tr("Reset filters")}
                                 >
                                     <RefreshCw className="w-3.5 h-3.5" />
                                 </button>
@@ -353,23 +347,21 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                     {/* Users Directory Table */}
                     <div className="bg-white dark:bg-ink rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm overflow-hidden">
                         <div className="overflow-x-auto">
-                            <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
+                            <table className="w-full text-start text-sm text-slate-600 dark:text-slate-300">
                                 <thead className="bg-slate-50 dark:bg-white/5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-white/5">
                                     <tr>
-                                        <th className="px-6 py-3.5">User Identity & Account</th>
-                                        <th className="px-6 py-3.5">University & ID</th>
-                                        <th className="px-6 py-3.5">Curriculum Term</th>
-                                        <th className="px-6 py-3.5">Status</th>
-                                        <th className="px-6 py-3.5">IP & Login</th>
-                                        <th className="px-6 py-3.5 text-right">Management</th>
+                                        <th className="px-6 py-3.5">{tr("User Identity & Account")}</th>
+                                        <th className="px-6 py-3.5">{tr("University & ID")}</th>
+                                        <th className="px-6 py-3.5">{tr("Curriculum Term")}</th>
+                                        <th className="px-6 py-3.5">{tr("Status")}</th>
+                                        <th className="px-6 py-3.5">{tr("IP & Login")}</th>
+                                        <th className="px-6 py-3.5 text-end">{tr("Management")}</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 dark:divide-white/5">
                                     {users.data.length === 0 ? (
                                         <tr>
-                                            <td colSpan={6} className="px-6 py-12 text-center text-slate-400 text-sm">
-                                                No users found matching current criteria.
-                                            </td>
+                                            <td colSpan={6} className="px-6 py-12 text-center text-slate-400 text-sm">{tr("No users found matching current criteria.")}</td>
                                         </tr>
                                     ) : (
                                         users.data.map((user) => (
@@ -388,7 +380,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                                     </span>
                                                                 )}
                                                             </div>
-                                                            <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5" title="Email address (immutable by administrator)">
+                                                            <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5" title={tr("Email address (immutable by administrator)")}>
                                                                 <Lock className="w-3 h-3 text-slate-400 shrink-0" />
                                                                 <span>{user.email}</span>
                                                             </div>
@@ -401,7 +393,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                                             ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
                                                                             : 'bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300'
                                                                 }`}>
-                                                                    {user.role}
+                                                                    {tr(user.role)}
                                                                 </span>
 
                                                                 {user.phone && (
@@ -420,9 +412,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                                             {user.registered_device_name}
                                                                         </span>
                                                                     ) : (
-                                                                        <span className="text-slate-400 italic">
-                                                                            No device registered
-                                                                        </span>
+                                                                        <span className="text-slate-400 italic">{tr("No device registered")}</span>
                                                                     )}
                                                                 </div>
                                                             )}
@@ -432,7 +422,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                                 <div className="mt-2.5 p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 max-w-xs">
                                                                     <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-600 dark:text-amber-400">
                                                                         <UserPen className="w-3.5 h-3.5 shrink-0" />
-                                                                        <span>Name Change Request:</span>
+                                                                        <span>{tr("Name Change Request:")}</span>
                                                                     </div>
                                                                     <div className="text-xs font-bold text-slate-900 dark:text-white mt-0.5">
                                                                         {user.pending_name}
@@ -443,17 +433,13 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                                             onClick={() => handleApproveName(user.id)}
                                                                             disabled={processing}
                                                                             className="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold"
-                                                                        >
-                                                                            Approve
-                                                                        </button>
+                                                                        >{tr("Approve")}</button>
                                                                         <button
                                                                             type="button"
                                                                             onClick={() => handleRejectName(user.id)}
                                                                             disabled={processing}
                                                                             className="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-800 text-rose-600 border border-rose-200 dark:border-rose-800 text-[10px] font-bold"
-                                                                        >
-                                                                            Decline
-                                                                        </button>
+                                                                        >{tr("Decline")}</button>
                                                                     </div>
                                                                 </div>
                                                             )}
@@ -463,7 +449,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                                 <div className="mt-2.5 p-2 rounded-xl bg-violet-500/10 border border-violet-500/30 max-w-xs">
                                                                     <div className="flex items-center gap-1.5 text-[11px] font-bold text-violet-600 dark:text-violet-400">
                                                                         <Smartphone className="w-3.5 h-3.5 shrink-0" />
-                                                                        <span>Device Change Request:</span>
+                                                                        <span>{tr("Device Change Request:")}</span>
                                                                     </div>
                                                                     <div className="text-xs font-bold text-slate-900 dark:text-white mt-0.5">
                                                                         {user.pending_device_name}
@@ -479,17 +465,13 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                                             onClick={() => handleApproveDevice(user.id)}
                                                                             disabled={processing}
                                                                             className="px-2 py-0.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-[10px] font-bold"
-                                                                        >
-                                                                            Approve
-                                                                        </button>
+                                                                        >{tr("Approve")}</button>
                                                                         <button
                                                                             type="button"
                                                                             onClick={() => handleRejectDevice(user.id)}
                                                                             disabled={processing}
                                                                             className="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-800 text-rose-600 border border-rose-200 dark:border-rose-800 text-[10px] font-bold"
-                                                                        >
-                                                                            Decline
-                                                                        </button>
+                                                                        >{tr("Decline")}</button>
                                                                     </div>
                                                                 </div>
                                                             )}
@@ -501,20 +483,19 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                 <td className="px-6 py-4">
                                                     <div className="text-slate-900 dark:text-white font-medium flex items-center gap-1.5">
                                                         <Building2 className="w-3.5 h-3.5 text-slate-400" />
-                                                        {user.university?.name || <span className="text-slate-400 italic">None</span>}
+                                                        {tr(user.university?.name) || <span className="text-slate-400 italic">{tr("None")}</span>}
                                                     </div>
-                                                    <div className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">
-                                                        ID: {user.student_id_no || '—'}
+                                                    <div className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">{tr("ID:")}{" "}{user.student_id_no || '—'}
                                                     </div>
                                                 </td>
 
                                                 {/* Academic Term */}
                                                 <td className="px-6 py-4">
                                                     <div className="font-semibold text-slate-800 dark:text-slate-200 text-xs">
-                                                        {user.semester || user.semester_relation?.name || '—'}
+                                                        {tr(user.semester || user.semester_relation?.name) || '—'}
                                                     </div>
                                                     {!portal.academics && <span className="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-brand/10 text-brand">
-                                                        {user.year || 'Year 1'}
+                                                        {user.year || tr("Year 1")}
                                                     </span>}
                                                 </td>
 
@@ -522,46 +503,39 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                 <td className="px-6 py-4">
                                                     {user.status === 'approved' && (
                                                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                                                            <CheckCircle2 className="w-3.5 h-3.5" />
-                                                            Approved
-                                                        </span>
+                                                            <CheckCircle2 className="w-3.5 h-3.5" />{tr("Approved")}</span>
                                                     )}
                                                     {user.status === 'pending' && (
                                                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                                                            <Clock className="w-3.5 h-3.5 animate-pulse" />
-                                                            Pending Review
-                                                        </span>
+                                                            <Clock className="w-3.5 h-3.5 animate-pulse" />{tr("Pending Review")}</span>
                                                     )}
                                                     {user.status === 'rejected' && (
                                                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
-                                                            <XCircle className="w-3.5 h-3.5" />
-                                                            Rejected
-                                                        </span>
+                                                            <XCircle className="w-3.5 h-3.5" />{tr("Rejected")}</span>
                                                     )}
                                                 </td>
 
                                                 {/* Registration IP & Login */}
                                                 <td className="px-6 py-4 text-xs font-mono text-slate-500 dark:text-slate-400">
-                                                    <div>IP: {user.registration_ip_address || '127.0.0.1'}</div>
+                                                    <div>{tr("IP:")}{" "}{user.registration_ip_address || '127.0.0.1'}</div>
                                                     {user.last_login_at && (
-                                                        <div className="text-[10px] text-slate-400 mt-0.5">
-                                                            Active: {new Date(user.last_login_at).toLocaleDateString()}
+                                                        <div className="text-[10px] text-slate-400 mt-0.5">{tr("Active:")}{" "}{new Date(user.last_login_at).toLocaleDateString(dateLocale())}
                                                         </div>
                                                     )}
                                                 </td>
 
                                                 {/* Actions */}
-                                                <td className="px-6 py-4 text-right">
+                                                <td className="px-6 py-4 text-end">
                                                     <div className="inline-flex items-center gap-1.5 flex-wrap justify-end">
                                                         {/* Edit User Button */}
                                                         <button
                                                             type="button"
                                                             onClick={() => openEditUser(user)}
                                                             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 text-slate-700 dark:text-white text-xs font-bold transition shadow-xs"
-                                                            title="Edit user profile and academic info"
+                                                            title={tr("Edit user profile and academic info")}
                                                         >
                                                             <Edit3 className="w-3.5 h-3.5 text-brand" />
-                                                            <span>Edit</span>
+                                                            <span>{tr("Edit")}</span>
                                                         </button>
 
                                                         {/* Reset Password to 11111111 Button */}
@@ -569,10 +543,10 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                             type="button"
                                                             onClick={() => handleResetPassword(user)}
                                                             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-400 border border-amber-500/30 text-xs font-bold transition shadow-xs"
-                                                            title="Reset password to default '11111111'"
+                                                            title={tr("Reset password to default '11111111'")}
                                                         >
                                                             <KeyRound className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                                                            <span>Reset PW</span>
+                                                            <span>{tr("Reset PW")}</span>
                                                         </button>
 
                                                         {/* Pending Actions */}
@@ -582,16 +556,12 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                                     onClick={() => handleApprove(user.id)}
                                                                     disabled={processing}
                                                                     className="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xs transition-all"
-                                                                >
-                                                                    Approve
-                                                                </button>
+                                                                >{tr("Approve")}</button>
                                                                 <button
                                                                     onClick={() => handleReject(user.id)}
                                                                     disabled={processing}
                                                                     className="px-2.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 text-rose-700 dark:text-rose-400 text-xs font-bold border border-rose-200 dark:border-rose-800 transition-all"
-                                                                >
-                                                                    Reject
-                                                                </button>
+                                                                >{tr("Reject")}</button>
                                                             </>
                                                         )}
 
@@ -601,7 +571,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                                 type="button"
                                                                 onClick={() => handleResetDevice(user.id, user.name)}
                                                                 disabled={processing}
-                                                                title="Reset Device Lock"
+                                                                title={tr("Reset Device Lock")}
                                                                 className="inline-flex items-center gap-1 p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 text-slate-600 dark:text-slate-300 transition-colors"
                                                             >
                                                                 <RotateCcw className="w-3.5 h-3.5" />
@@ -613,7 +583,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                             type="button"
                                                             onClick={() => handleDeleteUser(user)}
                                                             className="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
-                                                            title="Delete User (Recycle Bin)"
+                                                            title={tr("Delete User (Recycle Bin)")}
                                                         >
                                                             <Trash2 className="w-3.5 h-3.5" />
                                                         </button>
@@ -629,9 +599,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                         {/* Pagination Links */}
                         {users.links && users.links.length > 3 && (
                             <div className="p-4 bg-slate-50 dark:bg-white/5 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3">
-                                <div className="text-xs text-slate-500 dark:text-slate-400">
-                                    Showing <span className="font-semibold">{users.from || 0}</span> to <span className="font-semibold">{users.to || 0}</span> of <span className="font-semibold">{users.total || 0}</span> registered members
-                                </div>
+                                <div className="text-xs text-slate-500 dark:text-slate-400">{tr("Showing")}{" "}<span className="font-semibold">{users.from || 0}</span>{" "}{tr("to")}{" "}<span className="font-semibold">{users.to || 0}</span>{" "}{tr("of")}{" "}<span className="font-semibold">{users.total || 0}</span>{" "}{tr("registered members")}</div>
                                 <div className="flex gap-1 flex-wrap">
                                     {users.links.map((link, idx) => (
                                         <button
@@ -665,11 +633,10 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                             {editingUser.initials || editingUser.name?.substring(0, 2) || 'U'}
                                         </div>
                                         <div>
-                                            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                                Edit User: {editingUser.name}
+                                            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">{tr("Edit User:")}{" "}{editingUser.name}
                                             </h3>
                                             <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-2">
-                                                <span>Member #{editingUser.id}</span>
+                                                <span>{tr("Member #")}{editingUser.id}</span>
                                                 <span>•</span>
                                                 <span className="font-mono">{editingUser.email}</span>
                                             </div>
@@ -692,10 +659,9 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                         <div className="space-y-1">
                                             <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400">
                                                 <Lock className="w-3.5 h-3.5 shrink-0" />
-                                                <span>Protected Credentials (Email & Password)</span>
+                                                <span>{tr("Protected Credentials (Email & Password)")}</span>
                                             </div>
-                                            <p className="text-[11px] text-slate-600 dark:text-slate-300">
-                                                Email and password are locked for user security. Need to grant access? Reset their password to default <strong>11111111</strong>.
+                                            <p className="text-[11px] text-slate-600 dark:text-slate-300">{tr("Email and password are locked for user security. Need to grant access? Reset their password to default")}{" "}<strong>11111111</strong>.
                                             </p>
                                         </div>
 
@@ -705,16 +671,14 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-brand hover:from-amber-600 hover:to-brand-dark text-white text-xs font-bold shadow-xs whitespace-nowrap self-start sm:self-auto shrink-0 transition"
                                         >
                                             <KeyRound className="w-3.5 h-3.5" />
-                                            <span>Reset to 11111111</span>
+                                            <span>{tr("Reset to 11111111")}</span>
                                         </button>
                                     </div>
 
                                     {/* Account Identity (Name, Email, Role, Status) */}
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                                                Full Name *
-                                            </label>
+                                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">{tr("Full Name *")}</label>
                                             <input
                                                 type="text"
                                                 required
@@ -727,10 +691,9 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
 
                                         <div>
                                             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 flex items-center justify-between">
-                                                <span>Email Address</span>
+                                                <span>{tr("Email Address")}</span>
                                                 <span className="text-[10px] font-normal text-slate-400 flex items-center gap-1">
-                                                    <Lock className="w-2.5 h-2.5" /> Immutable
-                                                </span>
+                                                    <Lock className="w-2.5 h-2.5" />{" "}{tr("Immutable")}</span>
                                             </label>
                                             <input
                                                 type="email"
@@ -741,33 +704,29 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                         </div>
 
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                                                Account Role *
-                                            </label>
+                                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">{tr("Account Role *")}</label>
                                             <select
                                                 value={editData.role}
                                                 onChange={(e) => setEditData({ ...editData, role: e.target.value })}
                                                 className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                             >
-                                                <option value="student">Student</option>
-                                                <option value="teacher">Teacher</option>
-                                                <option value="university">University Representative</option>
-                                                <option value="admin">Administrator</option>
+                                                <option value="student">{tr("Student")}</option>
+                                                <option value="teacher">{tr("Teacher")}</option>
+                                                <option value="university">{tr("University Representative")}</option>
+                                                <option value="admin">{tr("Administrator")}</option>
                                             </select>
                                         </div>
 
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                                                Account Status *
-                                            </label>
+                                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">{tr("Account Status *")}</label>
                                             <select
                                                 value={editData.status}
                                                 onChange={(e) => setEditData({ ...editData, status: e.target.value })}
                                                 className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                             >
-                                                <option value="approved">Approved (Active Access)</option>
-                                                <option value="pending">Pending Review</option>
-                                                <option value="rejected">Rejected (Suspended)</option>
+                                                <option value="approved">{tr("Approved (Active Access)")}</option>
+                                                <option value="pending">{tr("Pending Review")}</option>
+                                                <option value="rejected">{tr("Rejected (Suspended)")}</option>
                                             </select>
                                         </div>
                                     </div>
@@ -776,20 +735,18 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                     <div className="pt-2 border-t border-slate-100 dark:border-white/5 space-y-4">
                                         <h4 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                                             <GraduationCap className="w-4 h-4 text-brand" />
-                                            <span>Academic Affiliation & Curriculum Placement</span>
+                                            <span>{tr("Academic Affiliation & Curriculum Placement")}</span>
                                         </h4>
 
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                             <div>
-                                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                                                    Affiliated University
-                                                </label>
+                                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">{tr("Affiliated University")}</label>
                                                 <select
                                                     value={editData.university_id}
                                                     onChange={(e) => handleEditUniversityChange(e.target.value)}
                                                     className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                                 >
-                                                    <option value="">No University Selected</option>
+                                                    <option value="">{tr("No University Selected")}</option>
                                                     {universities.map((uni) => (
                                                         <option key={uni.id} value={uni.id}>{uni.name}</option>
                                                     ))}
@@ -797,58 +754,50 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                             </div>
 
                                             <div>
-                                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                                                    Semester / Term
-                                                </label>
+                                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">{tr("Semester / Term")}</label>
                                                 {editSemesters.length > 0 ? (
                                                     <select
                                                         value={editData.semester_id}
                                                         onChange={(e) => handleEditSemesterChange(e.target.value)}
                                                         className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand"
                                                     >
-                                                        <option value="">Choose Semester</option>
+                                                        <option value="">{tr("Choose Semester")}</option>
                                                         {editSemesters.map((s) => (
-                                                            <option key={s.id} value={s.id}>{s.name}</option>
+                                                            <option key={s.id} value={s.id}>{tr(s.name)}</option>
                                                         ))}
                                                     </select>
                                                 ) : (
                                                     <input
                                                         type="text"
-                                                        placeholder="e.g. Semester 1 or Fall 2026"
+                                                        placeholder={tr("e.g. Semester 1 or Fall 2026")}
                                                         value={editData.semester}
                                                         onChange={(e) => setEditData({ ...editData, semester: e.target.value })}
                                                         className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl"
                                                     />
                                                 )}
-                                                <p className="text-[10px] text-slate-400 mt-1">
-                                                    Changing semester automatically re-syncs active course module enrollments.
-                                                </p>
+                                                <p className="text-[10px] text-slate-400 mt-1">{tr("Changing semester automatically re-syncs active course module enrollments.")}</p>
                                             </div>
 
                                             {!portal.academics && <div>
-                                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                                                    Academic Year
-                                                </label>
+                                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">{tr("Academic Year")}</label>
                                                 <select
                                                     value={editData.year}
                                                     onChange={(e) => setEditData({ ...editData, year: e.target.value })}
                                                     className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl"
                                                 >
-                                                    <option value="Year 1">Year 1</option>
-                                                    <option value="Year 2">Year 2</option>
-                                                    <option value="Year 3">Year 3</option>
-                                                    <option value="Year 4">Year 4</option>
-                                                    <option value="Postgraduate">Postgraduate</option>
+                                                    <option value="Year 1">{tr("Year 1")}</option>
+                                                    <option value="Year 2">{tr("Year 2")}</option>
+                                                    <option value="Year 3">{tr("Year 3")}</option>
+                                                    <option value="Year 4">{tr("Year 4")}</option>
+                                                    <option value="Postgraduate">{tr("Postgraduate")}</option>
                                                 </select>
                                             </div>}
 
                                             <div>
-                                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                                                    Student ID / Registration Number
-                                                </label>
+                                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">{tr("Student ID / Registration Number")}</label>
                                                 <input
                                                     type="text"
-                                                    placeholder="e.g. RSU-2026-089"
+                                                    placeholder={tr("e.g. RSU-2026-089")}
                                                     value={editData.student_id_no}
                                                     onChange={(e) => setEditData({ ...editData, student_id_no: e.target.value })}
                                                     className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl"
@@ -860,9 +809,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                     {/* Personal & Contact Details */}
                                     <div className="pt-2 border-t border-slate-100 dark:border-white/5 grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
-                                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                                                Phone Number
-                                            </label>
+                                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">{tr("Phone Number")}</label>
                                             <input
                                                 type="text"
                                                 placeholder="+252 61..."
@@ -873,26 +820,22 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                         </div>
 
                                         {!portal.academics && <div>
-                                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                                                Gender
-                                            </label>
+                                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">{tr("Gender")}</label>
                                             <select
                                                 value={editData.gender}
                                                 onChange={(e) => setEditData({ ...editData, gender: e.target.value })}
                                                 className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl"
                                             >
-                                                <option value="male">Male</option>
-                                                <option value="female">Female</option>
+                                                <option value="male">{tr("Male")}</option>
+                                                <option value="female">{tr("Female")}</option>
                                             </select>
                                         </div>}
 
                                         <div className="sm:col-span-2">
-                                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                                                Administrative Notes / Bio
-                                            </label>
+                                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">{tr("Administrative Notes / Bio")}</label>
                                             <textarea
                                                 rows={2}
-                                                placeholder="Add special notes, standing, or student background..."
+                                                placeholder={tr("Add special notes, standing, or student background...")}
                                                 value={editData.bio}
                                                 onChange={(e) => setEditData({ ...editData, bio: e.target.value })}
                                                 className="w-full px-3.5 py-2 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl"
@@ -908,7 +851,7 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-semibold transition"
                                         >
                                             <Trash2 className="w-4 h-4" />
-                                            <span>Delete User</span>
+                                            <span>{tr("Delete User")}</span>
                                         </button>
 
                                         <div className="flex items-center gap-2">
@@ -916,15 +859,13 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                 type="button"
                                                 onClick={() => setEditingUser(null)}
                                                 className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-white/5 transition"
-                                            >
-                                                Cancel
-                                            </button>
+                                            >{tr("Cancel")}</button>
                                             <button
                                                 type="submit"
                                                 disabled={editProcessing}
                                                 className="px-5 py-2 rounded-xl text-xs font-bold bg-brand hover:bg-brand-dark text-white shadow-md shadow-brand/20 transition"
                                             >
-                                                {editProcessing ? 'Saving Changes...' : 'Save User Profile'}
+                                                {editProcessing ? tr("Saving Changes...") : tr("Save User Profile")}
                                             </button>
                                         </div>
                                     </div>

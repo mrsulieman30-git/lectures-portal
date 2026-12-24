@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { Building2, ArrowLeft, Trash2 } from 'lucide-react';
@@ -20,7 +21,7 @@ export default function UniversityEdit({ university = {} }) {
     };
 
     const handleDelete = () => {
-        if (confirm(`Are you sure you want to delete ${university.name}? This action cannot be undone.`)) {
+        if (confirm(`Are you sure you want to delete ${tr(university.name)}? This action cannot be undone.`)) {
             destroy(route('admin.universities.destroy', university.id));
         }
     };
@@ -37,10 +38,9 @@ export default function UniversityEdit({ university = {} }) {
                             <ArrowLeft className="w-4 h-4" />
                         </Link>
                         <div>
-                            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
-                                Edit {university.name}
+                            <h2 className="text-2xl font-bold tracking-tight text-slate-900">{tr("Edit")}{" "}{tr(university.name)}
                             </h2>
-                            <p className="text-sm text-slate-500">Update campus details and settings.</p>
+                            <p className="text-sm text-slate-500">{tr("Update campus details and settings.")}</p>
                         </div>
                     </div>
                     <button
@@ -48,22 +48,18 @@ export default function UniversityEdit({ university = {} }) {
                         onClick={handleDelete}
                         className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition-colors"
                     >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        Delete University
-                    </button>
+                        <Trash2 className="w-3.5 h-3.5" />{tr("Delete University")}</button>
                 </div>
             }
         >
-            <Head title={`Edit ${university.name}`} />
+            <Head title={tr("Edit {0}", university.name)} />
 
             <div className="py-8">
                 <div className="mx-auto max-w-3xl sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-ink rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 shadow-sm">
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                    University Name *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("University Name *")}</label>
                                 <input
                                     type="text"
                                     required
@@ -75,9 +71,7 @@ export default function UniversityEdit({ university = {} }) {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                    Description
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Description")}</label>
                                 <textarea
                                     rows={3}
                                     value={data.description}
@@ -88,9 +82,7 @@ export default function UniversityEdit({ university = {} }) {
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Website URL
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Website URL")}</label>
                                     <input
                                         type="url"
                                         value={data.website}
@@ -99,9 +91,7 @@ export default function UniversityEdit({ university = {} }) {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
-                                        Contact Email
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">{tr("Contact Email")}</label>
                                     <input
                                         type="email"
                                         value={data.contact_email}
@@ -115,16 +105,12 @@ export default function UniversityEdit({ university = {} }) {
                                 <Link
                                     href={route('admin.universities.index')}
                                     className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-sm font-semibold"
-                                >
-                                    Cancel
-                                </Link>
+                                >{tr("Cancel")}</Link>
                                 <button
                                     type="submit"
                                     disabled={processing}
                                     className="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-bold shadow-md shadow-brand/20 transition-all"
-                                >
-                                    Update University
-                                </button>
+                                >{tr("Update University")}</button>
                             </div>
                         </form>
                     </div>

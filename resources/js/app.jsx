@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import '../css/app.css';
 import './bootstrap';
 
@@ -22,7 +23,7 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
 }
 
 createInertiaApp({
-    title: (title) => `${title} - ${appName}`,
+    title: (title) => `${tr(title)} - ${tr(appName)}`,
     resolve: (name) =>
         resolvePageComponent(
             `./Pages/${name}.jsx`,

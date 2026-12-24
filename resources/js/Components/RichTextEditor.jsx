@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import React, { useState, useRef } from 'react';
 import { 
     Bold, 
@@ -20,7 +21,7 @@ import RichTextRenderer from './RichTextRenderer';
 
 const TEMPLATES = [
     {
-        name: 'Standard Assignment',
+        name: tr("Standard Assignment"),
         content: `### 🎯 Assignment Objective
 Clearly state the core learning objectives and concepts to explore in this task.
 
@@ -39,7 +40,7 @@ Clearly state the core learning objectives and concepts to explore in this task.
 - **Adherence to Guidelines**: 30%`
     },
     {
-        name: 'Lab Protocol & Report',
+        name: tr("Lab Protocol & Report"),
         content: `### 🔬 Laboratory Procedure & Diagnostic Protocol
 Detail the laboratory investigation or experiment parameters.
 
@@ -56,7 +57,7 @@ Detail the laboratory investigation or experiment parameters.
 - Observations table, differential diagnosis, and concluding remarks.`
     },
     {
-        name: 'Weekly Practice Exercises',
+        name: tr("Weekly Practice Exercises"),
         content: `### 💡 Weekly Practice Questions
 Answer the following problem sets based on this week's lectures:
 
@@ -133,7 +134,7 @@ export default function RichTextEditor({
 
     const insertTemplate = (templateContent) => {
         if (value && value.trim()) {
-            if (!confirm('Apply this template? It will replace or append to your existing text.')) {
+            if (!confirm(tr("Apply this template? It will replace or append to your existing text."))) {
                 return;
             }
         }
@@ -164,9 +165,9 @@ export default function RichTextEditor({
                         {label}
                     </label>
                     <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono">
-                        <span>{wordCount} words</span>
+                        <span>{wordCount}{" "}{tr("words")}</span>
                         <span>•</span>
-                        <span>{charCount} chars</span>
+                        <span>{charCount}{" "}{tr("chars")}</span>
                     </div>
                 </div>
             )}
@@ -179,7 +180,7 @@ export default function RichTextEditor({
                         <button
                             type="button"
                             onClick={() => applyFormat('**', '**', 'bold text')}
-                            title="Bold (Ctrl+B)"
+                            title={tr("Bold (Ctrl+B)")}
                             className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors"
                         >
                             <Bold className="w-3.5 h-3.5" />
@@ -187,7 +188,7 @@ export default function RichTextEditor({
                         <button
                             type="button"
                             onClick={() => applyFormat('*', '*', 'italic text')}
-                            title="Italic (Ctrl+I)"
+                            title={tr("Italic (Ctrl+I)")}
                             className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors"
                         >
                             <Italic className="w-3.5 h-3.5" />
@@ -197,7 +198,7 @@ export default function RichTextEditor({
                         <button
                             type="button"
                             onClick={() => applyLinePrefix('## ')}
-                            title="Heading 2"
+                            title={tr("Heading 2")}
                             className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors"
                         >
                             <Heading2 className="w-3.5 h-3.5" />
@@ -205,7 +206,7 @@ export default function RichTextEditor({
                         <button
                             type="button"
                             onClick={() => applyLinePrefix('### ')}
-                            title="Heading 3"
+                            title={tr("Heading 3")}
                             className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors"
                         >
                             <Heading3 className="w-3.5 h-3.5" />
@@ -215,7 +216,7 @@ export default function RichTextEditor({
                         <button
                             type="button"
                             onClick={() => applyLinePrefix('- ')}
-                            title="Bullet List"
+                            title={tr("Bullet List")}
                             className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors"
                         >
                             <List className="w-3.5 h-3.5" />
@@ -223,7 +224,7 @@ export default function RichTextEditor({
                         <button
                             type="button"
                             onClick={() => applyLinePrefix('1. ')}
-                            title="Numbered List"
+                            title={tr("Numbered List")}
                             className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors"
                         >
                             <ListOrdered className="w-3.5 h-3.5" />
@@ -231,7 +232,7 @@ export default function RichTextEditor({
                         <button
                             type="button"
                             onClick={() => applyLinePrefix('> ')}
-                            title="Quote / Note"
+                            title={tr("Quote / Note")}
                             className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors"
                         >
                             <Quote className="w-3.5 h-3.5" />
@@ -239,7 +240,7 @@ export default function RichTextEditor({
                         <button
                             type="button"
                             onClick={() => applyFormat('`', '`', 'code')}
-                            title="Code snippet"
+                            title={tr("Code snippet")}
                             className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors"
                         >
                             <Code className="w-3.5 h-3.5" />
@@ -247,7 +248,7 @@ export default function RichTextEditor({
                         <button
                             type="button"
                             onClick={() => applyFormat('[', '](https://example.com)', 'link text')}
-                            title="Insert Link"
+                            title={tr("Insert Link")}
                             className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors"
                         >
                             <LinkIcon className="w-3.5 h-3.5" />
@@ -255,7 +256,7 @@ export default function RichTextEditor({
                         <button
                             type="button"
                             onClick={() => applyLinePrefix('\n---\n')}
-                            title="Divider"
+                            title={tr("Divider")}
                             className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors"
                         >
                             <Minus className="w-3.5 h-3.5" />
@@ -271,18 +272,16 @@ export default function RichTextEditor({
                                 className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/40 text-brand text-[11px] font-bold border border-orange-200 dark:border-orange-900/60 hover:bg-orange-100 transition-colors"
                             >
                                 <Sparkles className="w-3 h-3" />
-                                <span>Templates</span>
+                                <span>{tr("Templates")}</span>
                             </button>
-                            <div className="absolute right-0 top-full mt-1 w-52 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/10 shadow-xl py-1 z-20 hidden group-hover:block animate-in fade-in zoom-in-95 duration-150">
-                                <div className="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                                    Load Preset Layout
-                                </div>
+                            <div className="absolute end-0 top-full mt-1 w-52 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/10 shadow-xl py-1 z-20 hidden group-hover:block animate-in fade-in zoom-in-95 duration-150">
+                                <div className="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">{tr("Load Preset Layout")}</div>
                                 {TEMPLATES.map((tmpl, idx) => (
                                     <button
                                         key={idx}
                                         type="button"
                                         onClick={() => insertTemplate(tmpl.content)}
-                                        className="w-full text-left px-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2 transition-colors"
+                                        className="w-full text-start px-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2 transition-colors"
                                     >
                                         <FileText className="w-3.5 h-3.5 text-brand" />
                                         <span>{tmpl.name}</span>
@@ -303,7 +302,7 @@ export default function RichTextEditor({
                                 }`}
                             >
                                 <Edit3 className="w-3 h-3" />
-                                <span>Write</span>
+                                <span>{tr("Write")}</span>
                             </button>
                             <button
                                 type="button"
@@ -315,7 +314,7 @@ export default function RichTextEditor({
                                 }`}
                             >
                                 <Eye className="w-3 h-3" />
-                                <span>Preview</span>
+                                <span>{tr("Preview")}</span>
                             </button>
                         </div>
                     </div>

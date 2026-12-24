@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
@@ -106,9 +107,7 @@ export default function LibraryIndex({ documents = { data: [] }, filters = {}, s
                                     {t('universalLibrary', 'Universal Library')}
                                 </h2>
                                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand/10 text-brand border border-brand/25">
-                                    <Sparkles className="w-3 h-3 text-brand" />
-                                    3D Shelf
-                                </span>
+                                    <Sparkles className="w-3 h-3 text-brand" />{tr("3D Shelf")}</span>
                             </div>
                             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                                 {t('universalLibrarySubtitle', 'Shared cross-university academic repository, textbooks & reference guides')}
@@ -158,8 +157,8 @@ export default function LibraryIndex({ documents = { data: [] }, filters = {}, s
 
                     {/* Banner Announcement in Liquid Glass Dark Panel */}
                     <div className="relative overflow-hidden liquid-glass-dark rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-white/10">
-                        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-72 h-72 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
-                        <div className="absolute bottom-0 left-1/3 -mb-8 w-60 h-60 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+                        <div className="absolute top-0 end-0 -mt-8 -me-8 w-72 h-72 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
+                        <div className="absolute bottom-0 start-1/3 -mb-8 w-60 h-60 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
                         
                         <div className="relative z-10 max-w-2xl">
                             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md text-indigo-300 border border-white/15 text-xs font-semibold mb-3.5">
@@ -178,22 +177,22 @@ export default function LibraryIndex({ documents = { data: [] }, filters = {}, s
                     {/* Search & Filter Toolbar in Liquid Glass */}
                     <div className="liquid-glass rounded-2xl p-4 border border-white/60 dark:border-white/10 dark:bg-slate-900/80 shadow-glass flex flex-col md:flex-row gap-3 items-center justify-between">
                         <form onSubmit={handleSearch} className="relative w-full md:w-96">
-                            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                            <Search className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder={t('searchLibraryPlaceholder', 'Search textbooks, manuals, guides by title...')}
-                                className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl bg-white/70 dark:bg-slate-800/80 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all placeholder:text-slate-400"
+                                className="w-full ps-10 pe-4 py-2 text-xs sm:text-sm rounded-xl bg-white/70 dark:bg-slate-800/80 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all placeholder:text-slate-400"
                             />
                         </form>
 
                         <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
                             {[
                                 { key: '', label: t('allMaterials', 'All Resources') },
-                                { key: 'pdf', label: 'PDFs' },
-                                { key: 'document', label: 'Docs' },
-                                { key: 'presentation', label: 'Slides' },
+                                { key: 'pdf', label: tr("PDFs") },
+                                { key: 'document', label: tr("Docs") },
+                                { key: 'presentation', label: tr("Slides") },
                             ].map((btn) => (
                                 <button
                                     key={btn.key}
@@ -246,7 +245,7 @@ export default function LibraryIndex({ documents = { data: [] }, filters = {}, s
                                                         </span>
                                                     )}
                                                     <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/50 dark:border-white/10">
-                                                        {doc.file_type}
+                                                        {tr(doc.file_type)}
                                                     </span>
                                                 </div>
                                             </div>
@@ -263,7 +262,7 @@ export default function LibraryIndex({ documents = { data: [] }, filters = {}, s
                                             <div className="mt-4 pt-3 border-t border-slate-100/80 dark:border-white/10 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                                                 <div className="flex items-center gap-1.5 truncate">
                                                     <Building2 className="w-3.5 h-3.5 shrink-0 text-slate-400" />
-                                                    <span className="truncate font-medium">{doc.subject?.university?.name || t('allUniversities', 'Cross-University')}</span>
+                                                    <span className="truncate font-medium">{tr(doc.subject?.university?.name) || t('allUniversities', 'Cross-University')}</span>
                                                 </div>
                                                 <span className="shrink-0 font-mono text-[11px] text-slate-400">{formatBytes(doc.file_size)}</span>
                                             </div>
@@ -355,7 +354,7 @@ export default function LibraryIndex({ documents = { data: [] }, filters = {}, s
             {showUploadModal && (
                 <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-4">
                     <div className="liquid-glass rounded-3xl border border-white/60 dark:border-white/10 dark:bg-slate-900 max-w-lg w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-                        <div className="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none" />
+                        <div className="absolute -top-16 -end-16 w-44 h-44 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none" />
                         
                         <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-white/10">
                             <div className="flex items-center gap-3">
@@ -366,9 +365,7 @@ export default function LibraryIndex({ documents = { data: [] }, filters = {}, s
                                     <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display">
                                         {t('uploadToLibrary', 'Upload to Universal Library')}
                                     </h3>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                                        Publish cross-campus reference books, guides & textbooks.
-                                    </p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">{tr("Publish cross-campus reference books, guides & textbooks.")}</p>
                                 </div>
                             </div>
                             <button
@@ -389,7 +386,7 @@ export default function LibraryIndex({ documents = { data: [] }, filters = {}, s
                                 progress={uploadProgress}
                                 errors={uploadErrors}
                                 maxFileSizeMB={512}
-                                label="Drop textbooks or documents here, or click to select"
+                                label={tr("Drop textbooks or documents here, or click to select")}
                                 hint="Universal references (PDF, DOCX, PPT, Archives up to 512MB each)."
                             />
 
@@ -403,10 +400,10 @@ export default function LibraryIndex({ documents = { data: [] }, filters = {}, s
                                     onChange={(e) => setUploadData('subject_id', e.target.value)}
                                     className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white/70 dark:bg-slate-800 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white rounded-2xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all"
                                 >
-                                    <option value="">🌐 General Universal Reference (All Departments)</option>
+                                    <option value="">{tr("🌐 General Universal Reference (All Departments)")}</option>
                                     {subjects.map((sub) => (
                                         <option key={sub.id} value={sub.id}>
-                                            {sub.code ? `[${sub.code}] ` : ''}{sub.title} ({sub.university?.name || 'Campus'})
+                                            {sub.code ? `[${sub.code}] ` : ''}{sub.title} ({tr(sub.university?.name) || tr("Campus")})
                                         </option>
                                     ))}
                                 </select>
@@ -421,7 +418,7 @@ export default function LibraryIndex({ documents = { data: [] }, filters = {}, s
                                     rows={2}
                                     value={uploadData.description}
                                     onChange={(e) => setUploadData('description', e.target.value)}
-                                    placeholder="e.g. 10th Edition standard reference manual for all engineering students"
+                                    placeholder={tr("e.g. 10th Edition standard reference manual for all engineering students")}
                                     className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white/70 dark:bg-slate-800 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white rounded-2xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all"
                                 />
                             </div>
@@ -437,12 +434,8 @@ export default function LibraryIndex({ documents = { data: [] }, filters = {}, s
                                     />
                                     <div>
                                         <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                                            <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                                            Protected View-Only Mode (Recommended for proprietary books)
-                                        </span>
-                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-                                            Students read online in the secure streaming viewer. Downloads, printing, and file copying are completely locked.
-                                        </p>
+                                            <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />{tr("Protected View-Only Mode (Recommended for proprietary books)")}</span>
+                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">{tr("Students read online in the secure streaming viewer. Downloads, printing, and file copying are completely locked.")}</p>
                                     </div>
                                 </label>
 
@@ -453,9 +446,7 @@ export default function LibraryIndex({ documents = { data: [] }, filters = {}, s
                                         onChange={(e) => setUploadData('is_downloadable', e.target.checked)}
                                         className="rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500"
                                     />
-                                    <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
-                                        Allow students to download offline study copy (when view-only is off)
-                                    </span>
+                                    <span className="text-xs font-medium text-slate-700 dark:text-slate-300">{tr("Allow students to download offline study copy (when view-only is off)")}</span>
                                 </label>
                             </div>
 
@@ -477,12 +468,12 @@ export default function LibraryIndex({ documents = { data: [] }, filters = {}, s
                                     {uploadProcessing ? (
                                         <>
                                             <Loader2 className="w-4 h-4 animate-spin" />
-                                            <span>Uploading ({uploadProgress?.percentage || 0}%)...</span>
+                                            <span>{tr("Uploading (")}{uploadProgress?.percentage || 0}%)...</span>
                                         </>
                                     ) : (
                                         <>
                                             <Upload className="w-4 h-4" />
-                                            <span>Publish {uploadData.files.length > 0 ? `${uploadData.files.length} Book(s)` : 'to Library'}</span>
+                                            <span>{tr("Publish")}{" "}{uploadData.files.length > 0 ? tr("{0} Book(s)", uploadData.files.length) : tr("to Library")}</span>
                                         </>
                                     )}
                                 </button>

@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import React from 'react';
 import { Link } from '@inertiajs/react';
 import { 
@@ -12,7 +13,7 @@ export default function SubjectCard3D({ subject, url, className = '' }) {
     const color = subject.color || '#FF5E36';
     const docsCount = subject.documents_count ?? subject.documents?.length ?? 0;
     const assignmentsCount = subject.assignments_count ?? subject.assignments?.length ?? 0;
-    const universityName = subject.university?.name || 'Academic Campus';
+    const universityName = tr(subject.university?.name) || tr("Academic Campus");
 
     return (
         <TiltCard3D
@@ -27,7 +28,7 @@ export default function SubjectCard3D({ subject, url, className = '' }) {
         >
             {/* Ambient Colored Backlight Glow */}
             <div
-                className="absolute -top-12 -right-12 w-36 h-36 rounded-full blur-3xl opacity-20 group-hover:opacity-45 transition-opacity duration-500 pointer-events-none"
+                className="absolute -top-12 -end-12 w-36 h-36 rounded-full blur-3xl opacity-20 group-hover:opacity-45 transition-opacity duration-500 pointer-events-none"
                 style={{ backgroundColor: color }}
             />
 
@@ -53,7 +54,7 @@ export default function SubjectCard3D({ subject, url, className = '' }) {
                     <Link
                         href={url}
                         className="w-8 h-8 rounded-full bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 shadow-xs flex items-center justify-center transition-all group-hover:scale-110 group-hover:rotate-12"
-                        aria-label="Open Course Cabinet"
+                        aria-label={tr("Open Course Cabinet")}
                     >
                         <ArrowUpRight className="w-4 h-4" />
                     </Link>
@@ -67,7 +68,7 @@ export default function SubjectCard3D({ subject, url, className = '' }) {
                         </h3>
                     </Link>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed translate-z-10">
-                        {subject.description || 'Comprehensive lecture notes, reference textbooks, presentation slides, and assignments.'}
+                        {subject.description || tr("Comprehensive lecture notes, reference textbooks, presentation slides, and assignments.")}
                     </p>
                 </div>
 
@@ -85,11 +86,11 @@ export default function SubjectCard3D({ subject, url, className = '' }) {
                 {/* Bottom Row: Resource Counters & Launch Button */}
                 <div className="pt-3 border-t border-slate-200/60 dark:border-white/10 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300 translate-z-20">
                     <div className="flex items-center gap-3">
-                        <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200" title="Course Materials">
+                        <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200" title={tr("Course Materials")}>
                             <BookOpen className="w-3.5 h-3.5" style={{ color }} />
                             <span>{docsCount}</span>
                         </span>
-                        <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200" title="Active Assignments">
+                        <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200" title={tr("Active Assignments")}>
                             <FileText className="w-3.5 h-3.5 text-slate-400" />
                             <span>{assignmentsCount}</span>
                         </span>
@@ -99,8 +100,8 @@ export default function SubjectCard3D({ subject, url, className = '' }) {
                         href={url}
                         className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-900 dark:text-white group-hover:text-brand transition-colors"
                     >
-                        <span>Open Cabinet</span>
-                        <span className="transition-transform group-hover:translate-x-1">→</span>
+                        <span>{tr("Open Cabinet")}</span>
+                        <span className="transition-transform group-hover:translate-x-1 rtl:-scale-x-100">→</span>
                     </Link>
                 </div>
             </div>

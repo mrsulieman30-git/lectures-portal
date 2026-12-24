@@ -1,3 +1,4 @@
+import { tr, dateLocale } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
@@ -109,17 +110,11 @@ export default function AgentActionsIndex({
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
-                                <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white font-display leading-tight">
-                                    Agent Approval Hub
-                                </h2>
+                                <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white font-display leading-tight">{tr("Agent Approval Hub")}</h2>
                                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 font-mono">
-                                    <Cpu className="w-3 h-3" />
-                                    OpenClaw Connected
-                                </span>
+                                    <Cpu className="w-3 h-3" />{tr("OpenClaw Connected")}</span>
                             </div>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
-                                Human-in-the-Loop review: Inspect handwriting OCR transcriptions and AI-detection before approving grades.
-                            </p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">{tr("Human-in-the-Loop review: Inspect handwriting OCR transcriptions and AI-detection before approving grades.")}</p>
                         </div>
                     </div>
 
@@ -130,7 +125,7 @@ export default function AgentActionsIndex({
                                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-md shadow-emerald-600/30 hover:scale-105 active:scale-95 transition-all"
                             >
                                 <CheckCircle2 className="w-4 h-4" />
-                                <span>Approve All ({pendingActions.length})</span>
+                                <span>{tr("Approve All (")}{pendingActions.length})</span>
                             </button>
                         )}
                         <button
@@ -138,13 +133,13 @@ export default function AgentActionsIndex({
                             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-100 text-xs font-bold transition-all"
                         >
                             <Key className="w-3.5 h-3.5 text-amber-500" />
-                            <span>API Guide</span>
+                            <span>{tr("API Guide")}</span>
                         </button>
                     </div>
                 </div>
             }
         >
-            <Head title="Agent Approvals & Control Hub - OpenClaw" />
+            <Head title={tr("Agent Approvals & Control Hub - OpenClaw")} />
 
             <div className="py-8">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -153,54 +148,46 @@ export default function AgentActionsIndex({
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                         <div className="liquid-glass rounded-2xl p-5 border border-amber-500/20 dark:border-amber-500/20 shadow-sm relative overflow-hidden">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
-                                    Pending Approvals
-                                </span>
+                                <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">{tr("Pending Approvals")}</span>
                                 <Clock className="w-4 h-4 text-amber-500" />
                             </div>
                             <div className="text-3xl font-extrabold text-slate-900 dark:text-white mt-2 font-display">
                                 {stats.pending_count || 0}
                             </div>
-                            <p className="text-[11px] text-slate-400 mt-1">Awaiting your permission</p>
+                            <p className="text-[11px] text-slate-400 mt-1">{tr("Awaiting your permission")}</p>
                         </div>
 
                         <div className="liquid-glass rounded-2xl p-5 border border-emerald-500/20 dark:border-emerald-500/20 shadow-sm relative overflow-hidden">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                                    Approved & Applied
-                                </span>
+                                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">{tr("Approved & Applied")}</span>
                                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                             </div>
                             <div className="text-3xl font-extrabold text-slate-900 dark:text-white mt-2 font-display">
                                 {stats.approved_count || 0}
                             </div>
-                            <p className="text-[11px] text-slate-400 mt-1">Grades released to students</p>
+                            <p className="text-[11px] text-slate-400 mt-1">{tr("Grades released to students")}</p>
                         </div>
 
                         <div className="liquid-glass rounded-2xl p-5 border border-indigo-500/20 dark:border-indigo-500/20 shadow-sm relative overflow-hidden">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
-                                    Handwriting OCR
-                                </span>
+                                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">{tr("Handwriting OCR")}</span>
                                 <ScanLine className="w-4 h-4 text-indigo-500" />
                             </div>
                             <div className="text-3xl font-extrabold text-slate-900 dark:text-white mt-2 font-display">
                                 {stats.ocr_count || 0}
                             </div>
-                            <p className="text-[11px] text-slate-400 mt-1">Images & handwriting read</p>
+                            <p className="text-[11px] text-slate-400 mt-1">{tr("Images & handwriting read")}</p>
                         </div>
 
                         <div className="liquid-glass rounded-2xl p-5 border border-rose-500/20 dark:border-rose-500/20 shadow-sm relative overflow-hidden">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
-                                    Rejected Proposals
-                                </span>
+                                <span className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">{tr("Rejected Proposals")}</span>
                                 <XCircle className="w-4 h-4 text-rose-500" />
                             </div>
                             <div className="text-3xl font-extrabold text-slate-900 dark:text-white mt-2 font-display">
                                 {stats.rejected_count || 0}
                             </div>
-                            <p className="text-[11px] text-slate-400 mt-1">Declined or adjusted</p>
+                            <p className="text-[11px] text-slate-400 mt-1">{tr("Declined or adjusted")}</p>
                         </div>
                     </div>
 
@@ -214,8 +201,7 @@ export default function AgentActionsIndex({
                                     ? 'bg-amber-500 text-white shadow-md shadow-amber-500/20'
                                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                             }`}
-                        >
-                            Pending Proposals ({pendingActions.length})
+                        >{tr("Pending Proposals (")}{pendingActions.length})
                         </button>
                         <button
                             type="button"
@@ -225,8 +211,7 @@ export default function AgentActionsIndex({
                                     ? 'bg-brand text-white shadow-md shadow-brand/20'
                                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                             }`}
-                        >
-                            Action History ({recentHistory.length})
+                        >{tr("Action History (")}{recentHistory.length})
                         </button>
                         <button
                             type="button"
@@ -236,9 +221,7 @@ export default function AgentActionsIndex({
                                     ? 'bg-slate-800 text-white shadow-md'
                                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                             }`}
-                        >
-                            OpenClaw & Telegram Integration
-                        </button>
+                        >{tr("OpenClaw & Telegram Integration")}</button>
                     </div>
 
                     {/* TAB 1: PENDING PROPOSALS */}
@@ -249,12 +232,8 @@ export default function AgentActionsIndex({
                                     <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-4">
                                         <CheckCircle2 className="w-8 h-8" />
                                     </div>
-                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display">
-                                        All Clear! No Pending Actions
-                                    </h3>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
-                                        When OpenClaw reviews student submissions or OCRs handwritten assignments, its suggested grades and AI-checks will appear here for your 1-click approval.
-                                    </p>
+                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display">{tr("All Clear! No Pending Actions")}</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">{tr("When OpenClaw reviews student submissions or OCRs handwritten assignments, its suggested grades and AI-checks will appear here for your 1-click approval.")}</p>
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-1 gap-6">
@@ -277,15 +256,15 @@ export default function AgentActionsIndex({
                                                         <div>
                                                             <div className="flex items-center gap-2">
                                                                 <h4 className="text-base font-bold text-slate-900 dark:text-white font-display">
-                                                                    {details.student_name || 'Student Submission'}
+                                                                    {details.student_name || tr("Student Submission")}
                                                                 </h4>
                                                                 <span className="text-xs font-mono font-bold text-slate-400">
                                                                     ({details.student_id || 'ID'})
                                                                 </span>
                                                             </div>
                                                             <p className="text-xs text-slate-500 dark:text-slate-400">
-                                                                {details.course_code ? `[${details.course_code}] ` : ''}{details.assignment_title || 'Assignment'}
-                                                                {details.is_late && <span className="ml-2 text-rose-500 font-bold uppercase text-[10px]">Late</span>}
+                                                                {details.course_code ? `[${details.course_code}] ` : ''}{details.assignment_title || tr("Assignment")}
+                                                                {details.is_late && <span className="ms-2 text-rose-500 font-bold uppercase text-[10px]">{tr("Late")}</span>}
                                                             </p>
                                                         </div>
                                                     </div>
@@ -302,14 +281,14 @@ export default function AgentActionsIndex({
                                                                     : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
                                                             }`}>
                                                                 <ShieldAlert className="w-3.5 h-3.5" />
-                                                                <span>AI Check: {aiProb}% ({action.ai_detection_verdict || (aiProb >= 60 ? 'Likely AI' : 'Human Written')})</span>
+                                                                <span>{tr("AI Check:")}{" "}{aiProb}% ({action.ai_detection_verdict || (aiProb >= 60 ? tr("Likely AI") : tr("Human Written"))})</span>
                                                             </span>
                                                         )}
 
                                                         {/* Proposed Grade Pill */}
                                                         <div className="px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/20 border border-indigo-200 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 flex items-center gap-2">
                                                             <Award className="w-4 h-4 text-indigo-500" />
-                                                            <span className="text-xs font-semibold">Suggested:</span>
+                                                            <span className="text-xs font-semibold">{tr("Suggested:")}</span>
                                                             <span className="text-base font-extrabold font-mono">
                                                                 {action.grade} / {details.max_grade || 100}
                                                             </span>
@@ -322,7 +301,7 @@ export default function AgentActionsIndex({
                                                     {/* Left: Original Submission Info */}
                                                     <div className="p-4 rounded-2xl bg-white/60 dark:bg-slate-800/60 border border-slate-200/60 dark:border-white/10 space-y-3">
                                                         <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                                            <span>Student Attached Work</span>
+                                                            <span>{tr("Student Attached Work")}</span>
                                                             {details.file_path && (
                                                                 <a 
                                                                     href={details.file_path} 
@@ -330,9 +309,7 @@ export default function AgentActionsIndex({
                                                                     rel="noreferrer"
                                                                     className="text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 font-semibold"
                                                                 >
-                                                                    <Download className="w-3.5 h-3.5" />
-                                                                    Download File
-                                                                </a>
+                                                                    <Download className="w-3.5 h-3.5" />{tr("Download File")}</a>
                                                             )}
                                                         </div>
 
@@ -359,7 +336,7 @@ export default function AgentActionsIndex({
                                                                 >
                                                                     <span className="flex items-center gap-1.5">
                                                                         <ScanLine className="w-4 h-4 text-indigo-500" />
-                                                                        <span>Handwriting OCR Transcription ({action.ocr_text.length} chars)</span>
+                                                                        <span>{tr("Handwriting OCR Transcription (")}{action.ocr_text.length}{" "}{tr("chars)")}</span>
                                                                     </span>
                                                                     {isOcrOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                                                                 </button>
@@ -376,18 +353,16 @@ export default function AgentActionsIndex({
                                                     {/* Right: Agent Reasoning & Proposed Feedback */}
                                                     <div className="p-4 rounded-2xl bg-amber-500/5 dark:bg-slate-800/60 border border-amber-500/20 dark:border-white/10 space-y-3">
                                                         <div className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center justify-between">
-                                                            <span>Agent Rubric Rationale</span>
-                                                            <span className="text-[11px] font-mono text-slate-400">By {action.agent?.name || 'OpenClaw'}</span>
+                                                            <span>{tr("Agent Rubric Rationale")}</span>
+                                                            <span className="text-[11px] font-mono text-slate-400">{tr("By")}{" "}{action.agent?.name || tr("OpenClaw")}</span>
                                                         </div>
 
                                                         <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-                                                            {action.reasoning || 'Evaluated against assignment questions and rubric criteria.'}
+                                                            {action.reasoning || tr("Evaluated against assignment questions and rubric criteria.")}
                                                         </p>
 
                                                         <div className="pt-2 border-t border-slate-200/60 dark:border-white/10">
-                                                            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block mb-1">
-                                                                Student Feedback Message:
-                                                            </span>
+                                                            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block mb-1">{tr("Student Feedback Message:")}</span>
                                                             <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 text-xs text-slate-700 dark:text-slate-200 italic leading-relaxed">
                                                                 "{action.feedback}"
                                                             </div>
@@ -397,8 +372,7 @@ export default function AgentActionsIndex({
 
                                                 {/* Action Bar */}
                                                 <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-white/10">
-                                                    <span className="text-[11px] text-slate-400 font-mono">
-                                                        Proposed on {new Date(action.created_at).toLocaleString()}
+                                                    <span className="text-[11px] text-slate-400 font-mono">{tr("Proposed on")}{" "}{new Date(action.created_at).toLocaleString(dateLocale())}
                                                     </span>
 
                                                     <div className="flex items-center gap-2">
@@ -408,14 +382,14 @@ export default function AgentActionsIndex({
                                                             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-bold transition-all"
                                                         >
                                                             <X className="w-3.5 h-3.5" />
-                                                            <span>Reject</span>
+                                                            <span>{tr("Reject")}</span>
                                                         </button>
                                                         <button
                                                             type="button"
                                                             onClick={() => openEditModal(action)}
                                                             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold transition-all"
                                                         >
-                                                            <span>Edit Grade</span>
+                                                            <span>{tr("Edit Grade")}</span>
                                                         </button>
                                                         <button
                                                             type="button"
@@ -423,7 +397,7 @@ export default function AgentActionsIndex({
                                                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-md shadow-emerald-600/25 hover:scale-105 active:scale-95 transition-all"
                                                         >
                                                             <Check className="w-4 h-4" />
-                                                            <span>Approve & Release Grade</span>
+                                                            <span>{tr("Approve & Release Grade")}</span>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -439,29 +413,24 @@ export default function AgentActionsIndex({
                     {selectedTab === 'history' && (
                         <div className="liquid-glass rounded-3xl border border-white/60 dark:border-white/10 overflow-hidden shadow-glass">
                             <div className="p-6 border-b border-slate-100 dark:border-white/10 flex items-center justify-between">
-                                <h3 className="text-base font-bold text-slate-900 dark:text-white font-display">
-                                    Agent Action Audit Trail ({recentHistory.length})
+                                <h3 className="text-base font-bold text-slate-900 dark:text-white font-display">{tr("Agent Action Audit Trail (")}{recentHistory.length})
                                 </h3>
-                                <span className="text-xs text-slate-400">
-                                    Full history of approved and declined automated proposals
-                                </span>
+                                <span className="text-xs text-slate-400">{tr("Full history of approved and declined automated proposals")}</span>
                             </div>
 
                             {recentHistory.length === 0 ? (
-                                <div className="p-12 text-center text-slate-400 text-sm">
-                                    No historical agent actions recorded yet.
-                                </div>
+                                <div className="p-12 text-center text-slate-400 text-sm">{tr("No historical agent actions recorded yet.")}</div>
                             ) : (
                                 <div className="overflow-x-auto">
-                                    <table className="w-full text-left text-xs text-slate-600 dark:text-slate-300">
+                                    <table className="w-full text-start text-xs text-slate-600 dark:text-slate-300">
                                         <thead className="bg-slate-50 dark:bg-slate-800/60 uppercase tracking-wider text-[11px] font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-white/10">
                                             <tr>
-                                                <th className="px-6 py-3.5">Action ID</th>
-                                                <th className="px-6 py-3.5">Type & Target</th>
-                                                <th className="px-6 py-3.5">Agent Details</th>
-                                                <th className="px-6 py-3.5">Outcome</th>
-                                                <th className="px-6 py-3.5">Reviewed By</th>
-                                                <th className="px-6 py-3.5 text-right">Date</th>
+                                                <th className="px-6 py-3.5">{tr("Action ID")}</th>
+                                                <th className="px-6 py-3.5">{tr("Type & Target")}</th>
+                                                <th className="px-6 py-3.5">{tr("Agent Details")}</th>
+                                                <th className="px-6 py-3.5">{tr("Outcome")}</th>
+                                                <th className="px-6 py-3.5">{tr("Reviewed By")}</th>
+                                                <th className="px-6 py-3.5 text-end">{tr("Date")}</th>
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-slate-100 dark:divide-white/10 font-mono">
@@ -475,31 +444,26 @@ export default function AgentActionsIndex({
                                                             {h.action_type}
                                                         </div>
                                                         {h.grade !== null && (
-                                                            <div className="text-[11px] text-slate-400 font-mono">
-                                                                Grade: {h.grade} pts • AI Prob: {h.ai_generated_probability ?? 'N/A'}%
+                                                            <div className="text-[11px] text-slate-400 font-mono">{tr("Grade:")}{" "}{h.grade}{" "}{tr("pts • AI Prob:")}{" "}{h.ai_generated_probability ?? 'N/A'}%
                                                             </div>
                                                         )}
                                                     </td>
                                                     <td className="px-6 py-4 font-sans">
                                                         <div className="font-medium text-slate-700 dark:text-slate-300">
-                                                            {h.agent?.name || 'Agent'}
+                                                            {h.agent?.name || tr("Agent")}
                                                         </div>
                                                         <div className="text-[11px] text-slate-400">{h.agent?.email}</div>
                                                     </td>
                                                     <td className="px-6 py-4">
                                                         {h.status === 'approved' ? (
-                                                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                                                                Approved & Applied
-                                                            </span>
+                                                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">{tr("Approved & Applied")}</span>
                                                         ) : (
-                                                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
-                                                                Rejected
-                                                            </span>
+                                                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">{tr("Rejected")}</span>
                                                         )}
                                                     </td>
                                                     <td className="px-6 py-4 font-sans">
                                                         <div className="font-medium text-slate-700 dark:text-slate-200">
-                                                            {h.reviewer?.name || 'Professor'}
+                                                            {h.reviewer?.name || tr("Professor")}
                                                         </div>
                                                         {h.rejection_reason && (
                                                             <p className="text-[11px] text-rose-500 italic mt-0.5">
@@ -507,8 +471,8 @@ export default function AgentActionsIndex({
                                                             </p>
                                                         )}
                                                     </td>
-                                                    <td className="px-6 py-4 text-right text-[11px] text-slate-400">
-                                                        {new Date(h.reviewed_at || h.created_at).toLocaleString()}
+                                                    <td className="px-6 py-4 text-end text-[11px] text-slate-400">
+                                                        {new Date(h.reviewed_at || h.created_at).toLocaleString(dateLocale())}
                                                     </td>
                                                 </tr>
                                             ))}
@@ -523,39 +487,27 @@ export default function AgentActionsIndex({
                     {selectedTab === 'api_guide' && (
                         <div className="liquid-glass rounded-3xl border border-white/60 dark:border-white/10 p-6 sm:p-8 space-y-6 shadow-glass">
                             <div>
-                                <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display">
-                                    OpenClaw & Telegram Integration Architecture
-                                </h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                                    How your external OpenClaw agent connects with username & password, handles OCR/AI detection, and requests permission.
-                                </p>
+                                <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display">{tr("OpenClaw & Telegram Integration Architecture")}</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{tr("How your external OpenClaw agent connects with username & password, handles OCR/AI detection, and requests permission.")}</p>
                             </div>
 
                             {/* Workflow Diagram */}
                             <div className="p-5 rounded-2xl bg-slate-900 text-white font-mono text-xs space-y-3 border border-white/10">
-                                <div className="text-cyan-400 font-bold">1. Authentication (Username & Password)</div>
-                                <p className="text-slate-400">
-                                    POST /api/agent/login with email & password. OpenClaw receives a Bearer Token.
+                                <div className="text-cyan-400 font-bold">{tr("1. Authentication (Username & Password)")}</div>
+                                <p className="text-slate-400">{tr("POST /api/agent/login with email & password. OpenClaw receives a Bearer Token.")}</p>
+                                <div className="text-cyan-400 font-bold pt-2">{tr("2. Fetching Work to Grade")}</div>
+                                <p className="text-slate-400">{tr("GET /api/agent/submissions/pending. OpenClaw receives student handwriting photos, PDFs, and assignment rubrics.")}</p>
+                                <div className="text-cyan-400 font-bold pt-2">{tr("3. OCR & AI-Detection Grading Proposal")}</div>
+                                <p className="text-slate-400">{tr("POST /api/agent/submissions/")}{'{id}'}{tr("/propose-grade with")}{" "}<code className="text-amber-300">{tr("grade")}</code>, <code className="text-amber-300">{tr("feedback")}</code>, <code className="text-amber-300">{tr("ocr_text")}</code>{tr(", and")}{" "}<code className="text-amber-300">{tr("ai_probability")}</code>.
                                 </p>
-                                <div className="text-cyan-400 font-bold pt-2">2. Fetching Work to Grade</div>
-                                <p className="text-slate-400">
-                                    GET /api/agent/submissions/pending. OpenClaw receives student handwriting photos, PDFs, and assignment rubrics.
-                                </p>
-                                <div className="text-cyan-400 font-bold pt-2">3. OCR & AI-Detection Grading Proposal</div>
-                                <p className="text-slate-400">
-                                    POST /api/agent/submissions/{'{id}'}/propose-grade with <code className="text-amber-300">grade</code>, <code className="text-amber-300">feedback</code>, <code className="text-amber-300">ocr_text</code>, and <code className="text-amber-300">ai_probability</code>.
-                                </p>
-                                <div className="text-cyan-400 font-bold pt-2">4. Human-In-The-Loop Approval (Required)</div>
-                                <p className="text-slate-400">
-                                    The action is placed in <code className="text-emerald-300">pending_approval</code>. You can approve it with 1-click in this web portal or via your Telegram bot calling <code className="text-emerald-300">POST /api/agent/actions/{'{id}'}/approve</code>.
+                                <div className="text-cyan-400 font-bold pt-2">{tr("4. Human-In-The-Loop Approval (Required)")}</div>
+                                <p className="text-slate-400">{tr("The action is placed in")}{" "}<code className="text-emerald-300">{tr("pending_approval")}</code>{tr(". You can approve it with 1-click in this web portal or via your Telegram bot calling")}{" "}<code className="text-emerald-300">{tr("POST /api/agent/actions/")}{'{id}'}{tr("/approve")}</code>.
                                 </p>
                             </div>
 
                             {/* Quick Curl Example */}
                             <div>
-                                <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 block mb-2">
-                                    Example OpenClaw Proposal Request (cURL)
-                                </span>
+                                <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 block mb-2">{tr("Example OpenClaw Proposal Request (cURL)")}</span>
                                 <pre className="p-4 rounded-2xl bg-slate-950 text-cyan-300 font-mono text-xs overflow-x-auto border border-white/10 leading-relaxed">
 {`curl -X POST https://your-domain/api/agent/submissions/42/propose-grade \\
   -H "Authorization: Bearer YOUR_OPENCLAW_TOKEN" \\
@@ -585,25 +537,19 @@ export default function AgentActionsIndex({
                                 <XCircle className="w-5 h-5" />
                             </div>
                             <div>
-                                <h3 className="text-base font-bold text-slate-900 dark:text-white font-display">
-                                    Reject Agent Proposal
-                                </h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">
-                                    Provide feedback so OpenClaw or your agent logs why it was declined.
-                                </p>
+                                <h3 className="text-base font-bold text-slate-900 dark:text-white font-display">{tr("Reject Agent Proposal")}</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">{tr("Provide feedback so OpenClaw or your agent logs why it was declined.")}</p>
                             </div>
                         </div>
 
                         <form onSubmit={handleRejectSubmit} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase text-slate-700 dark:text-slate-300 mb-1.5">
-                                    Rejection Reason (Optional)
-                                </label>
+                                <label className="block text-xs font-bold uppercase text-slate-700 dark:text-slate-300 mb-1.5">{tr("Rejection Reason (Optional)")}</label>
                                 <textarea
                                     rows={3}
                                     value={rejectReason}
                                     onChange={(e) => setRejectReason(e.target.value)}
-                                    placeholder="e.g. Handwriting OCR missed page 2, or score was too lenient for question 3..."
+                                    placeholder={tr("e.g. Handwriting OCR missed page 2, or score was too lenient for question 3...")}
                                     className="w-full px-3.5 py-2.5 text-xs rounded-2xl bg-white/70 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-rose-500/20"
                                 />
                             </div>
@@ -613,15 +559,11 @@ export default function AgentActionsIndex({
                                     type="button"
                                     onClick={() => setRejectingAction(null)}
                                     className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     className="px-5 py-2 text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white rounded-xl shadow-md transition-all"
-                                >
-                                    Confirm Rejection
-                                </button>
+                                >{tr("Confirm Rejection")}</button>
                             </div>
                         </form>
                     </div>
@@ -637,19 +579,14 @@ export default function AgentActionsIndex({
                                 <Award className="w-5 h-5" />
                             </div>
                             <div>
-                                <h3 className="text-base font-bold text-slate-900 dark:text-white font-display">
-                                    Adjust Score & Approve
-                                </h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">
-                                    Modify the agent's proposed grade or feedback before publishing.
-                                </p>
+                                <h3 className="text-base font-bold text-slate-900 dark:text-white font-display">{tr("Adjust Score & Approve")}</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">{tr("Modify the agent's proposed grade or feedback before publishing.")}</p>
                             </div>
                         </div>
 
                         <form onSubmit={handleEditAndApprove} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase text-slate-700 dark:text-slate-300 mb-1.5">
-                                    Adjusted Grade (0 - {editingAction.target_details?.max_grade || 100}) *
+                                <label className="block text-xs font-bold uppercase text-slate-700 dark:text-slate-300 mb-1.5">{tr("Adjusted Grade (0 -")}{" "}{editingAction.target_details?.max_grade || 100}) *
                                 </label>
                                 <input
                                     type="number"
@@ -663,9 +600,7 @@ export default function AgentActionsIndex({
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase text-slate-700 dark:text-slate-300 mb-1.5">
-                                    Feedback to Student
-                                </label>
+                                <label className="block text-xs font-bold uppercase text-slate-700 dark:text-slate-300 mb-1.5">{tr("Feedback to Student")}</label>
                                 <textarea
                                     rows={4}
                                     value={editData.feedback}
@@ -679,16 +614,12 @@ export default function AgentActionsIndex({
                                     type="button"
                                     onClick={() => setEditingAction(null)}
                                     className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={editProcessing}
                                     className="px-5 py-2 text-xs font-bold bg-brand hover:bg-brand-dark text-white rounded-xl shadow-md shadow-brand/25 transition-all"
-                                >
-                                    Approve with Adjusted Grade
-                                </button>
+                                >{tr("Approve with Adjusted Grade")}</button>
                             </div>
                         </form>
                     </div>

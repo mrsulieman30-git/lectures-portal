@@ -157,6 +157,19 @@ html.uob.dark .text-slate-500:not([class*='dark:text-']) { color: #a6a6a6; }
     html.uob main [class*='max-w-7xl']:not([class*='px-4']) { padding-inline: 12px; }
 }
 
+/* ── Arabic, right to left ── */
+html.uob[dir='rtl'] body, html.uob[dir='rtl'] :is(h1, h2, h3, h4, h5, h6, p, span, a, button, label, input, textarea, select, th, td, li, div.font-display) {
+    font-family: 'IBM Plex Sans Arabic', 'Segoe UI', 'Noto Sans Arabic', Tahoma, sans-serif;
+}
+html.uob[dir='rtl'] * { letter-spacing: 0 !important; }
+/* text typed by people keeps its own direction */
+html.uob[dir='rtl'] main :is(p, textarea, input, h1, h2, h3, h4) { unicode-bidi: plaintext; }
+html.uob[dir='rtl'] :is(input[type='email'], input[type='url'], input[type='password'], pre, code, .font-mono) { direction: ltr; text-align: right; }
+html.uob[dir='rtl'] [class*='space-x-'] > * { --tw-space-x-reverse: 1; }
+html.uob[dir='rtl'] :is(.lucide-arrow-left, .lucide-arrow-right, .lucide-chevron-left, .lucide-chevron-right, .lucide-log-out, .lucide-send, .lucide-arrow-up-right) { transform: scaleX(-1); }
+html.uob[dir='rtl'] .u-enter { animation-name: u-push-rtl; }
+@keyframes u-push-rtl { from { opacity: 0; transform: translateX(-28px); } }
+
 /* ── Building blocks for the new screens ── */
 .u-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .u-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; border: 1px solid transparent; transition: transform 0.25s var(--ios, ease), background-color 0.2s; }

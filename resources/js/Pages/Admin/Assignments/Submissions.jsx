@@ -1,3 +1,4 @@
+import { tr, dateLocale } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import SubmissionFiles from '@/Components/SubmissionFiles';
 import { Head, Link, useForm, router, usePage } from '@inertiajs/react';
@@ -245,21 +246,20 @@ export default function SubmissionsIndex({
                         <Link
                             href={route('admin.subjects.show', assignment.subject_id)}
                             className="p-2.5 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 transition-colors shadow-sm"
-                            title="Back to Subject"
+                            title={tr("Back to Subject")}
                         >
                             <ArrowLeft className="w-4 h-4" />
                         </Link>
                         <div>
                             <div className="flex items-center gap-2">
                                 <span className="text-xs font-bold uppercase text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/20 px-2.5 py-0.5 rounded-lg border border-indigo-200 dark:border-indigo-500/30 font-mono">
-                                    {assignment.subject?.code || 'COURSE'}
+                                    {assignment.subject?.code || tr("COURSE")}
                                 </span>
                                 <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white font-display">
                                     {assignment.title}
                                 </h2>
                             </div>
-                            <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                                Submissions & Grading • Max Score: <span className="font-bold text-slate-700 dark:text-slate-300">{assignment.max_grade} pts</span> • Due: {new Date(assignment.deadline).toLocaleString()}
+                            <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">{tr("Submissions & Grading • Max Score:")}{" "}<span className="font-bold text-slate-700 dark:text-slate-300">{assignment.max_grade}{" "}{tr("pts")}</span>{" "}{tr("• Due:")}{" "}{new Date(assignment.deadline).toLocaleString(dateLocale())}
                             </p>
                         </div>
                     </div>
@@ -271,7 +271,7 @@ export default function SubmissionsIndex({
                             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-white/10 shadow-xs transition-all hover:scale-105 active:scale-95"
                         >
                             <Edit3 className="w-3.5 h-3.5 text-brand" />
-                            <span>Edit Assignment & Deadline</span>
+                            <span>{tr("Edit Assignment & Deadline")}</span>
                         </button>
 
                         {assignment.attachment_path && (
@@ -282,7 +282,7 @@ export default function SubmissionsIndex({
                                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-white/10 transition-colors"
                             >
                                 <Paperclip className="w-3.5 h-3.5 text-brand" />
-                                <span>Assignment Brief</span>
+                                <span>{tr("Assignment Brief")}</span>
                             </a>
                         )}
 
@@ -291,13 +291,13 @@ export default function SubmissionsIndex({
                             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-400 border border-amber-500/30 text-xs font-bold transition-all"
                         >
                             <Bot className="w-4 h-4" />
-                            <span>OpenClaw Approval Hub</span>
+                            <span>{tr("OpenClaw Approval Hub")}</span>
                         </Link>}
                     </div>
                 </div>
             }
         >
-            <Head title={`Submissions - ${assignment.title}`} />
+            <Head title={tr("Submissions - {0}", assignment.title)} />
 
             <div className="py-8">
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8 space-y-6">
@@ -307,15 +307,13 @@ export default function SubmissionsIndex({
                         <button
                             type="button"
                             onClick={() => setShowAssignmentDetails(!showAssignmentDetails)}
-                            className="w-full p-4 sm:px-6 flex items-center justify-between text-left hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors"
+                            className="w-full p-4 sm:px-6 flex items-center justify-between text-start hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors"
                         >
                             <div className="flex items-center gap-2.5">
                                 <FileText className="w-4 h-4 text-brand" />
-                                <span className="font-bold text-slate-900 dark:text-white text-sm">
-                                    Assignment Prompt & Grading Criteria
-                                </span>
+                                <span className="font-bold text-slate-900 dark:text-white text-sm">{tr("Assignment Prompt & Grading Criteria")}</span>
                                 <span className="text-xs text-slate-400">
-                                    ({showAssignmentDetails ? 'Click to collapse' : 'Click to read assignment details'})
+                                    ({showAssignmentDetails ? tr("Click to collapse") : tr("Click to read assignment details")})
                                 </span>
                             </div>
                             {showAssignmentDetails ? (
@@ -328,9 +326,7 @@ export default function SubmissionsIndex({
                         {showAssignmentDetails && (
                             <div className="px-6 pb-6 pt-2 border-t border-slate-100 dark:border-white/10 space-y-4 animate-in fade-in duration-150">
                                 <div>
-                                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                                        Assignment Instructions
-                                    </h4>
+                                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{tr("Assignment Instructions")}</h4>
                                     <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-white/5">
                                         <RichTextRenderer content={assignment.description} />
                                     </div>
@@ -338,9 +334,7 @@ export default function SubmissionsIndex({
 
                                 {assignment.rubric && (
                                     <div>
-                                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                                            Rubric & Scoring Breakdown
-                                        </h4>
+                                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{tr("Rubric & Scoring Breakdown")}</h4>
                                         <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-white/5 text-xs text-slate-700 dark:text-slate-300 font-mono whitespace-pre-wrap">
                                             {assignment.rubric}
                                         </div>
@@ -365,8 +359,7 @@ export default function SubmissionsIndex({
                                             ? 'bg-brand text-white shadow-md shadow-brand/20'
                                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
                                     }`}
-                                >
-                                    Student Submissions ({allSubmissions.length})
+                                >{tr("Student Submissions (")}{allSubmissions.length})
                                 </button>
                                 <button
                                     type="button"
@@ -378,7 +371,7 @@ export default function SubmissionsIndex({
                                     }`}
                                 >
                                     <UserX className="w-3.5 h-3.5" />
-                                    <span>Not Submitted ({missingStudents.length})</span>
+                                    <span>{tr("Not Submitted (")}{missingStudents.length})</span>
                                 </button>
                             </div>
 
@@ -386,13 +379,13 @@ export default function SubmissionsIndex({
                             {activeTab === 'submissions' && (
                                 <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                                     <div className="relative">
-                                        <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                                        <Search className="w-3.5 h-3.5 text-slate-400 absolute start-3 top-1/2 -translate-y-1/2" />
                                         <input
                                             type="text"
-                                            placeholder="Search student..."
+                                            placeholder={tr("Search student...")}
                                             value={searchQuery}
                                             onChange={(e) => setSearchQuery(e.target.value)}
-                                            className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 outline-none w-44 sm:w-56"
+                                            className="ps-8 pe-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 outline-none w-44 sm:w-56"
                                         />
                                     </div>
 
@@ -405,8 +398,7 @@ export default function SubmissionsIndex({
                                                     ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
                                                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                                             }`}
-                                        >
-                                            All ({allSubmissions.length})
+                                        >{tr("All (")}{allSubmissions.length})
                                         </button>
                                         <button
                                             type="button"
@@ -416,8 +408,7 @@ export default function SubmissionsIndex({
                                                     ? 'bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-400 shadow-xs'
                                                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                                             }`}
-                                        >
-                                            Pending ({pendingCount})
+                                        >{tr("Pending (")}{pendingCount})
                                         </button>
                                         <button
                                             type="button"
@@ -427,8 +418,7 @@ export default function SubmissionsIndex({
                                                     ? 'bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-400 shadow-xs'
                                                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                                             }`}
-                                        >
-                                            Graded ({gradedCount})
+                                        >{tr("Graded (")}{gradedCount})
                                         </button>
                                     </div>
                                 </div>
@@ -443,28 +433,22 @@ export default function SubmissionsIndex({
                                         <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-brand flex items-center justify-center mx-auto">
                                             <FileText className="w-6 h-6" />
                                         </div>
-                                        <h4 className="text-base font-bold text-slate-800 dark:text-white font-display">
-                                            No student submissions yet
-                                        </h4>
-                                        <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                                            As soon as students submit their work via file upload or written answer, their submissions will appear here ready for your review and grading.
-                                        </p>
+                                        <h4 className="text-base font-bold text-slate-800 dark:text-white font-display">{tr("No student submissions yet")}</h4>
+                                        <p className="text-xs text-slate-400 max-w-sm mx-auto">{tr("As soon as students submit their work via file upload or written answer, their submissions will appear here ready for your review and grading.")}</p>
                                     </div>
                                 ) : filteredSubmissions.length === 0 ? (
-                                    <div className="p-12 text-center text-slate-400 text-xs">
-                                        No submissions match your active filter.
-                                    </div>
+                                    <div className="p-12 text-center text-slate-400 text-xs">{tr("No submissions match your active filter.")}</div>
                                 ) : (
                                     <div className="overflow-x-auto">
-                                        <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
+                                        <table className="w-full text-start text-sm text-slate-600 dark:text-slate-300">
                                             <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-white/10">
                                                 <tr>
-                                                    <th className="px-6 py-3.5">Student</th>
-                                                    <th className="px-6 py-3.5">Uploaded Work & Notes</th>
-                                                    <th className="px-6 py-3.5">AI Check & OCR</th>
-                                                    <th className="px-6 py-3.5">Turned In</th>
-                                                    <th className="px-6 py-3.5">Score Status</th>
-                                                    <th className="px-6 py-3.5 text-right">Action</th>
+                                                    <th className="px-6 py-3.5">{tr("Student")}</th>
+                                                    <th className="px-6 py-3.5">{tr("Uploaded Work & Notes")}</th>
+                                                    <th className="px-6 py-3.5">{tr("AI Check & OCR")}</th>
+                                                    <th className="px-6 py-3.5">{tr("Turned In")}</th>
+                                                    <th className="px-6 py-3.5">{tr("Score Status")}</th>
+                                                    <th className="px-6 py-3.5 text-end">{tr("Action")}</th>
                                                 </tr>
                                             </thead>
                                             <tbody className="divide-y divide-slate-100 dark:divide-white/10">
@@ -478,7 +462,7 @@ export default function SubmissionsIndex({
                                                             {/* Student Info */}
                                                             <td className="px-6 py-4">
                                                                 <div className="font-semibold text-slate-900 dark:text-white">
-                                                                    {sub.user?.name || 'Student'}
+                                                                    {sub.user?.name || tr("Student")}
                                                                 </div>
                                                                 <div className="text-xs font-mono text-slate-400">
                                                                     {sub.user?.student_id_no || sub.user?.email}
@@ -507,11 +491,11 @@ export default function SubmissionsIndex({
                                                                                 type="button"
                                                                                 onClick={() => setPreviewFile(sub)}
                                                                                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/40 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold border border-indigo-200 dark:border-indigo-800 transition-colors"
-                                                                                title="Preview uploaded work"
+                                                                                title={tr("Preview uploaded work")}
                                                                             >
                                                                                 <Eye className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                                                                                 <span className="truncate max-w-[140px]">
-                                                                                    {sub.file_name || 'View File'}
+                                                                                    {sub.file_name || tr("View File")}
                                                                                 </span>
                                                                             </button>
 
@@ -521,7 +505,7 @@ export default function SubmissionsIndex({
                                                                                 target="_blank"
                                                                                 rel="noreferrer"
                                                                                 className="p-1 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                                                                                title="Download File"
+                                                                                title={tr("Download File")}
                                                                             >
                                                                                 <Download className="w-3.5 h-3.5" />
                                                                             </a>
@@ -536,14 +520,12 @@ export default function SubmissionsIndex({
                                                                             <p className="text-xs text-slate-700 dark:text-slate-300 line-clamp-2 leading-relaxed italic">
                                                                                 "{sub.text_content}"
                                                                             </p>
-                                                                            <span className="text-[10px] text-brand font-semibold group-hover:underline block mt-0.5">
-                                                                                Read full submission &rarr;
-                                                                            </span>
+                                                                            <span className="text-[10px] text-brand font-semibold group-hover:underline block mt-0.5">{tr("Read full submission →")}</span>
                                                                         </div>
                                                                     )}
 
                                                                     {!sub.file_path && !sub.text_content && (
-                                                                        <span className="text-xs text-slate-400 italic">No file or note attached</span>
+                                                                        <span className="text-xs text-slate-400 italic">{tr("No file or note attached")}</span>
                                                                     )}
                                                                 </div>
                                                             </td>
@@ -560,10 +542,10 @@ export default function SubmissionsIndex({
                                                                                 : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
                                                                         }`}>
                                                                             <ShieldAlert className="w-3 h-3" />
-                                                                            {aiProb}% AI ({sub.ai_verdict || pendingAct?.ai_detection_verdict || (aiProb >= 60 ? 'Likely AI' : 'Human')})
+                                                                            {aiProb}{tr("% AI (")}{sub.ai_verdict || pendingAct?.ai_detection_verdict || (aiProb >= 60 ? tr("Likely AI") : tr("Human"))})
                                                                         </span>
                                                                     ) : (
-                                                                        <span className="text-[11px] text-slate-400 font-mono">No AI scan</span>
+                                                                        <span className="text-[11px] text-slate-400 font-mono">{tr("No AI scan")}</span>
                                                                     )}
 
                                                                     {ocrText && (
@@ -574,7 +556,7 @@ export default function SubmissionsIndex({
                                                                                 className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
                                                                             >
                                                                                 <ScanLine className="w-3 h-3" />
-                                                                                <span>Handwriting OCR</span>
+                                                                                <span>{tr("Handwriting OCR")}</span>
                                                                             </button>
 
                                                                             {expandedOcr[sub.id] && (
@@ -589,11 +571,9 @@ export default function SubmissionsIndex({
 
                                                             {/* Turned In */}
                                                             <td className="px-6 py-4 text-xs text-slate-500 dark:text-slate-400">
-                                                                <div>{new Date(sub.submitted_at || sub.created_at).toLocaleString()}</div>
+                                                                <div>{new Date(sub.submitted_at || sub.created_at).toLocaleString(dateLocale())}</div>
                                                                 {sub.is_late && (
-                                                                    <span className="inline-block mt-0.5 text-[10px] font-bold px-1.5 py-0.2 rounded bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 uppercase">
-                                                                        Late Submission
-                                                                    </span>
+                                                                    <span className="inline-block mt-0.5 text-[10px] font-bold px-1.5 py-0.2 rounded bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 uppercase">{tr("Late Submission")}</span>
                                                                 )}
                                                             </td>
 
@@ -614,31 +594,28 @@ export default function SubmissionsIndex({
                                                                 ) : pendingAct ? (
                                                                     <div className="space-y-1">
                                                                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 animate-pulse">
-                                                                            <Bot className="w-3 h-3" />
-                                                                            Agent: {pendingAct.grade}/{assignment.max_grade}
+                                                                            <Bot className="w-3 h-3" />{tr("Agent:")}{" "}{pendingAct.grade}/{assignment.max_grade}
                                                                         </span>
-                                                                        <p className="text-[10px] text-slate-400">Pending Review</p>
+                                                                        <p className="text-[10px] text-slate-400">{tr("Pending Review")}</p>
                                                                     </div>
                                                                 ) : (
                                                                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10">
-                                                                        <Clock className="w-3 h-3 text-slate-400" />
-                                                                        Pending Review
-                                                                    </span>
+                                                                        <Clock className="w-3 h-3 text-slate-400" />{tr("Pending Review")}</span>
                                                                 )}
                                                             </td>
 
                                                             {/* Action Buttons */}
-                                                            <td className="px-6 py-4 text-right">
+                                                            <td className="px-6 py-4 text-end">
                                                                 <div className="flex items-center justify-end gap-2">
                                                                     {pendingAct && sub.status !== 'graded' && (
                                                                         <button
                                                                             type="button"
                                                                             onClick={() => handleQuickAcceptAgent(sub)}
                                                                             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xs transition-all active:scale-95"
-                                                                            title="Accept OpenClaw recommended grade and feedback"
+                                                                            title={tr("Accept OpenClaw recommended grade and feedback")}
                                                                         >
                                                                             <Check className="w-3.5 h-3.5" />
-                                                                            <span>Accept {pendingAct.grade}pts</span>
+                                                                            <span>{tr("Accept")}{" "}{pendingAct.grade}{tr("pts")}</span>
                                                                         </button>
                                                                     )}
                                                                     <button
@@ -646,7 +623,7 @@ export default function SubmissionsIndex({
                                                                         onClick={() => openGrading(sub)}
                                                                         className="px-3.5 py-1.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold shadow-sm shadow-brand/25 transition-all hover:scale-105 active:scale-95"
                                                                     >
-                                                                        {sub.status === 'graded' ? 'Edit Score' : 'Review & Grade'}
+                                                                        {sub.status === 'graded' ? tr("Edit Score") : tr("Review & Grade")}
                                                                     </button>
                                                                 </div>
                                                             </td>
@@ -664,13 +641,11 @@ export default function SubmissionsIndex({
                         {activeTab === 'missing' && (
                             <div className="p-6">
                                 {missingStudents.length === 0 ? (
-                                    <div className="p-8 text-center text-slate-400 text-xs">
-                                        🎉 All active enrolled students have submitted their work!
-                                    </div>
+                                    <div className="p-8 text-center text-slate-400 text-xs">{tr("🎉 All active enrolled students have submitted their work!")}</div>
                                 ) : (
                                     <div className="space-y-4">
                                         <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-100 dark:border-white/10">
-                                            <span>The following {missingStudents.length} students have not turned in this assignment yet:</span>
+                                            <span>{tr("The following")}{" "}{missingStudents.length}{" "}{tr("students have not turned in this assignment yet:")}</span>
                                         </div>
                                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                                             {missingStudents.map((st) => (
@@ -686,9 +661,7 @@ export default function SubmissionsIndex({
                                                             {st.student_id_no || st.email}
                                                         </p>
                                                     </div>
-                                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                                                        Not Turned In
-                                                    </span>
+                                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">{tr("Not Turned In")}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -710,12 +683,8 @@ export default function SubmissionsIndex({
                         {/* Header */}
                         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/10">
                             <div>
-                                <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display">
-                                    Grade Student Submission
-                                </h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                    Student: <span className="font-bold text-slate-800 dark:text-slate-200">{gradingSubmission.user?.name}</span> ({gradingSubmission.user?.student_id_no || gradingSubmission.user?.email}) • Max: {assignment.max_grade} pts
-                                </p>
+                                <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display">{tr("Grade Student Submission")}</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{tr("Student:")}{" "}<span className="font-bold text-slate-800 dark:text-slate-200">{gradingSubmission.user?.name}</span> ({gradingSubmission.user?.student_id_no || gradingSubmission.user?.email}{tr(") • Max:")}{" "}{assignment.max_grade}{" "}{tr("pts")}</p>
                             </div>
                             <button
                                 type="button"
@@ -729,12 +698,9 @@ export default function SubmissionsIndex({
                         {/* Student Submission Display (File & Text) */}
                         <div className="space-y-3">
                             <div className="flex items-center justify-between">
-                                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                    Submitted Work
-                                </h4>
-                                <span className="text-[11px] text-slate-400">
-                                    Turned in: {new Date(gradingSubmission.submitted_at || gradingSubmission.created_at).toLocaleString()}
-                                    {gradingSubmission.is_late && <span className="text-rose-500 font-bold ml-1.5">(LATE)</span>}
+                                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{tr("Submitted Work")}</h4>
+                                <span className="text-[11px] text-slate-400">{tr("Turned in:")}{" "}{new Date(gradingSubmission.submitted_at || gradingSubmission.created_at).toLocaleString(dateLocale())}
+                                    {gradingSubmission.is_late && <span className="text-rose-500 font-bold ms-1.5">{tr("(LATE)")}</span>}
                                 </span>
                             </div>
 
@@ -750,11 +716,9 @@ export default function SubmissionsIndex({
                                             </div>
                                             <div className="truncate">
                                                 <span className="text-xs font-bold text-slate-900 dark:text-white block truncate">
-                                                    {gradingSubmission.file_name || 'Uploaded File'}
+                                                    {gradingSubmission.file_name || tr("Uploaded File")}
                                                 </span>
-                                                <span className="text-[10px] text-slate-400 font-mono">
-                                                    Stored on Portal Storage
-                                                </span>
+                                                <span className="text-[10px] text-slate-400 font-mono">{tr("Stored on Portal Storage")}</span>
                                             </div>
                                         </div>
 
@@ -765,7 +729,7 @@ export default function SubmissionsIndex({
                                                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-xs transition-colors"
                                             >
                                                 <Eye className="w-3.5 h-3.5" />
-                                                <span>Preview</span>
+                                                <span>{tr("Preview")}</span>
                                             </button>
                                             <a
                                                 href={getSubmissionFileUrl(gradingSubmission, true)}
@@ -775,7 +739,7 @@ export default function SubmissionsIndex({
                                                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200 dark:border-white/10 transition-colors"
                                             >
                                                 <Download className="w-3.5 h-3.5" />
-                                                <span>Download</span>
+                                                <span>{tr("Download")}</span>
                                             </a>
                                         </div>
                                     </div>
@@ -785,7 +749,7 @@ export default function SubmissionsIndex({
                                         <div className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-black/5 dark:bg-black/30 max-h-60 p-2 flex flex-col items-center justify-center">
                                             <img
                                                 src={getSubmissionFileUrl(gradingSubmission)}
-                                                alt="Submission Preview"
+                                                alt={tr("Submission Preview")}
                                                 className="max-h-56 max-w-full object-contain rounded-lg cursor-pointer hover:opacity-95 transition-opacity"
                                                 onClick={() => setPreviewFile(gradingSubmission)}
                                                 onError={(e) => {
@@ -796,9 +760,7 @@ export default function SubmissionsIndex({
                                                     }
                                                 }}
                                             />
-                                            <span className="text-[10px] text-slate-400 mt-1 cursor-pointer hover:underline" onClick={() => setPreviewFile(gradingSubmission)}>
-                                                Click to preview full size
-                                            </span>
+                                            <span className="text-[10px] text-slate-400 mt-1 cursor-pointer hover:underline" onClick={() => setPreviewFile(gradingSubmission)}>{tr("Click to preview full size")}</span>
                                         </div>
                                     )}
                                 </div>
@@ -808,7 +770,7 @@ export default function SubmissionsIndex({
                             {gradingSubmission.text_content && (
                                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-white/10 space-y-2">
                                     <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                        <span>{assignment.type === 'code' ? `Code (${gradingSubmission.code_language || assignment.code_language || 'source'}):` : 'Student Notes / Written Response:'}</span>
+                                        <span>{assignment.type === 'code' ? tr("Code ({0}):", gradingSubmission.code_language || assignment.code_language || 'source') : tr("Student Notes / Written Response:")}</span>
                                         <button
                                             type="button"
                                             onClick={() => copyStudentText(gradingSubmission.text_content)}
@@ -817,12 +779,12 @@ export default function SubmissionsIndex({
                                             {copiedText ? (
                                                 <>
                                                     <Check className="w-3 h-3 text-emerald-500" />
-                                                    <span className="text-emerald-500">Copied</span>
+                                                    <span className="text-emerald-500">{tr("Copied")}</span>
                                                 </>
                                             ) : (
                                                 <>
                                                     <Copy className="w-3 h-3" />
-                                                    <span>Copy Text</span>
+                                                    <span>{tr("Copy Text")}</span>
                                                 </>
                                             )}
                                         </button>
@@ -834,9 +796,7 @@ export default function SubmissionsIndex({
                             )}
 
                             {!gradingSubmission.file_path && !gradingSubmission.text_content && (
-                                <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 text-xs text-amber-700 dark:text-amber-300">
-                                    The student marked this assignment submitted without attaching a file or text content.
-                                </div>
+                                <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 text-xs text-amber-700 dark:text-amber-300">{tr("The student marked this assignment submitted without attaching a file or text content.")}</div>
                             )}
                         </div>
 
@@ -845,10 +805,8 @@ export default function SubmissionsIndex({
                             <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs space-y-2">
                                 <div className="flex items-center justify-between font-bold text-amber-700 dark:text-amber-400">
                                     <span className="flex items-center gap-1.5">
-                                        <Bot className="w-4 h-4" />
-                                        OpenClaw Recommendation:
-                                    </span>
-                                    <span className="font-mono text-sm">{gradingSubmission.pending_agent_action.grade} / {assignment.max_grade} pts</span>
+                                        <Bot className="w-4 h-4" />{tr("OpenClaw Recommendation:")}</span>
+                                    <span className="font-mono text-sm">{gradingSubmission.pending_agent_action.grade} / {assignment.max_grade}{" "}{tr("pts")}</span>
                                 </div>
                                 {gradingSubmission.pending_agent_action.reasoning && (
                                     <p className="text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
@@ -856,8 +814,7 @@ export default function SubmissionsIndex({
                                     </p>
                                 )}
                                 {gradingSubmission.pending_agent_action.ai_generated_probability !== null && (
-                                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                                        AI Probability: {gradingSubmission.pending_agent_action.ai_generated_probability}% ({gradingSubmission.pending_agent_action.ai_detection_verdict})
+                                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">{tr("AI Probability:")}{" "}{gradingSubmission.pending_agent_action.ai_generated_probability}% ({gradingSubmission.pending_agent_action.ai_detection_verdict})
                                     </div>
                                 )}
                             </div>
@@ -867,9 +824,7 @@ export default function SubmissionsIndex({
                         <form onSubmit={handleSaveGrade} className="space-y-4 pt-2 border-t border-slate-100 dark:border-white/10">
                             <div>
                                 <div className="flex items-center justify-between mb-1.5">
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                        Score (0 - {assignment.max_grade} pts) *
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">{tr("Score (0 -")}{" "}{assignment.max_grade}{" "}{tr("pts) *")}</label>
                                     {/* Quick Score Percentage buttons */}
                                     <div className="flex items-center gap-1">
                                         {[100, 90, 80, 70, 50].map((pct) => (
@@ -891,36 +846,30 @@ export default function SubmissionsIndex({
                                     max={assignment.max_grade}
                                     value={data.grade}
                                     onChange={(e) => setData('grade', e.target.value)}
-                                    placeholder={`Enter score out of ${assignment.max_grade}`}
+                                    placeholder={tr("Enter score out of {0}", assignment.max_grade)}
                                     className="w-full px-4 py-2.5 text-lg font-bold border border-slate-200 dark:border-white/10 rounded-2xl bg-white/70 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
                                 />
                             </div>
 
                             <div>
                                 <div className="flex items-center justify-between mb-1.5">
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                        Instructor Feedback & Remarks
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">{tr("Instructor Feedback & Remarks")}</label>
                                     <div className="flex items-center gap-1">
                                         <button
                                             type="button"
                                             onClick={() => applyFeedbackPreset('Excellent work! Clear analysis, proper structure, and thoroughly addressed all rubric points.')}
                                             className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
-                                        >
-                                            + Excellent
-                                        </button>
+                                        >{tr("+ Excellent")}</button>
                                         <button
                                             type="button"
                                             onClick={() => applyFeedbackPreset('Good effort. Please review the case study questions for greater diagnostic precision.')}
                                             className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800"
-                                        >
-                                            + Good Effort
-                                        </button>
+                                        >{tr("+ Good Effort")}</button>
                                     </div>
                                 </div>
                                 <textarea
                                     rows={3}
-                                    placeholder="Provide constructive feedback for the student..."
+                                    placeholder={tr("Provide constructive feedback for the student...")}
                                     value={data.feedback}
                                     onChange={(e) => setData('feedback', e.target.value)}
                                     className="w-full px-3.5 py-2.5 text-xs border border-slate-200 dark:border-white/10 rounded-2xl bg-white/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none leading-relaxed"
@@ -929,9 +878,7 @@ export default function SubmissionsIndex({
 
                             {data.ocr_text && (
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                        Handwriting OCR Text (Captured by OpenClaw)
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Handwriting OCR Text (Captured by OpenClaw)")}</label>
                                     <textarea
                                         rows={3}
                                         value={data.ocr_text}
@@ -946,15 +893,13 @@ export default function SubmissionsIndex({
                                     type="button"
                                     onClick={() => setGradingSubmission(null)}
                                     className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-xl transition-colors"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={processing}
                                     className="px-6 py-2.5 text-xs font-bold bg-brand hover:bg-brand-dark text-white rounded-xl shadow-md shadow-brand/25 hover:scale-105 active:scale-95 transition-all"
                                 >
-                                    {processing ? 'Publishing...' : 'Publish Grade & Notify Student'}
+                                    {processing ? tr("Publishing...") : tr("Publish Grade & Notify Student")}
                                 </button>
                             </div>
                         </form>
@@ -969,10 +914,9 @@ export default function SubmissionsIndex({
                         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/10 shrink-0">
                             <div>
                                 <h3 className="text-base font-bold text-slate-900 dark:text-white truncate max-w-md">
-                                    {previewFile.file_name || 'Submission Preview'}
+                                    {previewFile.file_name || tr("Submission Preview")}
                                 </h3>
-                                <p className="text-xs text-slate-400">
-                                    Student: {previewFile.user?.name}
+                                <p className="text-xs text-slate-400">{tr("Student:")}{" "}{previewFile.user?.name}
                                 </p>
                             </div>
                             <div className="flex items-center gap-2">
@@ -984,7 +928,7 @@ export default function SubmissionsIndex({
                                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-semibold"
                                 >
                                     <Download className="w-3.5 h-3.5" />
-                                    <span>Download Original</span>
+                                    <span>{tr("Download Original")}</span>
                                 </a>
                                 <button
                                     type="button"
@@ -1000,7 +944,7 @@ export default function SubmissionsIndex({
                             {isImageFile(previewFile.file_name || previewFile.file_path) ? (
                                 <img
                                     src={getSubmissionFileUrl(previewFile)}
-                                    alt={previewFile.file_name || "Submission"}
+                                    alt={previewFile.file_name || tr("Submission")}
                                     className="max-h-[75vh] w-auto max-w-full object-contain rounded-xl shadow-lg"
                                     onError={(e) => {
                                         if (previewFile.file_path && !e.target.dataset.triedFallback) {
@@ -1013,15 +957,13 @@ export default function SubmissionsIndex({
                             ) : isPdfFile(previewFile.file_name || previewFile.file_path) ? (
                                 <iframe
                                     src={`${getSubmissionFileUrl(previewFile)}#toolbar=1`}
-                                    title="PDF Preview"
+                                    title={tr("PDF Preview")}
                                     className="w-full h-[70vh] rounded-xl border border-slate-200 dark:border-white/10"
                                 />
                             ) : (
                                 <div className="text-center p-8 space-y-3">
                                     <FileText className="w-12 h-12 text-slate-400 mx-auto" />
-                                    <p className="text-xs text-slate-600 dark:text-slate-300">
-                                        This file type cannot be previewed directly in the browser.
-                                    </p>
+                                    <p className="text-xs text-slate-600 dark:text-slate-300">{tr("This file type cannot be previewed directly in the browser.")}</p>
                                     <a
                                         href={getSubmissionFileUrl(previewFile, true)}
                                         download={previewFile.file_name || 'submission'}
@@ -1030,7 +972,7 @@ export default function SubmissionsIndex({
                                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold shadow-md shadow-brand/25"
                                     >
                                         <Download className="w-4 h-4" />
-                                        <span>Download File to View</span>
+                                        <span>{tr("Download File to View")}</span>
                                     </a>
                                 </div>
                             )}
@@ -1044,12 +986,8 @@ export default function SubmissionsIndex({
                     <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-white/10 max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto space-y-4">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/10">
                             <div>
-                                <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display">
-                                    Edit Assignment & Adjust Deadline
-                                </h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                    Extend or change deadline, update styled instructions, and adjust grading criteria.
-                                </p>
+                                <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display">{tr("Edit Assignment & Adjust Deadline")}</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{tr("Extend or change deadline, update styled instructions, and adjust grading criteria.")}</p>
                             </div>
                             <button
                                 type="button"
@@ -1062,9 +1000,7 @@ export default function SubmissionsIndex({
 
                         <form onSubmit={handleUpdateAssignment} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Assignment Title *
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Assignment Title *")}</label>
                                 <input
                                     type="text"
                                     required
@@ -1077,10 +1013,10 @@ export default function SubmissionsIndex({
 
                             {/* Rich Styled Description Editor */}
                             <RichTextEditor
-                                label="Assignment Instructions & Guidelines (Rich Text & Formatting) *"
+                                label={tr("Assignment Instructions & Guidelines (Rich Text & Formatting) *")}
                                 value={editData.description}
                                 onChange={(val) => setEditData('description', val)}
-                                placeholder="Write clear assignment objectives, step-by-step requirements, submission format, and criteria..."
+                                placeholder={tr("Write clear assignment objectives, step-by-step requirements, submission format, and criteria...")}
                                 minRows={7}
                                 error={editErrors.description}
                             />
@@ -1089,15 +1025,13 @@ export default function SubmissionsIndex({
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="space-y-1.5">
                                     <div className="flex items-center justify-between">
-                                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                            Submission Deadline *
-                                        </label>
+                                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">{tr("Submission Deadline *")}</label>
                                         <div className="flex items-center gap-1">
                                             <button
                                                 type="button"
                                                 onClick={() => addDaysToDeadline(3)}
                                                 className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-600 dark:text-slate-300"
-                                                title="Extend deadline by 3 days"
+                                                title={tr("Extend deadline by 3 days")}
                                             >
                                                 +3d
                                             </button>
@@ -1105,7 +1039,7 @@ export default function SubmissionsIndex({
                                                 type="button"
                                                 onClick={() => addDaysToDeadline(7)}
                                                 className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-600 dark:text-slate-300"
-                                                title="Extend deadline by 1 week"
+                                                title={tr("Extend deadline by 1 week")}
                                             >
                                                 +1w
                                             </button>
@@ -1113,7 +1047,7 @@ export default function SubmissionsIndex({
                                                 type="button"
                                                 onClick={() => addDaysToDeadline(14)}
                                                 className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-600 dark:text-slate-300"
-                                                title="Extend deadline by 2 weeks"
+                                                title={tr("Extend deadline by 2 weeks")}
                                             >
                                                 +2w
                                             </button>
@@ -1130,9 +1064,7 @@ export default function SubmissionsIndex({
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                        Max Grade (Score Base) *
-                                    </label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">{tr("Max Grade (Score Base) *")}</label>
                                     <input
                                         type="number"
                                         required
@@ -1148,29 +1080,24 @@ export default function SubmissionsIndex({
 
                             {/* Optional Reference Document */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Replace Assignment Document (Optional PDF / Word)
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Replace Assignment Document (Optional PDF / Word)")}</label>
                                 {assignment.attachment_path && (
-                                    <p className="text-xs text-slate-400 mb-1 font-mono">
-                                        Current file attached: {assignment.attachment_path}
+                                    <p className="text-xs text-slate-400 mb-1 font-mono">{tr("Current file attached:")}{" "}{assignment.attachment_path}
                                     </p>
                                 )}
                                 <input
                                     type="file"
                                     onChange={(e) => setEditData('attachment', e.target.files[0] || null)}
-                                    className="w-full text-xs text-slate-600 dark:text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand/10 file:text-brand hover:file:bg-brand/20 cursor-pointer"
+                                    className="w-full text-xs text-slate-600 dark:text-slate-400 file:me-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand/10 file:text-brand hover:file:bg-brand/20 cursor-pointer"
                                 />
                             </div>
 
                             {/* Rubric Breakdown */}
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
-                                    Rubric & Scoring Breakdown (Optional)
-                                </label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">{tr("Rubric & Scoring Breakdown (Optional)")}</label>
                                 <textarea
                                     rows={2}
-                                    placeholder="e.g. Diagnostic Accuracy (40pts), Morphology Description (30pts), Citations (30pts)"
+                                    placeholder={tr("e.g. Diagnostic Accuracy (40pts), Morphology Description (30pts), Citations (30pts)")}
                                     value={editData.rubric}
                                     onChange={(e) => setEditData('rubric', e.target.value)}
                                     className="w-full px-3.5 py-2 text-xs font-mono border border-slate-200 dark:border-white/10 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none"
@@ -1186,7 +1113,7 @@ export default function SubmissionsIndex({
                                         onChange={(e) => setEditData('allow_late', e.target.checked)}
                                         className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
-                                    <span>Allow Late Submissions</span>
+                                    <span>{tr("Allow Late Submissions")}</span>
                                 </label>
 
                                 <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -1196,7 +1123,7 @@ export default function SubmissionsIndex({
                                         onChange={(e) => setEditData('allow_resubmit', e.target.checked)}
                                         className="rounded border-slate-300 text-brand focus:ring-brand"
                                     />
-                                    <span>Allow Resubmissions</span>
+                                    <span>{tr("Allow Resubmissions")}</span>
                                 </label>
                             </div>
 
@@ -1205,15 +1132,13 @@ export default function SubmissionsIndex({
                                     type="button"
                                     onClick={() => setShowEditModal(false)}
                                     className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-xl transition-colors"
-                                >
-                                    Cancel
-                                </button>
+                                >{tr("Cancel")}</button>
                                 <button
                                     type="submit"
                                     disabled={editProcessing}
                                     className="px-6 py-2.5 text-xs font-bold bg-brand hover:bg-brand-dark text-white rounded-xl shadow-md shadow-brand/25 hover:scale-105 active:scale-95 transition-all"
                                 >
-                                    {editProcessing ? 'Saving Changes...' : 'Save & Update Deadline'}
+                                    {editProcessing ? tr("Saving Changes...") : tr("Save & Update Deadline")}
                                 </button>
                             </div>
                         </form>

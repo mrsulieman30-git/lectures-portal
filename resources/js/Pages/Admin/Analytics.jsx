@@ -1,3 +1,4 @@
+import { tr, dateLocale } from '@/i18n/tr';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link } from '@inertiajs/react';
 import { 
@@ -44,22 +45,16 @@ export default function Analytics({
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <div className="flex items-center gap-2">
-                            <h2 className="text-2xl font-bold tracking-tight text-slate-900 font-display">
-                                Academic & Cabinet Analytics
-                            </h2>
+                            <h2 className="text-2xl font-bold tracking-tight text-slate-900 font-display">{tr("Academic & Cabinet Analytics")}</h2>
                             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                Live Metrics
-                            </span>
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />{tr("Live Metrics")}</span>
                         </div>
-                        <p className="text-sm text-slate-500 mt-1">
-                            Real-time intelligence on student downloads, engagement trends, and multi-campus distributions.
-                        </p>
+                        <p className="text-sm text-slate-500 mt-1">{tr("Real-time intelligence on student downloads, engagement trends, and multi-campus distributions.")}</p>
                     </div>
                 </div>
             }
         >
-            <Head title="Academic & Cabinet Analytics" />
+            <Head title={tr("Academic & Cabinet Analytics")} />
 
             <div className="py-8">
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8 space-y-8">
@@ -69,73 +64,73 @@ export default function Analytics({
                         {/* Total Downloads */}
                         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-shadow">
                             <div className="flex items-center justify-between mb-3">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Downloads</span>
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{tr("Total Downloads")}</span>
                                 <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                                     <DownloadCloud className="w-4 h-4" />
                                 </div>
                             </div>
                             <div className="text-2xl font-black text-slate-900 font-display">{stats.totalDownloads || 0}</div>
-                            <div className="text-[11px] text-slate-400 mt-1.5">Student file downloads</div>
+                            <div className="text-[11px] text-slate-400 mt-1.5">{tr("Student file downloads")}</div>
                         </div>
 
                         {/* Total Document Views */}
                         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-shadow">
                             <div className="flex items-center justify-between mb-3">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Document Views</span>
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{tr("Document Views")}</span>
                                 <div className="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center">
                                     <Eye className="w-4 h-4" />
                                 </div>
                             </div>
                             <div className="text-2xl font-black text-slate-900 font-display">{stats.totalViews || 0}</div>
-                            <div className="text-[11px] text-slate-400 mt-1.5">In-browser read sessions</div>
+                            <div className="text-[11px] text-slate-400 mt-1.5">{tr("In-browser read sessions")}</div>
                         </div>
 
                         {/* Cabinet Material */}
                         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-shadow">
                             <div className="flex items-center justify-between mb-3">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cabinet Material</span>
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{tr("Cabinet Material")}</span>
                                 <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                                     <FileText className="w-4 h-4" />
                                 </div>
                             </div>
                             <div className="text-2xl font-black text-slate-900 font-display">{stats.totalDocuments || 0}</div>
-                            <div className="text-[11px] text-slate-400 mt-1.5">Lectures & handbooks</div>
+                            <div className="text-[11px] text-slate-400 mt-1.5">{tr("Lectures & handbooks")}</div>
                         </div>
 
                         {/* Verified Students */}
                         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-shadow">
                             <div className="flex items-center justify-between mb-3">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Verified Students</span>
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{tr("Verified Students")}</span>
                                 <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                                     <Users className="w-4 h-4" />
                                 </div>
                             </div>
                             <div className="text-2xl font-black text-slate-900 font-display">{stats.approvedStudents || 0}</div>
-                            <div className="text-[11px] text-slate-400 mt-1.5">Active enrollments</div>
+                            <div className="text-[11px] text-slate-400 mt-1.5">{tr("Active enrollments")}</div>
                         </div>
 
                         {/* Partner Campuses */}
                         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-shadow">
                             <div className="flex items-center justify-between mb-3">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Universities</span>
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{tr("Universities")}</span>
                                 <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
                                     <Building2 className="w-4 h-4" />
                                 </div>
                             </div>
                             <div className="text-2xl font-black text-slate-900 font-display">{stats.totalUniversities || 0}</div>
-                            <div className="text-[11px] text-slate-400 mt-1.5">Partner institutions</div>
+                            <div className="text-[11px] text-slate-400 mt-1.5">{tr("Partner institutions")}</div>
                         </div>
 
                         {/* Active Subjects */}
                         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-shadow">
                             <div className="flex items-center justify-between mb-3">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Curricula</span>
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{tr("Curricula")}</span>
                                 <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
                                     <BookOpen className="w-4 h-4" />
                                 </div>
                             </div>
                             <div className="text-2xl font-black text-slate-900 font-display">{stats.totalSubjects || 0}</div>
-                            <div className="text-[11px] text-slate-400 mt-1.5">Academic subjects</div>
+                            <div className="text-[11px] text-slate-400 mt-1.5">{tr("Academic subjects")}</div>
                         </div>
                     </div>
 
@@ -149,13 +144,11 @@ export default function Analytics({
                                         <BarChart3 className="w-4 h-4" />
                                     </div>
                                     <div>
-                                        <h3 className="font-bold text-slate-900 text-base">7-Day Download Activity</h3>
-                                        <p className="text-xs text-slate-400">Daily academic document access volume</p>
+                                        <h3 className="font-bold text-slate-900 text-base">{tr("7-Day Download Activity")}</h3>
+                                        <p className="text-xs text-slate-400">{tr("Daily academic document access volume")}</p>
                                     </div>
                                 </div>
-                                <span className="text-xs font-mono text-blue-600 font-bold bg-blue-50 px-2 py-1 rounded-md">
-                                    Last 7 Days
-                                </span>
+                                <span className="text-xs font-mono text-blue-600 font-bold bg-blue-50 px-2 py-1 rounded-md">{tr("Last 7 Days")}</span>
                             </div>
 
                             <div className="h-48 flex items-end justify-between gap-3 pt-6 border-b border-slate-100">
@@ -187,13 +180,12 @@ export default function Analytics({
                                         <TrendingUp className="w-4 h-4" />
                                     </div>
                                     <div>
-                                        <h3 className="font-bold text-slate-900 text-base">Student Registration Growth</h3>
-                                        <p className="text-xs text-slate-400">Verified student population over past months</p>
+                                        <h3 className="font-bold text-slate-900 text-base">{tr("Student Registration Growth")}</h3>
+                                        <p className="text-xs text-slate-400">{tr("Verified student population over past months")}</p>
                                     </div>
                                 </div>
                                 <span className="text-xs font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-1 rounded-md">
-                                    {stats.approvedStudents || 0} Total
-                                </span>
+                                    {stats.approvedStudents || 0}{" "}{tr("Total")}</span>
                             </div>
 
                             <div className="space-y-3.5">
@@ -203,7 +195,7 @@ export default function Analytics({
                                         <div key={idx} className="space-y-1">
                                             <div className="flex justify-between items-center text-xs">
                                                 <span className="font-semibold text-slate-700">{point.month}</span>
-                                                <span className="font-mono font-bold text-slate-900">{point.students} students</span>
+                                                <span className="font-mono font-bold text-slate-900">{point.students}{" "}{tr("students")}</span>
                                             </div>
                                             <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                                                 <div 
@@ -229,16 +221,16 @@ export default function Analytics({
                                         <TrendingUp className="w-4 h-4" />
                                     </div>
                                     <div>
-                                        <h3 className="font-bold text-slate-900 text-base">Top Downloaded Materials</h3>
-                                        <p className="text-xs text-slate-400">Real-time student download leaderboards</p>
+                                        <h3 className="font-bold text-slate-900 text-base">{tr("Top Downloaded Materials")}</h3>
+                                        <p className="text-xs text-slate-400">{tr("Real-time student download leaderboards")}</p>
                                     </div>
                                 </div>
-                                <span className="text-xs text-slate-400">Ranked by count</span>
+                                <span className="text-xs text-slate-400">{tr("Ranked by count")}</span>
                             </div>
 
                             <div className="space-y-3">
                                 {topDocuments.length === 0 ? (
-                                    <p className="text-xs text-slate-400 text-center py-6">No downloads recorded yet.</p>
+                                    <p className="text-xs text-slate-400 text-center py-6">{tr("No downloads recorded yet.")}</p>
                                 ) : (
                                     topDocuments.map((doc, idx) => (
                                         <div key={doc.id} className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50/70 border border-slate-100 hover:bg-slate-100/70 transition-colors">
@@ -249,13 +241,13 @@ export default function Analytics({
                                                 <div className="min-w-0">
                                                     <div className="text-sm font-semibold text-slate-900 truncate">{doc.title}</div>
                                                     <div className="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
-                                                        <span>{doc.subject?.title || 'General'}</span>
+                                                        <span>{doc.subject?.title || tr("General")}</span>
                                                         <span>•</span>
-                                                        <span className="font-mono uppercase font-bold text-indigo-600">{doc.file_type}</span>
+                                                        <span className="font-mono uppercase font-bold text-indigo-600">{tr(doc.file_type)}</span>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div className="flex items-center gap-2 shrink-0 ml-4">
+                                            <div className="flex items-center gap-2 shrink-0 ms-4">
                                                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
                                                     <DownloadCloud className="w-3.5 h-3.5" />
                                                     {doc.download_count}
@@ -263,7 +255,7 @@ export default function Analytics({
                                                 <Link
                                                     href={route('documents.view', doc.id)}
                                                     className="p-1.5 rounded-lg bg-white hover:bg-slate-200/80 text-slate-600 border border-slate-200 transition-colors"
-                                                    title="View Document Online"
+                                                    title={tr("View Document Online")}
                                                 >
                                                     <Eye className="w-3.5 h-3.5" />
                                                 </Link>
@@ -282,16 +274,16 @@ export default function Analytics({
                                         <Building2 className="w-4 h-4" />
                                     </div>
                                     <div>
-                                        <h3 className="font-bold text-slate-900 text-base">University Distribution</h3>
-                                        <p className="text-xs text-slate-400">Enrolled student counts across institutions</p>
+                                        <h3 className="font-bold text-slate-900 text-base">{tr("University Distribution")}</h3>
+                                        <p className="text-xs text-slate-400">{tr("Enrolled student counts across institutions")}</p>
                                     </div>
                                 </div>
-                                <span className="text-xs text-slate-400">{stats.totalUniversities || 0} Campuses</span>
+                                <span className="text-xs text-slate-400">{stats.totalUniversities || 0}{" "}{tr("Campuses")}</span>
                             </div>
 
                             <div className="space-y-4">
                                 {universityBreakdown.length === 0 ? (
-                                    <p className="text-xs text-slate-400 text-center py-6">No universities added yet.</p>
+                                    <p className="text-xs text-slate-400 text-center py-6">{tr("No universities added yet.")}</p>
                                 ) : (
                                     universityBreakdown.map((uni) => {
                                         const total = Math.max(1, stats.approvedStudents || 1);
@@ -300,7 +292,7 @@ export default function Analytics({
                                             <div key={uni.id} className="p-4 rounded-xl border border-slate-100 bg-slate-50/50 space-y-2">
                                                 <div className="flex justify-between items-center text-sm font-semibold text-slate-900">
                                                     <span>{uni.name}</span>
-                                                    <span className="text-indigo-600 font-bold">{uni.students_count || 0} students</span>
+                                                    <span className="text-indigo-600 font-bold">{uni.students_count || 0}{" "}{tr("students")}</span>
                                                 </div>
                                                 <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
                                                     <div 
@@ -309,8 +301,8 @@ export default function Analytics({
                                                     />
                                                 </div>
                                                 <div className="flex justify-between text-[11px] text-slate-400 font-mono">
-                                                    <span>Active subjects: {uni.subjects_count || 0}</span>
-                                                    <span>{sharePercent}% of total student body</span>
+                                                    <span>{tr("Active subjects:")}{" "}{uni.subjects_count || 0}</span>
+                                                    <span>{sharePercent}{tr("% of total student body")}</span>
                                                 </div>
                                             </div>
                                         );
@@ -329,38 +321,34 @@ export default function Analytics({
                                     <ShieldCheck className="w-4 h-4" />
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-slate-900 text-base">Comprehensive Audit Log</h3>
-                                    <p className="text-xs text-slate-500">Real-time security and action trail with client IP tracking</p>
+                                    <h3 className="font-bold text-slate-900 text-base">{tr("Comprehensive Audit Log")}</h3>
+                                    <p className="text-xs text-slate-500">{tr("Real-time security and action trail with client IP tracking")}</p>
                                 </div>
                             </div>
-                            <span className="text-xs font-mono font-semibold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-md">
-                                Live Audit Feed
-                            </span>
+                            <span className="text-xs font-mono font-semibold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-md">{tr("Live Audit Feed")}</span>
                         </div>
 
                         <div className="overflow-x-auto">
-                            <table className="w-full text-left text-sm text-slate-600">
+                            <table className="w-full text-start text-sm text-slate-600">
                                 <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500 border-b border-slate-100">
                                     <tr>
-                                        <th className="px-6 py-3.5">User</th>
-                                        <th className="px-6 py-3.5">Action Event</th>
-                                        <th className="px-6 py-3.5">Client IP</th>
-                                        <th className="px-6 py-3.5">Timestamp</th>
+                                        <th className="px-6 py-3.5">{tr("User")}</th>
+                                        <th className="px-6 py-3.5">{tr("Action Event")}</th>
+                                        <th className="px-6 py-3.5">{tr("Client IP")}</th>
+                                        <th className="px-6 py-3.5">{tr("Timestamp")}</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100">
                                     {recentActivity.length === 0 ? (
                                         <tr>
-                                            <td colSpan={4} className="px-6 py-8 text-center text-slate-400 text-xs">
-                                                No audit entries recorded yet.
-                                            </td>
+                                            <td colSpan={4} className="px-6 py-8 text-center text-slate-400 text-xs">{tr("No audit entries recorded yet.")}</td>
                                         </tr>
                                     ) : (
                                         recentActivity.map((log) => (
                                             <tr key={log.id} className="hover:bg-slate-50/50 transition-colors">
                                                 <td className="px-6 py-3.5">
                                                     <span className="font-semibold text-slate-900 block">
-                                                        {log.user?.name || 'System / Guest'}
+                                                        {log.user?.name || tr("System / Guest")}
                                                     </span>
                                                     <span className="block text-xs text-slate-400 font-mono">
                                                         {log.user?.email || '—'}
@@ -368,14 +356,14 @@ export default function Analytics({
                                                 </td>
                                                 <td className="px-6 py-3.5">
                                                     <span className={`inline-block px-2.5 py-1 rounded-md text-xs font-mono font-semibold border ${getActionBadgeColor(log.action)}`}>
-                                                        {log.action}
+                                                        {tr(log.action)}
                                                     </span>
                                                 </td>
                                                 <td className="px-6 py-3.5 font-mono text-xs text-slate-500">
                                                     {log.ip_address || '127.0.0.1'}
                                                 </td>
                                                 <td className="px-6 py-3.5 text-xs text-slate-400">
-                                                    {new Date(log.created_at).toLocaleString()}
+                                                    {new Date(log.created_at).toLocaleString(dateLocale())}
                                                 </td>
                                             </tr>
                                         ))

@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import React, { useState, useEffect, useRef } from 'react';
 import { 
     Bell, 
@@ -171,7 +172,7 @@ export default function NotificationBell() {
             >
                 <Bell className="w-5 h-5" />
                 {unreadCount > 0 && (
-                    <span className="absolute top-1 right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-600 text-[10px] font-bold text-white shadow-xs">
+                    <span className="absolute top-1 end-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-600 text-[10px] font-bold text-white shadow-xs">
                         {unreadCount > 99 ? '99+' : unreadCount}
                     </span>
                 )}
@@ -179,7 +180,7 @@ export default function NotificationBell() {
 
             {/* Notification Dropdown Panel */}
             {isOpen && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white border border-slate-200/90 shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute end-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white border border-slate-200/90 shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-100">
                     {/* Header */}
                     <div className="px-4 py-3 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
                         <div className="flex items-center gap-2">
@@ -229,7 +230,7 @@ export default function NotificationBell() {
                                         <div className="flex-1 min-w-0">
                                             <div className="flex items-center justify-between gap-1">
                                                 <h5 className={`text-xs truncate ${isUnread ? 'font-bold text-slate-900' : 'font-semibold text-slate-700'}`}>
-                                                    {notif.title}
+                                                    {tr(notif.title)}
                                                 </h5>
                                                 <span className="text-[10px] text-slate-400 shrink-0 font-medium">
                                                     {formatTime(notif.created_at)}
@@ -238,7 +239,7 @@ export default function NotificationBell() {
 
                                             {notif.message && (
                                                 <p className="text-xs text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">
-                                                    {notif.message}
+                                                    {tr(notif.message)}
                                                 </p>
                                             )}
                                         </div>

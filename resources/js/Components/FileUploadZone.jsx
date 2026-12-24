@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import { useState, useRef } from 'react';
 import { 
     Upload, 
@@ -64,7 +65,7 @@ export default function FileUploadZone({
         const maxBytes = maxFileSizeMB * 1024 * 1024;
         const oversized = newFiles.filter(f => f.size > maxBytes);
         if (oversized.length > 0) {
-            setClientError(`Some files exceed the ${maxFileSizeMB}MB limit: ${oversized.map(f => f.name).join(', ')}`);
+            setClientError(tr("Some files exceed the {0}MB limit: {1}", maxFileSizeMB, oversized.map(f => f.name).join(', ')));
             return;
         }
 
@@ -137,9 +138,9 @@ export default function FileUploadZone({
                         </p>
                     </div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-slate-200/80 text-[11px] font-medium text-slate-600 shadow-xs">
-                        <span>Max {maxFileSizeMB}MB per file</span>
+                        <span>{tr("Max")}{" "}{maxFileSizeMB}{tr("MB per file")}</span>
                         <span>•</span>
-                        <span className="font-semibold text-indigo-600">Multiple files enabled</span>
+                        <span className="font-semibold text-indigo-600">{tr("Multiple files enabled")}</span>
                     </div>
                 </div>
             </div>
@@ -166,20 +167,18 @@ export default function FileUploadZone({
                     <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-slate-700 font-display flex items-center gap-1.5">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                            {files.length} {files.length === 1 ? 'file ready' : 'files ready'} ({formatBytes(totalBytes)})
+                            {files.length} {files.length === 1 ? tr("file ready") : tr("files ready")} ({formatBytes(totalBytes)})
                         </span>
                         {!processing && (
                             <button
                                 type="button"
                                 onClick={clearAllFiles}
                                 className="text-slate-400 hover:text-rose-600 text-[11px] font-semibold transition-colors"
-                            >
-                                Clear all
-                            </button>
+                            >{tr("Clear all")}</button>
                         )}
                     </div>
 
-                    <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
+                    <div className="max-h-48 overflow-y-auto space-y-1.5 pe-1">
                         {files.map((file, idx) => (
                             <div
                                 key={`${file.name}_${file.size}_${idx}`}
@@ -205,7 +204,7 @@ export default function FileUploadZone({
                                             removeFile(idx);
                                         }}
                                         className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0"
-                                        title="Remove file"
+                                        title={tr("Remove file")}
                                     >
                                         <X className="w-3.5 h-3.5" />
                                     </button>
@@ -222,10 +221,10 @@ export default function FileUploadZone({
                     <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
                         <span className="flex items-center gap-2">
                             <Loader2 className="w-4 h-4 text-indigo-600 animate-spin" />
-                            <span>Uploading {files.length} file(s)...</span>
+                            <span>{tr("Uploading")}{" "}{files.length}{" "}{tr("file(s)...")}</span>
                         </span>
                         <span className="font-mono text-indigo-700 font-bold">
-                            {progress?.percentage ? `${progress.percentage}%` : 'Transferring...'}
+                            {progress?.percentage ? `${progress.percentage}%` : tr("Transferring...")}
                         </span>
                     </div>
 
@@ -241,9 +240,9 @@ export default function FileUploadZone({
 
                     <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono">
                         <span>
-                            {progress?.loaded ? formatBytes(progress.loaded) : '0 B'} of {progress?.total ? formatBytes(progress.total) : formatBytes(totalBytes)}
+                            {progress?.loaded ? formatBytes(progress.loaded) : '0 B'}{" "}{tr("of")}{" "}{progress?.total ? formatBytes(progress.total) : formatBytes(totalBytes)}
                         </span>
-                        <span className="text-indigo-600 font-medium">Please wait, do not close</span>
+                        <span className="text-indigo-600 font-medium">{tr("Please wait, do not close")}</span>
                     </div>
                 </div>
             )}

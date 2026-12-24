@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import { Head, Link, useForm } from '@inertiajs/react';
 import InputError from '@/Components/InputError';
 import AuthFrame from '@/Uob/AuthFrame';
@@ -19,11 +20,11 @@ export default function Register() {
     );
 
     return (
-        <AuthFrame title="Create your account" subtitle="The administrator approves new accounts before the first sign in.">
-            <Head title="Register" />
+        <AuthFrame title={tr("Create your account")} subtitle={tr("The administrator approves new accounts before the first sign in.")}>
+            <Head title={tr("Register")} />
             <form onSubmit={submit} className="space-y-4">
-                <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-900" role="group" aria-label="I am a">
-                    {[['student', 'Student'], ['teacher', 'Teacher']].map(([value, label]) => (
+                <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-900" role="group" aria-label={tr("I am a")}>
+                    {[['student', tr("Student")], ['teacher', tr("Teacher")]].map(([value, label]) => (
                         <button key={value} type="button" aria-pressed={form.data.role === value} onClick={() => form.setData('role', value)}
                             className={`rounded-md py-2 text-sm font-semibold transition-all duration-300 ${form.data.role === value ? 'bg-teal-700 text-white' : ''}`}>
                             {label}
@@ -33,11 +34,11 @@ export default function Register() {
                 <InputError message={form.errors.role} />
                 {field('name', 'Full name', { autoComplete: 'name' })}
                 {field('email', 'Email', { type: 'email', autoComplete: 'email' })}
-                {form.data.role === 'student' && field('student_id_no', 'Student ID number', { required: false, placeholder: 'Optional' })}
+                {form.data.role === 'student' && field('student_id_no', 'Student ID number', { required: false, placeholder: tr("Optional") })}
                 {field('password', 'Password', { type: 'password', autoComplete: 'new-password' })}
                 {field('password_confirmation', 'Confirm password', { type: 'password', autoComplete: 'new-password' })}
-                <button type="submit" className="u-btn u-btn-primary w-full" disabled={form.processing}>{form.processing ? 'Creating account…' : 'Register'}</button>
-                <p className="u-muted text-center text-sm">Already registered? <Link href={route('login')} className="u-accent font-semibold">Sign in</Link></p>
+                <button type="submit" className="u-btn u-btn-primary w-full" disabled={form.processing}>{form.processing ? tr("Creating account…") : tr("Register")}</button>
+                <p className="u-muted text-center text-sm">{tr("Already registered?")}{" "}<Link href={route('login')} className="u-accent font-semibold">{tr("Sign in")}</Link></p>
             </form>
         </AuthFrame>
     );

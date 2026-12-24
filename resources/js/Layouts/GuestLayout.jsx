@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import ApplicationLogo from '@/Components/ApplicationLogo';
 import { Link, usePage } from '@inertiajs/react';
 import { LanguageSwitcher } from '@/Context/LanguageContext';
@@ -8,9 +9,9 @@ export default function GuestLayout({ children }) {
         <div className="relative min-h-screen flex flex-col justify-between bg-slate-950 text-slate-100 overflow-x-hidden selection:bg-orange-500 selection:text-white">
             {/* Ambient Background Glows */}
             <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-                <div className="absolute -top-32 -left-32 w-96 h-96 bg-orange-600/15 rounded-full blur-3xl animate-pulse" />
-                <div className="absolute top-1/3 -right-32 w-[30rem] h-[30rem] bg-indigo-600/15 rounded-full blur-3xl" />
-                <div className="absolute -bottom-32 left-1/3 w-[26rem] h-[26rem] bg-amber-500/10 rounded-full blur-3xl" />
+                <div className="absolute -top-32 -start-32 w-96 h-96 bg-orange-600/15 rounded-full blur-3xl animate-pulse" />
+                <div className="absolute top-1/3 -end-32 w-[30rem] h-[30rem] bg-indigo-600/15 rounded-full blur-3xl" />
+                <div className="absolute -bottom-32 start-1/3 w-[26rem] h-[26rem] bg-amber-500/10 rounded-full blur-3xl" />
                 <div 
                     className="absolute inset-0 opacity-[0.03] pointer-events-none" 
                     style={{
@@ -26,11 +27,9 @@ export default function GuestLayout({ children }) {
                     <ApplicationLogo className="w-11 h-11 group-hover:scale-105 transition-transform duration-300" />
                     <div>
                         <span className="font-heading font-black text-lg sm:text-xl tracking-tight text-white block leading-none">
-                            {portal.academics ? portal.name : <>LECTURE <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">PORTAL</span></>}
+                            {portal.academics ? portal.name : <>{tr("LECTURE")}{" "}<span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">{tr("PORTAL")}</span></>}
                         </span>
-                        <span className="text-[10px] tracking-widest uppercase font-semibold text-slate-400">
-                            Academic OS
-                        </span>
+                        <span className="text-[10px] tracking-widest uppercase font-semibold text-slate-400">{tr("Academic OS")}</span>
                     </div>
                 </Link>
 
@@ -49,18 +48,16 @@ export default function GuestLayout({ children }) {
             {/* Subtle Footer */}
             <footer className="relative z-10 py-6 text-center text-xs text-slate-400">
                 {portal.academics ? (
-                    <p>Developed by Mohamad Sulieman for the University of Bahri Bioinformatics Diploma, Batch 7.</p>
+                    <p>{tr("Developed by Mohamad Sulieman for the University of Bahri Bioinformatics Diploma, Batch 7.")}</p>
                 ) : (
                 <p>
-                    &copy; {new Date().getFullYear()} <strong className="text-white">Mohammad Sulieman</strong>. All rights reserved. &bull;{' '}
+                    &copy; {new Date().getFullYear()} <strong className="text-white">{tr("Mohammad Sulieman")}</strong>{tr(". All rights reserved. •")}{' '}
                     <a 
                         href="https://medblog.seeha.tech" 
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="text-brand hover:text-brand-light underline font-semibold transition"
-                    >
-                        Dr. Mohammad Sulieman CV &amp; Medical Blog
-                    </a>
+                    >{tr("Dr. Mohammad Sulieman CV & Medical Blog")}</a>
                 </p>
                 )}
             </footer>

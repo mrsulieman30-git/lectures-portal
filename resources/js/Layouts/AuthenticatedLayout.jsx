@@ -1,3 +1,4 @@
+import { tr } from '@/i18n/tr';
 import Dropdown from '@/Components/Dropdown';
 import NavLink from '@/Components/NavLink';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink';
@@ -88,8 +89,8 @@ export default function AuthenticatedLayout({ header, children }) {
     return (
         <div className="min-h-screen bg-[#f8fafc] dark:bg-[#07090e] text-slate-800 dark:text-slate-100 flex flex-col relative selection:bg-brand selection:text-white transition-colors duration-200">
             {/* Ambient Background Glows - Nimbuzz Coral/Orange Only */}
-            <div className="fixed top-0 -left-32 w-96 h-96 bg-brand/15 dark:bg-brand/5 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse-glow" />
-            <div className="fixed top-1/3 -right-32 w-96 h-96 bg-brand/10 dark:bg-brand/5 rounded-full blur-3xl pointer-events-none -z-10" />
+            <div className="fixed top-0 -start-32 w-96 h-96 bg-brand/15 dark:bg-brand/5 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse-glow" />
+            <div className="fixed top-1/3 -end-32 w-96 h-96 bg-brand/10 dark:bg-brand/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
             {/* Top Navigation */}
             <nav className="border-b border-white/80 dark:border-white/10 sticky top-0 z-40 backdrop-blur-2xl bg-white/80 dark:bg-night-800/80 shadow-xs transition-colors duration-200">
@@ -350,7 +351,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                     <Dropdown.Trigger>
                                         <button
                                             type="button"
-                                            className="inline-flex items-center gap-1.5 p-1 pr-2 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-night-700 hover:bg-slate-50 dark:hover:bg-night-600 focus:outline-none transition-all shadow-xs group"
+                                            className="inline-flex items-center gap-1.5 p-1 pe-2 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-night-700 hover:bg-slate-50 dark:hover:bg-night-600 focus:outline-none transition-all shadow-xs group"
                                             title={user.name}
                                         >
                                             {user.avatar_url && !avatarError ? (
@@ -644,7 +645,7 @@ export default function AuthenticatedLayout({ header, children }) {
 
             {/* Dashboard Footer */}
             <footer className="border-t border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md py-5 text-xs text-slate-500 dark:text-slate-400 mt-auto">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-start">
                     {portal.academics ? (
                         <p>Developed by Mohamad Sulieman for the University of Bahri Bioinformatics Diploma, Batch 7.</p>
                     ) : (<>
@@ -670,7 +671,7 @@ export default function AuthenticatedLayout({ header, children }) {
 
             {/* Floating Toast Notification with Undo Capability */}
             {toast && (
-                <div className="fixed bottom-6 right-6 z-50 max-w-md w-full px-4 animate-in fade-in slide-in-from-bottom-5 duration-300">
+                <div className="fixed bottom-6 end-6 z-50 max-w-md w-full px-4 animate-in fade-in slide-in-from-bottom-5 duration-300">
                     <div className={`p-4 rounded-2xl shadow-2xl border backdrop-blur-xl flex items-center justify-between gap-3 ${
                         toast.type === 'error'
                             ? 'bg-rose-950/90 border-rose-500/40 text-rose-200'
@@ -683,7 +684,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                 {toast.undo ? <Trash2 className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
                             </div>
                             <div className="text-xs">
-                                <p className="font-semibold leading-snug">{toast.message}</p>
+                                <p className="font-semibold leading-snug">{tr(toast.message)}</p>
                             </div>
                         </div>
 

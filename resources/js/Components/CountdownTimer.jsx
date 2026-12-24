@@ -1,3 +1,4 @@
+import { tr, dateLocale } from '@/i18n/tr';
 import React, { useState, useEffect } from 'react';
 import { Clock, Lock, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from '@/Context/LanguageContext';
@@ -57,7 +58,7 @@ export default function CountdownTimer({ deadline, allowLate = false, className 
                     ? 'bg-rose-50 text-rose-700 border border-rose-200 animate-pulse'
                     : 'bg-indigo-50 text-indigo-700 border border-indigo-200'
             } ${className}`}
-            title={`Deadline: ${new Date(deadline).toLocaleString()}`}
+            title={tr("Deadline: {0}", new Date(deadline).toLocaleString())}
         >
             <Clock className={`w-3.5 h-3.5 ${isUrgent ? 'text-rose-500' : 'text-indigo-500'}`} />
             <span>
