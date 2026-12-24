@@ -8,6 +8,7 @@ use App\Models\Semester;
 use App\Models\Subject;
 use App\Models\Submission;
 use App\Models\University;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -79,6 +80,7 @@ class SubjectController extends Controller
         $sharedCampuses = Subject::where(function ($q) use ($rootId) {
             $q->where('id', $rootId)->orWhere('original_subject_id', $rootId);
         })
+            ->when(! auth()->user()->isAdmin(), fn ($q) => $q->whereKey($subject->id))
             ->with(['university:id,name,logo_path', 'semester:id,name'])
             ->withCount(['documents', 'assignments'])
             ->get()
@@ -113,8 +115,24 @@ class SubjectController extends Controller
         return Inertia::render('Admin/Subjects/Show', [
             'subject' => $subject,
             'sharedCampuses' => $sharedCampuses,
-            'allUniversities' => $allUniversities,
+            'allUniversities' => auth()->user()->isAdmin() ? $allUniversities : [],
+            'teachers' => $subject->teachers()->get(['users.id', 'users.name', 'users.email']),
+            'availableTeachers' => auth()->user()->isAdmin()
+                ? User::where('role', 'teacher')->where('status', 'approved')->orderBy('name')->get(['id', 'name', 'email'])
+                : [],
+            'links' => $subject->links()->get(),
         ]);
+    }
+
+    public function teachers(Request $request, Subject $subject)
+    {
+        $data = $request->validate([
+            'teacher_ids' => 'present|array',
+            'teacher_ids.*' => [\Illuminate\Validation\Rule::exists('users', 'id')->where('role', 'teacher')],
+        ]);
+        $subject->teachers()->sync($data['teacher_ids']);
+
+        return back()->with('message', 'Teachers updated.');
     }
 
     public function edit(Subject $subject)
@@ -225,6 +243,7 @@ class SubjectController extends Controller
         $alreadyExists = Subject::where(function ($q) use ($rootId) {
             $q->where('id', $rootId)->orWhere('original_subject_id', $rootId);
         })
+            ->when(! auth()->user()->isAdmin(), fn ($q) => $q->whereKey($subject->id))
             ->where('university_id', $targetUni->id)
             ->where('semester_id', $targetSem->id)
             ->exists();
@@ -371,10 +390,15 @@ class SubjectController extends Controller
             abort(403, 'You do not have access to this subject.');
         }
 
+        // Teachers manage their subject from the teaching page.
+        if ($user->isTeacher()) {
+            return redirect()->route('admin.subjects.show', $subject);
+        }
+
         $isEnrolled = true;
 
         // Auto-enroll if accessing via university affiliation
-        if (! $user->isAdmin()) {
+        if ($user->isStudent()) {
             Enrollment::firstOrCreate([
                 'user_id' => $user->id,
                 'subject_id' => $subject->id,
@@ -396,6 +420,7 @@ class SubjectController extends Controller
 
         // Get user's submissions for this subject's assignments
         $submissionsByAssignment = $user->submissions()
+            ->with('files')
             ->whereHas('assignment', fn ($q) => $q->where('subject_id', $subject->id))
             ->get()
             ->keyBy('assignment_id');
@@ -405,6 +430,10 @@ class SubjectController extends Controller
             'submissions' => $submissionsByAssignment,
             'submissionMap' => $submissionsByAssignment,
             'isEnrolled' => $isEnrolled,
+            'links' => $subject->links()->get(),
+            'attendance' => config('portal.academics') && $user->isStudent()
+                ? app(\App\Services\Results::class)->attendance($subject, $user->id)
+                : null,
         ]);
     }
 }

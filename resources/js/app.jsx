@@ -9,7 +9,7 @@ import { LanguageProvider } from '@/Context/LanguageContext';
 import { ThemeProvider } from '@/Context/ThemeContext';
 import PwaPrompt from '@/Components/PwaPrompt';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+let appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 // Register Service Worker for PWA
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
@@ -29,12 +29,14 @@ createInertiaApp({
         ),
     setup({ el, App, props }) {
         const root = createRoot(el);
+        const { portal } = props.initialPage.props;
+        if (portal?.academics) appName = portal.name;
 
         root.render(
             <ThemeProvider>
                 <LanguageProvider>
                     <App {...props} />
-                    <PwaPrompt />
+                    <PwaPrompt portal={portal} />
                 </LanguageProvider>
             </ThemeProvider>
         );

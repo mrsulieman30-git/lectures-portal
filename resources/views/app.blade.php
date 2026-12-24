@@ -13,8 +13,15 @@
             $ogCover = $baseUrl . '/images/og-cover.jpg';
             $siteTitle = 'Dr. Mohammad Sulieman — Official Lecture Portal';
             $siteDesc = 'Official academic portal for Dr. Mohammad Sulieman. Access clinical hematology lectures, diagnostic laboratory manuals, and course cabinets.';
+            $uob = config('portal.edition') === 'uob';
+            $siteName = $uob ? config('portal.name') : 'Dr. Mohammad Sulieman Portal';
+            if ($uob) {
+                $siteTitle = config('portal.name');
+                $siteDesc = 'Lessons, assignments, attendance and results for the University of Bahri Bioinformatics Diploma, Batch 7.';
+            }
         @endphp
 
+        @unless($uob)
         <!-- Primary WhatsApp & OpenGraph Image (Must be at the top of <head> for WhatsApp scrapers) -->
         <meta property="og:image" content="{{ $ogImage }}">
         <meta property="og:image:url" content="{{ $ogImage }}">
@@ -25,9 +32,10 @@
         <meta property="og:image:alt" content="Dr. Mohammad Sulieman Emblem">
         <link rel="image_src" href="{{ $ogImage }}">
         <meta name="image" content="{{ $ogImage }}">
+        @endunless
 
         <!-- Open Graph / WhatsApp / Facebook Core Metadata -->
-        <meta property="og:site_name" content="Dr. Mohammad Sulieman Portal">
+        <meta property="og:site_name" content="{{ $siteName }}">
         <meta property="og:title" content="{{ $siteTitle }}">
         <meta property="og:description" content="{{ $siteDesc }}">
         <meta property="og:type" content="website">
@@ -37,7 +45,7 @@
         <title inertia>{{ config('app.name', $siteTitle) }}</title>
         <meta name="title" content="{{ $siteTitle }}">
         <meta name="description" content="{{ $siteDesc }}">
-        <meta name="author" content="Dr. Mohammad Sulieman">
+        <meta name="author" content="{{ $uob ? 'Mohamad Sulieman' : 'Dr. Mohammad Sulieman' }}">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <!-- Twitter / X Cards -->
@@ -45,17 +53,17 @@
         <meta name="twitter:url" content="{{ $baseUrl }}">
         <meta name="twitter:title" content="{{ $siteTitle }}">
         <meta name="twitter:description" content="{{ $siteDesc }}">
-        <meta name="twitter:image" content="{{ $ogCover }}">
+        @unless($uob)<meta name="twitter:image" content="{{ $ogCover }}">@endunless
 
         <!-- PWA Configuration -->
-        <link rel="manifest" href="/manifest.webmanifest">
+        <link rel="manifest" href="{{ $uob ? '/manifest-uob.webmanifest' : '/manifest.webmanifest' }}">
         <link rel="icon" type="image/png" href="/favicon.png">
         <link rel="shortcut icon" href="/favicon.png">
         <meta name="theme-color" content="#ff5e36">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="default">
-        <meta name="apple-mobile-web-app-title" content="Dr. Sulieman Portal">
+        <meta name="apple-mobile-web-app-title" content="{{ $uob ? 'UOB Batch 7' : 'Dr. Sulieman Portal' }}">
         <link rel="apple-touch-icon" href="/icons/icon-192.png">
         <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192.png">
         <link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512.png">

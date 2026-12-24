@@ -188,7 +188,7 @@ class AdminController extends Controller
             'student_id_no' => 'nullable|string|max:100',
             'phone' => 'nullable|string|max:50',
             'gender' => 'nullable|in:male,female',
-            'role' => 'required|in:admin,student,university',
+            'role' => 'required|in:admin,student,teacher,university',
             'status' => 'required|in:approved,pending,rejected',
             'bio' => 'nullable|string|max:1000',
         ]);

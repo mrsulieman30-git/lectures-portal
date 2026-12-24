@@ -5,6 +5,11 @@ use App\Http\Controllers\Admin\PendingCabinetController;
 use App\Http\Controllers\Admin\RecycleBinController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\TeachingController;
+use App\Http\Controllers\ResultController;
+use App\Http\Controllers\MarksController;
+use App\Http\Controllers\LessonLinkController;
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\LibraryController;
@@ -24,7 +29,7 @@ use Inertia\Inertia;
 // ─── Public Routes ─────────────────────────────────────────────
 Route::get('/', function () {
     if (auth()->check()) {
-        return redirect()->route(auth()->user()->isAdmin() ? 'admin.dashboard' : 'dashboard');
+        return redirect()->route(auth()->user()->homeRoute());
     }
 
     return Inertia::render('Welcome', [
@@ -51,8 +56,8 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
     Route::get('/dashboard', function () {
         $user = auth()->user();
 
-        if ($user->isAdmin()) {
-            return redirect()->route('admin.dashboard');
+        if ($user->isStaff()) {
+            return redirect()->route($user->homeRoute());
         }
 
         // Automatically check and upgrade students whose semester end_date has elapsed
@@ -97,6 +102,9 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
             ->get();
 
         $unreadNotifications = $user->notifications()->unread()->count();
+
+        // The greeting shows the student's university and semester names.
+        $user->loadMissing('university:id,name', 'semesterRelation:id,name');
 
         return Inertia::render('Dashboard', [
             'enrolledSubjects' => $enrolledSubjects,
@@ -156,6 +164,55 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
     Route::post('/notifications/{id}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.read-all');
 
+    // ─── Teaching staff: admin, or a teacher of that subject ───
+    Route::middleware('manages')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/subjects/{subject}', [SubjectController::class, 'show'])->whereNumber('subject')->name('subjects.show');
+        Route::post('/subjects/{subject}/updates', [SubjectController::class, 'addUpdate'])->name('subjects.updates.store');
+        Route::post('/subjects/{subject}/links', [LessonLinkController::class, 'store'])->name('links.store');
+        Route::delete('/links/{link}', [LessonLinkController::class, 'destroy'])->name('links.destroy');
+
+        // Document Management
+        Route::post('/subjects/{subject}/documents', [DocumentController::class, 'store'])->name('documents.store');
+        Route::patch('/documents/{document}', [DocumentController::class, 'update'])->name('documents.update');
+        Route::delete('/documents/{document}', [DocumentController::class, 'destroy'])->name('documents.destroy');
+        Route::post('/subjects/{subject}/documents/reorder', [DocumentController::class, 'reorder'])->name('documents.reorder');
+
+        // Assignment Management
+        Route::post('/subjects/{subject}/assignments', [AssignmentController::class, 'store'])->name('assignments.store');
+        Route::patch('/assignments/{assignment}', [AssignmentController::class, 'update'])->name('assignments.update');
+        Route::delete('/assignments/{assignment}', [AssignmentController::class, 'destroy'])->name('assignments.destroy');
+        Route::get('/assignments/{assignment}/submissions', [AssignmentController::class, 'submissions'])->name('assignments.submissions');
+        Route::post('/submissions/{submission}/grade', [AssignmentController::class, 'grade'])->name('submissions.grade');
+
+        // Schedule Management
+        Route::post('/schedule', [ScheduleController::class, 'store'])->name('schedule.store');
+        Route::patch('/schedule/{schedule}', [ScheduleController::class, 'update'])->name('schedule.update');
+        Route::delete('/schedule/{schedule}', [ScheduleController::class, 'destroy'])->name('schedule.destroy');
+    });
+
+    Route::get('/teaching', [TeachingController::class, 'index'])->name('teaching.index');
+    Route::get('/submission-files/{file}', [AssignmentController::class, 'showFile'])->name('submission-files.show');
+    Route::get('/chat/files/{message}', [MessageController::class, 'file'])->name('chat.file');
+    Route::get('/messages', fn () => Inertia::render('Chat/Index'))->name('chat.index');
+
+    // ─── Marks, results and attendance (UOB edition) ───────────
+    Route::middleware('academics')->group(function () {
+        Route::middleware('manages')->prefix('teaching/subjects/{subject}')->name('teaching.')->group(function () {
+            Route::get('/marks', [MarksController::class, 'edit'])->name('marks');
+            Route::put('/marks', [MarksController::class, 'update'])->name('marks.update');
+            Route::get('/attendance', [AttendanceController::class, 'index'])->name('attendance');
+            Route::post('/attendance', [AttendanceController::class, 'store'])->name('attendance.store');
+            Route::delete('/attendance/{session}', [AttendanceController::class, 'destroy'])->name('attendance.destroy');
+            Route::get('/attendance.csv', [AttendanceController::class, 'export'])->name('attendance.export');
+        });
+        Route::get('/results', [ResultController::class, 'index'])->name('results.index');
+        Route::get('/my-results', [ResultController::class, 'mine'])->name('results.mine');
+        Route::get('/results/{subject}', [ResultController::class, 'show'])->name('results.show');
+        Route::put('/results/{subject}/scheme', [ResultController::class, 'scheme'])->name('results.scheme');
+        Route::post('/results/{subject}/release', [ResultController::class, 'release'])->name('results.release');
+        Route::delete('/results/{subject}/release', [ResultController::class, 'withdraw'])->name('results.withdraw');
+    });
+
     // ─── Admin Routes ──────────────────────────────────────────
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
 
@@ -190,7 +247,8 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
         Route::resource('semesters', SemesterController::class)->only(['store', 'update', 'destroy']);
 
         // Subject Management
-        Route::resource('subjects', SubjectController::class);
+        Route::resource('subjects', SubjectController::class)->except('show');
+        Route::put('/subjects/{subject}/teachers', [SubjectController::class, 'teachers'])->name('subjects.teachers');
         Route::post('/subjects/{subject}/transfer', [SubjectController::class, 'transfer'])->name('subjects.transfer');
         Route::post('/subjects/{subject}/share', [SubjectController::class, 'share'])->name('subjects.share');
         Route::post('/subjects/{subject}/sync', [SubjectController::class, 'sync'])->name('subjects.sync');
@@ -210,24 +268,7 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
         Route::post('/pending-cabinet/bulk-schedule', [PendingCabinetController::class, 'bulkSchedule'])->name('pending-cabinet.bulk-schedule');
         Route::post('/pending-cabinet/bulk-delete', [PendingCabinetController::class, 'bulkDelete'])->name('pending-cabinet.bulk-delete');
 
-        // Document Management
-        Route::post('/subjects/{subject}/documents', [DocumentController::class, 'store'])->name('documents.store');
-        Route::patch('/documents/{document}', [DocumentController::class, 'update'])->name('documents.update');
-        Route::delete('/documents/{document}', [DocumentController::class, 'destroy'])->name('documents.destroy');
-        Route::post('/subjects/{subject}/documents/reorder', [DocumentController::class, 'reorder'])->name('documents.reorder');
         Route::post('/library/upload', [LibraryController::class, 'upload'])->name('library.upload');
-
-        // Assignment Management
-        Route::post('/subjects/{subject}/assignments', [AssignmentController::class, 'store'])->name('assignments.store');
-        Route::patch('/assignments/{assignment}', [AssignmentController::class, 'update'])->name('assignments.update');
-        Route::delete('/assignments/{assignment}', [AssignmentController::class, 'destroy'])->name('assignments.destroy');
-        Route::get('/assignments/{assignment}/submissions', [AssignmentController::class, 'submissions'])->name('assignments.submissions');
-        Route::post('/submissions/{submission}/grade', [AssignmentController::class, 'grade'])->name('submissions.grade');
-
-        // Schedule Management
-        Route::post('/schedule', [ScheduleController::class, 'store'])->name('schedule.store');
-        Route::patch('/schedule/{schedule}', [ScheduleController::class, 'update'])->name('schedule.update');
-        Route::delete('/schedule/{schedule}', [ScheduleController::class, 'destroy'])->name('schedule.destroy');
 
         // Messages (admin actions)
         Route::post('/messages/{message}/pin', [MessageController::class, 'togglePin'])->name('messages.pin');

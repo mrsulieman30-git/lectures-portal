@@ -29,6 +29,8 @@ class AssignmentController extends Controller
             'allow_resubmit' => 'boolean',
             'rubric' => 'nullable|string',
             'attachment' => 'nullable|file|max:10240',
+            'type' => 'sometimes|in:standard,code',
+            'code_language' => 'nullable|string|max:30',
         ]);
 
         if ($request->hasFile('attachment')) {
@@ -72,6 +74,8 @@ class AssignmentController extends Controller
             'rubric' => 'nullable|string',
             'is_published' => 'boolean',
             'attachment' => 'nullable|file|max:10240',
+            'type' => 'sometimes|in:standard,code',
+            'code_language' => 'nullable|string|max:30',
         ]);
 
         if ($request->hasFile('attachment')) {
@@ -127,41 +131,56 @@ class AssignmentController extends Controller
 
         $request->validate([
             'file' => 'nullable|file|max:20480',
-            'text_content' => 'nullable|string',
+            'files' => 'nullable|array|max:10',
+            'files.*' => 'file|max:20480',
+            'text_content' => 'nullable|string|max:200000',
+            'code_language' => 'nullable|string|max:30',
         ]);
+
+        $uploads = array_values(array_filter(array_merge((array) $request->file('files', []), [$request->file('file')])));
+        if (! $uploads && blank($request->text_content)) {
+            return redirect()->back()->withErrors(['submit' => 'Attach at least one file or write your answer.']);
+        }
 
         $data = [
             'assignment_id' => $assignment->id,
             'user_id' => $user->id,
             'text_content' => $request->text_content,
+            'code_language' => $assignment->type === 'code' ? ($request->code_language ?: $assignment->code_language) : null,
             'status' => 'pending',
             'is_late' => $assignment->deadline->isPast(),
             'submitted_at' => now(),
         ];
 
-        if ($request->hasFile('file')) {
-            $file = $request->file('file');
-            $data['file_path'] = $file->store("submissions/{$assignment->id}", 'public');
-            $data['file_name'] = $file->getClientOriginalName();
+        // Replace the previous upload set only when new files were sent.
+        if ($uploads) {
+            if ($existing) {
+                Storage::disk('public')->delete(array_filter([$existing->file_path, ...$existing->files()->pluck('path')]));
+                $existing->files()->delete();
+            }
+            $stored = array_map(fn ($file) => [
+                'path' => $file->store("submissions/{$assignment->id}", 'public'),
+                'name' => $file->getClientOriginalName(),
+                'mime' => $file->getMimeType(),
+                'size' => $file->getSize(),
+            ], $uploads);
+            // The first file stays on the submission itself for existing screens and tools.
+            $data['file_path'] = $stored[0]['path'];
+            $data['file_name'] = $stored[0]['name'];
         }
 
-        if ($existing) {
-            // Delete old file if resubmitting
-            if ($existing->file_path) {
-                Storage::disk('public')->delete($existing->file_path);
-            }
-            $existing->update($data);
-        } else {
-            Submission::create($data);
+        $submission = $existing ? tap($existing)->update($data) : Submission::create($data);
+        if ($uploads) {
+            $submission->files()->createMany($stored);
         }
 
         ActivityLog::log('assignment_submitted', $assignment);
 
-        // Notify admin
-        $admins = User::where('role', 'admin')->pluck('id');
-        foreach ($admins as $adminId) {
+        $staff = User::where('role', 'admin')->pluck('id')
+            ->merge($assignment->subject->teachers()->pluck('users.id'));
+        foreach ($staff as $staffId) {
             Notification::notify(
-                $adminId,
+                $staffId,
                 'new_submission',
                 "New Submission: {$assignment->title}",
                 "{$user->name} submitted their assignment.",
@@ -172,19 +191,44 @@ class AssignmentController extends Controller
         return redirect()->back()->with('message', 'Assignment submitted successfully.');
     }
 
-    /**
-     * View submissions for an assignment (admin).
-     */
+    public function showFile(\App\Models\SubmissionFile $file)
+    {
+        $user = auth()->user();
+        $submission = $file->submission;
+        abort_unless(
+            $submission->user_id === $user->id || $user->managesSubject($submission->assignment?->subject_id),
+            403
+        );
+        abort_unless(Storage::disk('public')->exists($file->path), 404);
+
+        // Only raster images and PDFs may render in the browser; everything else downloads.
+        $inline = ($file->is_image || $file->mime === 'application/pdf') && ! request()->boolean('download');
+
+        return response()->file(Storage::disk('public')->path($file->path), [
+            'Content-Type' => $inline ? $file->mime : 'application/octet-stream',
+            'Content-Disposition' => \Symfony\Component\HttpFoundation\HeaderUtils::makeDisposition(
+                $inline ? 'inline' : 'attachment', str_replace(['/', '\\'], '_', $file->name), str_replace(['%', '/', '\\'], '_', \Illuminate\Support\Str::ascii($file->name)) ?: 'file'
+            ),
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
     public function submissions(Assignment $assignment)
     {
         $assignment->load([
             'subject:id,title,code',
             'submissions' => fn ($q) => $q->with([
+                'files',
                 'user:id,name,email,student_id_no,avatar_path',
                 'pendingAgentAction.agent:id,name',
                 'agentAction.agent:id,name',
             ])->latest('submitted_at'),
         ]);
+
+        // Agent grading proposals are reviewed by the admin only.
+        if (! auth()->user()->isAdmin()) {
+            $assignment->submissions->each->setRelation('pendingAgentAction', null);
+        }
 
         // Get list of enrolled students who haven't submitted
         $submittedUserIds = $assignment->submissions->pluck('user_id');
@@ -269,7 +313,7 @@ class AssignmentController extends Controller
         $user = auth()->user();
 
         // Students can only view their own submission file; Admins can view any submission
-        if (! $user->isAdmin() && $submission->user_id !== $user->id) {
+        if (! $user->managesSubject($submission->assignment?->subject_id) && $submission->user_id !== $user->id) {
             abort(403, 'Unauthorized access to submission file.');
         }
 
@@ -337,7 +381,7 @@ class AssignmentController extends Controller
     {
         $user = auth()->user();
 
-        if (! $user->isAdmin() && ! $user->canAccessSubject($assignment->subject)) {
+        if (! $user->canAccessSubject($assignment->subject)) {
             abort(403, 'Unauthorized access to assignment attachment.');
         }
 

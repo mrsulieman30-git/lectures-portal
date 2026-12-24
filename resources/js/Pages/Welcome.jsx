@@ -4,7 +4,7 @@ import InputError from '@/Components/InputError';
 import Interactive3DScene from '@/Components/Interactive3DScene';
 import TiltCard3D from '@/Components/TiltCard3D';
 import ApplicationLogo from '@/Components/ApplicationLogo';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { 
     Smartphone, 
     Laptop, 
@@ -23,7 +23,6 @@ import {
     EyeOff,
     Sparkles,
     GraduationCap,
-    Shield,
     Microscope,
     FlaskConical,
     Activity,
@@ -36,6 +35,7 @@ import { getOrCreateDeviceToken, detectDeviceName } from '@/Utils/deviceDetector
 
 export default function Welcome({ status, info, canResetPassword = true, deviceBlocked }) {
     const { t } = useTranslation();
+    const { portal } = usePage().props;
     const [detectedName, setDetectedName] = useState('Detecting device...');
     const [showRequestForm, setShowRequestForm] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
@@ -91,7 +91,7 @@ export default function Welcome({ status, info, canResetPassword = true, deviceB
 
     return (
         <div className="min-h-screen bg-[#f8fafc] dark:bg-[#070b19] text-slate-800 dark:text-slate-100 selection:bg-orange-500 selection:text-white relative overflow-x-hidden flex flex-col justify-between transition-colors duration-200">
-            <Head title="Student Sign In — Dr. Mohammad Sulieman Academic Portal" />
+            <Head title={`Sign In — ${portal.name}`} />
 
             {/* Glowing Ambient Background Orbs */}
             <div className="fixed top-0 -left-32 w-96 h-96 bg-[#ff5e36]/15 dark:bg-[#ff5e36]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse" />
@@ -115,15 +115,15 @@ export default function Welcome({ status, info, canResetPassword = true, deviceB
                             <div>
                                 <div className="flex items-center gap-1.5">
                                     <span className="font-extrabold text-base sm:text-lg font-heading tracking-tight text-slate-900 dark:text-white">
-                                        Dr. Mohammad Sulieman
+                                        {portal.name}
                                     </span>
                                     <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">
                                         <Award className="w-3 h-3" />
-                                        <span>MLS Portal</span>
+                                        <span>{portal.academics ? 'Batch 7' : 'MLS Portal'}</span>
                                     </span>
                                 </div>
                                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate max-w-[240px] sm:max-w-none">
-                                    Medical Laboratory Sciences &amp; Hematology Academic Cabinet
+                                    {portal.tagline}
                                 </p>
                             </div>
                         </div>
@@ -132,13 +132,6 @@ export default function Welcome({ status, info, canResetPassword = true, deviceB
                         <div className="flex items-center gap-2 sm:gap-3">
                             <LanguageSwitcher />
                             <ThemeToggle />
-                            <Link
-                                href={route('admin.login')}
-                                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-500/30 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors shadow-xs"
-                            >
-                                <Shield className="w-3.5 h-3.5" />
-                                <span>Instructor Portal</span>
-                            </Link>
                         </div>
                     </div>
                 </div>
@@ -163,13 +156,13 @@ export default function Welcome({ status, info, canResetPassword = true, deviceB
                             <div className="text-center mb-6">
                                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-600 dark:text-orange-400 mb-3 backdrop-blur-md">
                                     <GraduationCap className="w-3.5 h-3.5 text-orange-500" />
-                                    <span>Student Portal Access</span>
+                                    <span>{portal.academics ? 'University of Bahri' : 'Portal Access'}</span>
                                 </div>
                                 <h2 className="text-2xl sm:text-3xl font-black font-heading text-slate-900 dark:text-white tracking-tight">
-                                    Student Sign In
+                                    Sign In
                                 </h2>
                                 <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
-                                    Enter your enrolled credentials to access course cabinets &amp; assignments
+                                    Students, teachers and staff sign in here
                                 </p>
                             </div>
 
@@ -426,32 +419,15 @@ export default function Welcome({ status, info, canResetPassword = true, deviceB
                                 </div>
                             </form>
 
-                            {/* INSTRUCTOR / FACULTY PORTAL LOGIN (ALWAYS AS BUTTON BELOW) */}
+                            {/* Registration is only opened from here */}
                             <div className="mt-6 pt-5 border-t border-slate-200/80 dark:border-white/10 text-center">
-                                <span className="text-xs text-slate-600 dark:text-slate-400 font-semibold block mb-2.5">
-                                    Professor, Lecturer, or System Administrator?
-                                </span>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">New here and do not have an account yet?</p>
                                 <Link
-                                    href={route('admin.login')}
-                                    className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-4 rounded-2xl border-2 border-indigo-500/40 bg-gradient-to-r from-indigo-50 dark:from-indigo-950/60 via-purple-50 dark:via-purple-950/40 to-slate-100 dark:to-slate-900/60 hover:from-indigo-100 dark:hover:from-indigo-900/80 hover:to-purple-100 dark:hover:to-purple-900/70 text-indigo-700 dark:text-indigo-200 hover:text-indigo-950 dark:hover:text-white text-xs font-bold transition-all shadow-md hover:scale-[1.01] active:scale-[0.99] group backdrop-blur-md"
+                                    href={route('register')}
+                                    className="inline-flex items-center justify-center w-full py-3 rounded-2xl border-2 border-orange-500/40 text-orange-600 dark:text-orange-400 text-sm font-bold hover:bg-orange-500/10 transition"
                                 >
-                                    <Shield className="w-4 h-4 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform" />
-                                    <span>Instructor &amp; Faculty Portal Sign In</span>
-                                    <ArrowRight className="w-4 h-4 text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform" />
+                                    {portal.academics ? 'Register as student or teacher' : 'Register as a new student'}
                                 </Link>
-                            </div>
-
-                            {/* Student Registration Callout */}
-                            <div className="mt-4 text-center">
-                                <p className="text-xs text-slate-500 dark:text-slate-400">
-                                    Don't have an enrolled account?{' '}
-                                    <Link
-                                        href={route('register')}
-                                        className="font-bold text-orange-600 dark:text-orange-400 hover:text-orange-500 hover:underline transition"
-                                    >
-                                        Register as Student &rarr;
-                                    </Link>
-                                </p>
                             </div>
                         </div>
                     </TiltCard3D>
@@ -460,9 +436,15 @@ export default function Welcome({ status, info, canResetPassword = true, deviceB
 
             {/* Bottom Footer */}
             <footer className="relative z-10 w-full py-4 px-4 text-center border-t border-slate-200/60 dark:border-white/5 bg-white/40 dark:bg-slate-950/40 backdrop-blur-md">
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    &copy; {new Date().getFullYear()} Dr. Mohammad Sulieman • Medical Laboratory &amp; Hematology Academic Portal • All Rights Reserved.
-                </p>
+                {portal.academics ? (
+                    <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                        This app is developed by Mohamad Sulieman, a student of the University of Bahri Bioinformatics Diploma, especially for Batch 7.
+                    </p>
+                ) : (
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        &copy; {new Date().getFullYear()} Dr. Mohammad Sulieman • Medical Laboratory &amp; Hematology Academic Portal • All Rights Reserved.
+                    </p>
+                )}
             </footer>
         </div>
     );

@@ -23,6 +23,8 @@ class Assignment extends Model
         'rubric',
         'attachment_path',
         'is_published',
+        'type',
+        'code_language',
     ];
 
     protected $casts = [

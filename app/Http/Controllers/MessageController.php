@@ -55,9 +55,30 @@ class MessageController extends Controller
                 'semester_chat' => null,
                 'subjects' => $subjects,
                 'classmates' => $students,
+                'teachers' => User::where('role', 'teacher')->where('status', 'approved')->get(['id', 'name', 'avatar_path', 'role']),
                 'universities' => $universities,
                 'semesters' => $semesters,
                 'unread_counts' => $unreadCounts,
+            ]);
+        }
+
+        if ($user->isStaff()) {
+            $subjects = $user->accessibleSubjects()->get();
+            $studentIds = \App\Models\Enrollment::whereIn('subject_id', $subjects->pluck('id'))->where('status', 'active')->pluck('user_id');
+
+            return response()->json([
+                'is_admin' => false,
+                'professor' => $professor,
+                'teachers' => [],
+                'semester_chat' => null,
+                'subjects' => $user->isTeacher() ? $subjects->values() : [],
+                'classmates' => $user->isTeacher()
+                    ? User::where('role', 'student')->where('status', 'approved')->whereIn('id', $studentIds)->get(['id', 'name', 'avatar_path', 'student_id_no'])
+                    : [],
+                'universities' => [],
+                'semesters' => [],
+                'unread_counts' => Message::where('recipient_id', $user->id)->where('is_read', false)
+                    ->selectRaw('user_id, count(*) as count')->groupBy('user_id')->pluck('count', 'user_id'),
             ]);
         }
 
@@ -126,6 +147,9 @@ class MessageController extends Controller
             'semester_chat' => $semesterChat,
             'subjects' => $subjects,
             'classmates' => $classmates,
+            'teachers' => User::where('role', 'teacher')->where('status', 'approved')
+                ->whereHas('teachingSubjects', fn ($q) => $q->whereIn('subjects.id', $user->accessibleSubjects()->pluck('subjects.id')))
+                ->get(['id', 'name', 'avatar_path', 'role']),
             'universities' => [], // Hidden in student view
             'semesters' => [],    // Hidden in student view
             'unread_counts' => $unreadCounts,
@@ -149,11 +173,7 @@ class MessageController extends Controller
             $targetUser = User::findOrFail($targetId);
 
             // Student Direct Message Guard: Can only chat with Admin or classmates in same university & semester
-            if ($user->isStudent()) {
-                if (! $targetUser->isAdmin() && ! $user->matchesSemesterOfUser($targetUser)) {
-                    abort(403, 'You can only message students in your semester or your professors.');
-                }
-            }
+            abort_unless($this->canDirect($user, $targetUser), 403, 'You can only message your classmates and teachers.');
 
             // Direct messages between current user and target user
             $messages = Message::where(function ($q) use ($user, $targetId) {
@@ -162,7 +182,7 @@ class MessageController extends Controller
                 $q->where('user_id', $targetId)->where('recipient_id', $user->id);
             })
             ->with('user:id,name,avatar_path,role')
-            ->orderBy('created_at', 'asc')
+            ->orderByDesc('id')
             ->take(80)
             ->get();
 
@@ -177,6 +197,7 @@ class MessageController extends Controller
             $userSemId = $user->resolveSemesterId();
 
             if (! $user->isAdmin()) {
+                abort_unless($user->isStudent(), 403);
                 if ((int) $userSemId !== (int) $targetId && (int) $targetId !== 0) {
                     abort(403, 'You can only view chat for your assigned semester.');
                 }
@@ -190,7 +211,7 @@ class MessageController extends Controller
             }
 
             $messages = $query->with('user:id,name,avatar_path,role')
-                ->orderBy('created_at', 'asc')
+                ->orderByDesc('id')
                 ->take(80)
                 ->get();
 
@@ -206,13 +227,13 @@ class MessageController extends Controller
             $messages = Message::where('subject_id', $subject->id)
                 ->whereNull('recipient_id')
                 ->with('user:id,name,avatar_path,role')
-                ->orderBy('created_at', 'asc')
+                ->orderByDesc('id')
                 ->take(80)
                 ->get();
         }
 
-        // Format and append attachment full URL
-        $formatted = $messages->map(function ($m) {
+        // Newest 80, shown oldest first.
+        $formatted = $messages->reverse()->values()->map(function ($m) {
             return [
                 'id' => $m->id,
                 'user_id' => $m->user_id,
@@ -220,11 +241,11 @@ class MessageController extends Controller
                 'subject_id' => $m->subject_id,
                 'semester_id' => $m->semester_id,
                 'content' => $m->content,
-                'attachment_url' => $m->attachment_path ? Storage::disk('public')->url($m->attachment_path) : null,
+                'attachment_url' => $m->attachment_path ? route('chat.file', $m->id) : null,
                 'attachment_name' => $m->attachment_name,
                 'is_announcement' => (bool) $m->is_announcement,
                 'is_pinned' => (bool) $m->is_pinned,
-                'created_at' => $m->created_at->format('H:i • M d'),
+                'created_at' => $m->created_at->toIso8601String(),
                 'user' => [
                     'id' => $m->user->id,
                     'name' => $m->user->name,
@@ -247,13 +268,13 @@ class MessageController extends Controller
             'type' => 'required|in:subject,direct,semester',
             'target_id' => 'required|integer',
             'content' => 'nullable|string|max:4000',
-            'attachment' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif|max:5120', // max 5MB image
+            'attachment' => 'nullable|file|max:20480|extensions:jpg,jpeg,png,webp,gif,heic,pdf,doc,docx,ppt,pptx,xls,xlsx,csv,txt,zip,rar,7z,mp3,m4a,ogg,mp4,py,r,ipynb,java,c,cpp,js,sh,sql,fasta,fa,fastq,json,md',
         ]);
 
         $content = trim($request->input('content', ''));
 
         if (empty($content) && ! $request->hasFile('attachment')) {
-            return response()->json(['error' => 'Message or image is required.'], 422);
+            return response()->json(['error' => 'Write a message or attach a file.'], 422);
         }
 
         // Strict Link Safety: Sanitize illegal schemes like javascript: or data:
@@ -271,11 +292,7 @@ class MessageController extends Controller
             $targetUser = User::findOrFail($request->target_id);
 
             // Student Direct Message Guard
-            if ($user->isStudent()) {
-                if (! $targetUser->isAdmin() && ! $user->matchesSemesterOfUser($targetUser)) {
-                    abort(403, 'You can only message students in your semester or your professors.');
-                }
-            }
+            abort_unless($this->canDirect($user, $targetUser), 403, 'You can only message your classmates and teachers.');
 
             $data['recipient_id'] = $request->target_id;
             $data['subject_id'] = null;
@@ -285,6 +302,7 @@ class MessageController extends Controller
             $userSemId = $user->resolveSemesterId();
 
             if (! $user->isAdmin()) {
+                abort_unless($user->isStudent(), 403);
                 if ((int) $userSemId !== (int) $request->target_id && (int) $request->target_id !== 0) {
                     abort(403, 'You can only post to your assigned semester chat.');
                 }
@@ -308,7 +326,7 @@ class MessageController extends Controller
 
         if ($request->hasFile('attachment')) {
             $file = $request->file('attachment');
-            $path = $file->store('chat_attachments', 'public');
+            $path = $file->store('chat_attachments', 'local');
             $data['attachment_path'] = $path;
             $data['attachment_name'] = $file->getClientOriginalName();
         }
@@ -323,9 +341,9 @@ class MessageController extends Controller
             'subject_id' => $message->subject_id,
             'semester_id' => $message->semester_id,
             'content' => $message->content,
-            'attachment_url' => $message->attachment_path ? Storage::disk('public')->url($message->attachment_path) : null,
+            'attachment_url' => $message->attachment_path ? route('chat.file', $message->id) : null,
             'attachment_name' => $message->attachment_name,
-            'created_at' => $message->created_at->format('H:i • M d'),
+            'created_at' => $message->created_at->toIso8601String(),
             'user' => [
                 'id' => $message->user->id,
                 'name' => $message->user->name,
@@ -346,5 +364,76 @@ class MessageController extends Controller
             ->count();
 
         return response()->json(['unread_count' => $count]);
+    }
+
+    private function canDirect(User $user, User $target): bool
+    {
+        if ($user->isAdmin() || $target->isAdmin()) {
+            return true;
+        }
+        if ($user->isTeacher() || $target->isTeacher()) {
+            [$teacher, $other] = $user->isTeacher() ? [$user, $target] : [$target, $user];
+
+            return $other->isStudent() && \App\Models\Enrollment::where('user_id', $other->id)->where('status', 'active')
+                ->whereIn('subject_id', $teacher->teachingSubjects()->pluck('subjects.id'))->exists();
+        }
+
+        return $user->isStudent() && $target->isStudent() && $user->matchesSemesterOfUser($target);
+    }
+
+    private function canSee(User $user, Message $message): bool
+    {
+        if ($user->isAdmin() || $message->user_id === $user->id) {
+            return true;
+        }
+        if ($message->recipient_id) {
+            return $message->recipient_id === $user->id;
+        }
+        if ($message->subject_id) {
+            return $user->canAccessSubject($message->subject_id);
+        }
+
+        return $user->isStudent() && (int) $message->semester_id === (int) $user->resolveSemesterId();
+    }
+
+    /** Attachments are private: only people in that conversation can open them. */
+    public function file(Message $message)
+    {
+        abort_unless($this->canSee(auth()->user(), $message), 403);
+        abort_unless($message->attachment_path, 404);
+
+        // New files are private; older ones still sit on the public disk.
+        $disk = Storage::disk('local')->exists($message->attachment_path) ? 'local' : 'public';
+        abort_unless(Storage::disk($disk)->exists($message->attachment_path), 404);
+        $path = Storage::disk($disk)->path($message->attachment_path);
+        $mime = mime_content_type($path) ?: 'application/octet-stream';
+        $inline = in_array($mime, ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'], true)
+            && ! request()->boolean('download');
+        $name = $message->attachment_name ?: basename($path);
+
+        return response()->file($path, [
+            'Content-Type' => $inline ? $mime : 'application/octet-stream',
+            'Content-Disposition' => \Symfony\Component\HttpFoundation\HeaderUtils::makeDisposition(
+                $inline ? 'inline' : 'attachment', $name, str_replace(['%', '/', '\\'], '_', \Illuminate\Support\Str::ascii($name)) ?: 'file'
+            ),
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    public function destroy(Message $message): JsonResponse
+    {
+        $user = auth()->user();
+        abort_unless($message->user_id === $user->id || $user->isAdmin()
+            || ($message->subject_id && $user->managesSubject($message->subject_id)), 403);
+        $message->delete();
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function togglePin(Message $message): JsonResponse
+    {
+        $message->update(['is_pinned' => ! $message->is_pinned]);
+
+        return response()->json(['is_pinned' => $message->is_pinned]);
     }
 }

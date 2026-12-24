@@ -12,17 +12,21 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
-    Route::get('register', [RegisteredUserController::class, 'create'])
+    // Registration opens only from the "Register" button on the main page, so a
+    // typed or shared /register address still lands on the sign-in screen.
+    Route::get('register', fn (\Illuminate\Http\Request $request, RegisteredUserController $controller) => $request->header('X-Inertia')
+        ? $controller->create()
+        : redirect('/'))
         ->name('register');
 
     Route::post('register', [RegisteredUserController::class, 'store']);
 
-    Route::get('login', [AuthenticatedSessionController::class, 'create'])
+    Route::get('login', fn () => redirect('/')->with(session()->only(['status', 'info', 'device_blocked'])))
         ->name('login');
 
     Route::post('login', [AuthenticatedSessionController::class, 'store']);
 
-    Route::get('admin/login', [AuthenticatedSessionController::class, 'createAdmin'])
+    Route::get('admin/login', fn () => redirect('/'))
         ->name('admin.login');
 
     Route::post('admin/login', [AuthenticatedSessionController::class, 'storeAdmin']);

@@ -96,17 +96,17 @@ class DocumentController extends Controller
         $user = auth()->user();
 
         // Check scheduled release
-        if (! $user->isAdmin() && $document->published_at && $document->published_at->isFuture()) {
+        if (! $user->managesSubject($document->subject_id) && $document->published_at && $document->published_at->isFuture()) {
             abort(403, 'This material is scheduled to be released on '.$document->published_at->format('M d, Y h:i A').'.');
         }
 
         // Staged pending documents are only accessible to administrators
-        if (! $user->isAdmin() && empty($document->subject_id) && ! $document->is_universal) {
+        if (! $user->managesSubject($document->subject_id) && empty($document->subject_id) && ! $document->is_universal) {
             abort(403, 'This document is staged in the pending cabinet and not yet published to any class.');
         }
 
         // Check access
-        if (! $user->isAdmin() && ! $document->is_universal) {
+        if (! $user->managesSubject($document->subject_id) && ! $document->is_universal) {
             if (! $user->canAccessSubject($document->subject)) {
                 abort(403, 'You do not have access to this document.');
             }
@@ -114,7 +114,7 @@ class DocumentController extends Controller
             if (! $document->is_downloadable) {
                 abort(403, 'This document is view-only and cannot be downloaded.');
             }
-        } elseif (! $user->isAdmin() && $document->is_universal && ! $document->is_downloadable) {
+        } elseif (! $user->managesSubject($document->subject_id) && $document->is_universal && ! $document->is_downloadable) {
             abort(403, 'This document is view-only and cannot be downloaded.');
         }
 
@@ -139,17 +139,17 @@ class DocumentController extends Controller
         $user = auth()->user();
 
         // Check scheduled release
-        if (! $user->isAdmin() && $document->published_at && $document->published_at->isFuture()) {
+        if (! $user->managesSubject($document->subject_id) && $document->published_at && $document->published_at->isFuture()) {
             abort(403, 'This material is scheduled to be released on '.$document->published_at->format('M d, Y h:i A').'.');
         }
 
         // Staged pending documents are only accessible to administrators
-        if (! $user->isAdmin() && empty($document->subject_id) && ! $document->is_universal) {
+        if (! $user->managesSubject($document->subject_id) && empty($document->subject_id) && ! $document->is_universal) {
             abort(403, 'This document is staged in the pending cabinet and not yet published to any class.');
         }
 
         // Check access
-        if (! $user->isAdmin() && ! $document->is_universal) {
+        if (! $user->managesSubject($document->subject_id) && ! $document->is_universal) {
             if (! $user->canAccessSubject($document->subject)) {
                 abort(403, 'You do not have access to this document.');
             }
@@ -175,17 +175,17 @@ class DocumentController extends Controller
         $user = auth()->user();
 
         // Check scheduled release
-        if (! $user->isAdmin() && $document->published_at && $document->published_at->isFuture()) {
+        if (! $user->managesSubject($document->subject_id) && $document->published_at && $document->published_at->isFuture()) {
             abort(403, 'This material is scheduled to be released on '.$document->published_at->format('M d, Y h:i A').'.');
         }
 
         // Staged pending documents are only accessible to administrators
-        if (! $user->isAdmin() && empty($document->subject_id) && ! $document->is_universal) {
+        if (! $user->managesSubject($document->subject_id) && empty($document->subject_id) && ! $document->is_universal) {
             abort(403, 'This document is staged in the pending cabinet and not yet published to any class.');
         }
 
         // Check access
-        if (! $user->isAdmin() && ! $document->is_universal) {
+        if (! $user->managesSubject($document->subject_id) && ! $document->is_universal) {
             if (! $user->canAccessSubject($document->subject)) {
                 abort(403, 'You do not have access to this document.');
             }

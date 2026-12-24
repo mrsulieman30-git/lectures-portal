@@ -188,6 +188,43 @@ class User extends Authenticatable
         return ! $this->isFemale();
     }
 
+    public function isTeacher(): bool
+    {
+        return $this->role === 'teacher';
+    }
+
+    /** Admin, teacher or university representative. */
+    public function isStaff(): bool
+    {
+        return in_array($this->role, ['admin', 'teacher', 'university'], true);
+    }
+
+    public function teachingSubjects(): BelongsToMany
+    {
+        return $this->belongsToMany(Subject::class, 'subject_teacher')->withTimestamps();
+    }
+
+    /** Full control of a subject: the admin, or a teacher assigned to it. */
+    public function managesSubject(Subject|int|null $subject): bool
+    {
+        if ($this->isAdmin()) {
+            return true;
+        }
+        $id = $subject instanceof Subject ? $subject->id : $subject;
+
+        return $id && $this->isTeacher() && $this->teachingSubjects()->whereKey($id)->exists();
+    }
+
+    public function homeRoute(): string
+    {
+        return match ($this->role) {
+            'admin' => 'admin.dashboard',
+            'teacher' => 'teaching.index',
+            'university' => config('portal.academics') ? 'results.index' : 'profile.edit',
+            default => 'dashboard',
+        };
+    }
+
     public function isAssistant(): bool
     {
         return $this->role === 'assistant';
@@ -400,6 +437,12 @@ class User extends Authenticatable
         }
 
         $subjectId = $subject instanceof Subject ? $subject->id : $subject;
+        if ($this->isTeacher()) {
+            return $this->managesSubject($subjectId);
+        }
+        if (! $this->isStudent()) {
+            return false;
+        }
         $subjectModel = $subject instanceof Subject ? $subject : Subject::with('semester')->find($subjectId);
 
         if (! $subjectModel) {
@@ -428,6 +471,10 @@ class User extends Authenticatable
         if ($this->isAdmin()) {
             return Subject::query();
         }
+        if ($this->isTeacher()) {
+            return Subject::active()->whereHas('teachers', fn ($q) => $q->whereKey($this->id));
+        }
+
 
         $semId = $this->resolveSemesterId();
         $userSem = trim((string) $this->semester);

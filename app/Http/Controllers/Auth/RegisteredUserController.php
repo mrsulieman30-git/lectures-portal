@@ -41,7 +41,7 @@ class RegisteredUserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|lowercase|email|max:255|unique:'.User::class,
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'role' => 'required|in:student,university',
+            'role' => 'required|in:student'.(config('portal.academics') ? ',teacher' : ''),
             'gender' => 'nullable|in:male,female',
             'university_id' => 'nullable|exists:universities,id',
             'semester_id' => 'nullable|exists:semesters,id',
@@ -69,6 +69,6 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
 
-        return redirect()->route('login')->with('status', 'Registration submitted successfully! Your account is waiting for confirmation and approval from the administrator (Dr. Mohammad Sulieman). You can sign in once your account has been approved.');
+        return redirect()->route('welcome')->with('status', 'Registration submitted. You can sign in once the administrator has approved your account.');
     }
 }

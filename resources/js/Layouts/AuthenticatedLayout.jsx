@@ -55,6 +55,19 @@ export default function AuthenticatedLayout({ header, children }) {
     }, [flash]);
 
     const isAdmin = user?.role === 'admin';
+    const { portal } = usePage().props;
+
+    // Links shared by the desktop and mobile menus: [route name, label].
+    const messagesLink = ['chat.index', 'Messages'];
+    const roleLinks = {
+        admin: [messagesLink, ['teaching.index', 'Teaching'], ...(portal.academics ? [['results.index', 'Results']] : [])],
+        teacher: [['teaching.index', 'My Subjects'], ['schedule.index', 'Schedule'], messagesLink],
+        university: [...(portal.academics ? [['results.index', 'Marks & Results']] : []), messagesLink],
+        student: [
+            ['dashboard', t('myDashboard')], ['library.index', t('universalLibrary', 'Library')], ['schedule.index', t('lectureSchedule')],
+            ['notes.index', t('studyNotes')], ...(portal.academics ? [['results.mine', 'My Results']] : []), messagesLink,
+        ],
+    }[user?.role] || [];
     const isFemale = user?.gender === 'female';
 
     const isAcademicsActive = route().current('admin.universities.*') || 
@@ -84,7 +97,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                 <ApplicationLogo className="w-9 h-9 group-hover:scale-105 transition-all" />
                                 <div>
                                     <span className="font-bold text-slate-900 dark:text-white tracking-tight text-base block leading-none">
-                                        {t('appName')}
+                                        {portal.academics ? portal.name : t('appName')}
                                     </span>
                                     <span className="text-[10px] font-semibold uppercase tracking-wider text-[#ff5e36] font-mono mt-0.5 block flex items-center gap-1">
                                         {t('cabinetOS')}
@@ -131,6 +144,30 @@ export default function AuthenticatedLayout({ header, children }) {
                                         >
                                             {t('students')}
                                         </NavLink>
+
+                                        {/* Classroom Dropdown: messages, teaching and results */}
+                                        <Dropdown>
+                                            <Dropdown.Trigger>
+                                                <button
+                                                    type="button"
+                                                    className={`h-9 shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-150 active:scale-95 select-none whitespace-nowrap ${
+                                                        roleLinks.some(([name]) => route().current(name))
+                                                            ? 'bg-gradient-to-r from-[#ff5e36] to-[#e04822] text-white shadow-sm shadow-[#ff5e36]/25 font-bold'
+                                                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10'
+                                                    }`}
+                                                >
+                                                    <span>Classroom</span>
+                                                    <ChevronDown className="w-3.5 h-3.5 shrink-0" />
+                                                </button>
+                                            </Dropdown.Trigger>
+                                            <Dropdown.Content align="left" width="w-48" contentClasses="p-1.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 rounded-2xl shadow-xl space-y-0.5">
+                                                {roleLinks.map(([name, label]) => (
+                                                    <Dropdown.Link key={name} href={route(name)} className="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                                                        {label}
+                                                    </Dropdown.Link>
+                                                ))}
+                                            </Dropdown.Content>
+                                        </Dropdown>
 
                                         {/* Academics Dropdown */}
                                         <Dropdown>
@@ -284,31 +321,9 @@ export default function AuthenticatedLayout({ header, children }) {
                                     </>
                                 ) : (
                                     <>
-                                        <NavLink
-                                            href={route('dashboard')}
-                                            active={route().current('dashboard')}
-                                            className="px-4.5 text-sm lg:text-base font-bold tracking-tight"
-                                        >
-                                            {t('myDashboard')}
-                                        </NavLink>
-                                        <NavLink
-                                            href={route('library.index')}
-                                            active={route().current('library.*')}
-                                        >
-                                            {t('universalLibrary', 'Library')}
-                                        </NavLink>
-                                        <NavLink
-                                            href={route('schedule.index')}
-                                            active={route().current('schedule.*')}
-                                        >
-                                            {t('lectureSchedule')}
-                                        </NavLink>
-                                        <NavLink
-                                            href={route('notes.index')}
-                                            active={route().current('notes.*')}
-                                        >
-                                            {t('studyNotes')}
-                                        </NavLink>
+                                        {roleLinks.map(([name, label]) => (
+                                            <NavLink key={name} href={route(name)} active={route().current(name)}>{label}</NavLink>
+                                        ))}
                                     </>
                                 )}
                             </div>
@@ -362,7 +377,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                                 {user.email}
                                             </div>
                                             <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#ff5e36]/10 text-[#ff5e36]">
-                                                {isAdmin ? t('administrator') : isFemale ? 'Female Student' : t('student')}
+                                                {isAdmin ? t('administrator') : user?.role === 'teacher' ? 'Teacher' : user?.role === 'university' ? 'University Representative' : isFemale ? 'Female Student' : t('student')}
                                             </div>
                                         </div>
 
@@ -549,56 +564,16 @@ export default function AuthenticatedLayout({ header, children }) {
                                             <ChevronDown className="w-3.5 h-3.5 -rotate-90 text-slate-400" />
                                         )}
                                     </ResponsiveNavLink>
+
+                                    {roleLinks.map(([name, label]) => (
+                                        <ResponsiveNavLink key={name} href={route(name)} active={route().current(name)} className="py-2.5">{label}</ResponsiveNavLink>
+                                    ))}
                                 </>
                             ) : (
                                 <>
-                                    <ResponsiveNavLink 
-                                        href={route('dashboard')} 
-                                        active={route().current('dashboard')}
-                                        className="py-3 px-4 flex items-center justify-between"
-                                    >
-                                        <div className="flex items-center gap-3">
-                                            <LayoutDashboard className="w-4 h-4 shrink-0 text-[#ff5e36]" />
-                                            <span>{t('myDashboard')}</span>
-                                        </div>
-                                        <ChevronDown className="w-3.5 h-3.5 -rotate-90 text-slate-400" />
-                                    </ResponsiveNavLink>
-
-                                    <ResponsiveNavLink 
-                                        href={route('library.index')} 
-                                        active={route().current('library.*')}
-                                        className="py-3 px-4 flex items-center justify-between"
-                                    >
-                                        <div className="flex items-center gap-3">
-                                            <BookOpen className="w-4 h-4 shrink-0 text-amber-500" />
-                                            <span>{t('universalLibrary', 'Library')}</span>
-                                        </div>
-                                        <ChevronDown className="w-3.5 h-3.5 -rotate-90 text-slate-400" />
-                                    </ResponsiveNavLink>
-
-                                    <ResponsiveNavLink 
-                                        href={route('schedule.index')} 
-                                        active={route().current('schedule.*')}
-                                        className="py-3 px-4 flex items-center justify-between"
-                                    >
-                                        <div className="flex items-center gap-3">
-                                            <Calendar className="w-4 h-4 shrink-0 text-cyan-500" />
-                                            <span>{t('lectureSchedule')}</span>
-                                        </div>
-                                        <ChevronDown className="w-3.5 h-3.5 -rotate-90 text-slate-400" />
-                                    </ResponsiveNavLink>
-
-                                    <ResponsiveNavLink 
-                                        href={route('notes.index')} 
-                                        active={route().current('notes.*')}
-                                        className="py-3 px-4 flex items-center justify-between"
-                                    >
-                                        <div className="flex items-center gap-3">
-                                            <FileEdit className="w-4 h-4 shrink-0 text-emerald-500" />
-                                            <span>{t('studyNotes')}</span>
-                                        </div>
-                                        <ChevronDown className="w-3.5 h-3.5 -rotate-90 text-slate-400" />
-                                    </ResponsiveNavLink>
+                                    {roleLinks.map(([name, label]) => (
+                                        <ResponsiveNavLink key={name} href={route(name)} active={route().current(name)} className="py-2.5">{label}</ResponsiveNavLink>
+                                    ))}
                                 </>
                             )}
                         </div>
@@ -665,6 +640,9 @@ export default function AuthenticatedLayout({ header, children }) {
             {/* Dashboard Footer */}
             <footer className="border-t border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md py-5 text-xs text-slate-500 dark:text-slate-400 mt-auto">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+                    {portal.academics ? (
+                        <p>Developed by Mohamad Sulieman for the University of Bahri Bioinformatics Diploma, Batch 7.</p>
+                    ) : (<>
                     <p>
                         &copy; {new Date().getFullYear()} <strong className="text-slate-800 dark:text-slate-200">Mohammad Sulieman</strong>. All rights reserved.
                     </p>
@@ -678,6 +656,7 @@ export default function AuthenticatedLayout({ header, children }) {
                             Dr. Mohammad Sulieman CV &amp; Medical Blog
                         </a>
                     </div>
+                    </>)}
                 </div>
             </footer>
 

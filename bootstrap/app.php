@@ -24,16 +24,29 @@ return Application::configure(basePath: dirname(__DIR__))
             TrackActivity::class,
         ]);
 
+        $middleware->redirectGuestsTo('/');
+
         $middleware->validateCsrfTokens(except: [
             'documents/*/stream',
         ]);
 
         $middleware->alias([
             'admin' => AdminMiddleware::class,
+            'agent' => \App\Http\Middleware\AgentMiddleware::class,
             'approved' => ApprovedMiddleware::class,
+            'academics' => \App\Http\Middleware\AcademicsMiddleware::class,
+            'manages' => \App\Http\Middleware\ManagesSubjectMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Mistyped or stale addresses lead back to the main page.
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e, Request $request) {
+            if ($request->route() === null && $request->isMethod('GET') && ! $request->expectsJson() && ! $request->is('api/*', 'storage/*', 'build/*')
+                && pathinfo($request->path(), PATHINFO_EXTENSION) === '') {
+                return redirect('/');
+            }
+        });
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

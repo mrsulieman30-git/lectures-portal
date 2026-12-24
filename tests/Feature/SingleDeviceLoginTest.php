@@ -82,7 +82,7 @@ class SingleDeviceLoginTest extends TestCase
         ]);
 
         $this->assertGuest();
-        $response->assertRedirect(route('login'));
+        $response->assertRedirect(route('welcome'));
         $response->assertSessionHas('device_blocked');
 
         $blockedData = session('device_blocked');

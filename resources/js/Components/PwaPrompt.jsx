@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Download, X, Smartphone, Share2, PlusSquare, Sparkles, CheckCircle, MoreVertical } from 'lucide-react';
 
-export default function PwaPrompt() {
+export default function PwaPrompt({ portal }) {
     const [deferredPrompt, setDeferredPrompt] = useState(null);
     const [showPrompt, setShowPrompt] = useState(false);
     const [isIos, setIsIos] = useState(false);
@@ -29,14 +29,14 @@ export default function PwaPrompt() {
         const handleBeforeInstallPrompt = (e) => {
             e.preventDefault();
             setDeferredPrompt(e);
-            setShowPrompt(true);
+            if (!localStorage.getItem('pwa_prompt_dismissed')) setShowPrompt(true);
         };
 
         window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
 
-        // Always show the prompt on mobile after 1.5 seconds if not installed
+        // Offer it on phones after 1.5 seconds; on desktop only when the browser says it can install
         const timer = setTimeout(() => {
-            if (!sessionStorage.getItem('pwa_prompt_dismissed')) {
+            if (/android|iphone|ipad|ipod/.test(userAgent) && !localStorage.getItem('pwa_prompt_dismissed')) {
                 setShowPrompt(true);
             }
         }, 1500);
@@ -64,10 +64,11 @@ export default function PwaPrompt() {
     const handleDismiss = () => {
         setShowPrompt(false);
         setShowManualGuide(false);
-        sessionStorage.setItem('pwa_prompt_dismissed', 'true');
+        localStorage.setItem('pwa_prompt_dismissed', 'true');
     };
 
-    if (isStandalone || !showPrompt) {
+    // Never cover the message box.
+    if (isStandalone || !showPrompt || window.location.pathname === '/messages') {
         return null;
     }
 
@@ -99,7 +100,7 @@ export default function PwaPrompt() {
                     <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
                             <h4 className="text-xs sm:text-sm font-bold tracking-tight text-slate-900 dark:text-white truncate">
-                                Install Dr. Sulieman Portal App
+                                {portal?.academics ? 'Install the Batch 7 app' : 'Install Dr. Sulieman Portal App'}
                             </h4>
                             <button
                                 onClick={handleDismiss}
@@ -110,7 +111,7 @@ export default function PwaPrompt() {
                             </button>
                         </div>
                         <p className="mt-0.5 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-snug">
-                            Instant access to hematology lectures & offline course cabinets on your home screen.
+                            {portal?.academics ? 'Open your lessons and assignments from your home screen.' : 'Instant access to hematology lectures & offline course cabinets on your home screen.'}
                         </p>
 
                         {/* Manual Guide Expand */}

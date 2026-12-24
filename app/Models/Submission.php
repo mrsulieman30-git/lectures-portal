@@ -12,6 +12,7 @@ class Submission extends Model
         'user_id',
         'file_path',
         'file_name',
+        'code_language',
         'text_content',
         'ocr_text',
         'ai_probability',
@@ -104,5 +105,10 @@ class Submission extends Model
         }
 
         return null;
+    }
+
+    public function files()
+    {
+        return $this->hasMany(SubmissionFile::class);
     }
 }

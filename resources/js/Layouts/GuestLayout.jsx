@@ -1,8 +1,9 @@
 import ApplicationLogo from '@/Components/ApplicationLogo';
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { LanguageSwitcher } from '@/Context/LanguageContext';
 
 export default function GuestLayout({ children }) {
+    const { portal } = usePage().props;
     return (
         <div className="relative min-h-screen flex flex-col justify-between bg-slate-950 text-slate-100 overflow-x-hidden selection:bg-orange-500 selection:text-white">
             {/* Ambient Background Glows */}
@@ -25,7 +26,7 @@ export default function GuestLayout({ children }) {
                     <ApplicationLogo className="w-11 h-11 group-hover:scale-105 transition-transform duration-300" />
                     <div>
                         <span className="font-heading font-black text-lg sm:text-xl tracking-tight text-white block leading-none">
-                            LECTURE <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">PORTAL</span>
+                            {portal.academics ? portal.name : <>LECTURE <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">PORTAL</span></>}
                         </span>
                         <span className="text-[10px] tracking-widest uppercase font-semibold text-slate-400">
                             Academic OS
@@ -47,6 +48,9 @@ export default function GuestLayout({ children }) {
 
             {/* Subtle Footer */}
             <footer className="relative z-10 py-6 text-center text-xs text-slate-400">
+                {portal.academics ? (
+                    <p>Developed by Mohamad Sulieman for the University of Bahri Bioinformatics Diploma, Batch 7.</p>
+                ) : (
                 <p>
                     &copy; {new Date().getFullYear()} <strong className="text-white">Mohammad Sulieman</strong>. All rights reserved. &bull;{' '}
                     <a 
@@ -58,6 +62,7 @@ export default function GuestLayout({ children }) {
                         Dr. Mohammad Sulieman CV &amp; Medical Blog
                     </a>
                 </p>
+                )}
             </footer>
         </div>
     );

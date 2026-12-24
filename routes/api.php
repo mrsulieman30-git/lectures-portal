@@ -17,7 +17,7 @@ Route::prefix('agent')->group(function () {
     Route::post('/login', [AgentController::class, 'login']);
 
     // 2. Protected Agent Endpoints (Bearer Token Authenticated)
-    Route::middleware('auth:sanctum')->group(function () {
+    Route::middleware(['auth:sanctum', 'agent'])->group(function () {
         Route::get('/me', [AgentController::class, 'me']);
         Route::get('/status', [AgentController::class, 'status']);
         Route::get('/subjects', [AgentController::class, 'subjects']);

@@ -1,5 +1,6 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, Link, useForm, router } from '@inertiajs/react';
+import LessonLinks from '@/Components/LessonLinks';
+import { Head, Link, useForm, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { 
     BookOpen, 
@@ -40,7 +41,9 @@ import FileUploadZone from '@/Components/FileUploadZone';
 import RichTextEditor from '@/Components/RichTextEditor';
 import RichTextRenderer from '@/Components/RichTextRenderer';
 
-export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniversities = [] }) {
+export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniversities = [], teachers = [], availableTeachers = [], links = [] }) {
+    const { auth, portal } = usePage().props;
+    const isAdmin = auth.user.role === 'admin';
     const [activeTab, setActiveTab] = useState('documents');
     const [showUploadModal, setShowUploadModal] = useState(false);
     const [showAssignmentModal, setShowAssignmentModal] = useState(false);
@@ -120,6 +123,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
         allow_resubmit: true,
         rubric: '',
         attachment: null,
+        type: 'standard',
+        code_language: '',
     });
 
     // Assignment Edit Form
@@ -138,6 +143,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
         allow_resubmit: true,
         rubric: '',
         attachment: null,
+        type: 'standard',
+        code_language: '',
     });
 
     // Bulletin Update Form
@@ -272,6 +279,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
             allow_resubmit: assign.allow_resubmit ?? true,
             rubric: assign.rubric || '',
             attachment: null,
+            type: assign.type || 'standard',
+            code_language: assign.code_language || '',
         });
     };
 
@@ -396,7 +405,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div className="flex items-center gap-3">
                         <Link
-                            href={route('admin.subjects.index')}
+                            href={isAdmin ? route('admin.subjects.index') : route('teaching.index')}
                             className="p-2.5 rounded-xl bg-white/80 hover:bg-white text-slate-600 transition-all shadow-sm border border-slate-200/80 hover:scale-105"
                         >
                             <ArrowLeft className="w-4 h-4" />
@@ -426,6 +435,13 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
+                        {portal.academics && (
+                            <>
+                                <Link href={route('teaching.marks', subject.id)} className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200">Marks</Link>
+                                <Link href={route('teaching.attendance', subject.id)} className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200">Attendance</Link>
+                            </>
+                        )}
+                        {isAdmin && (<>
                         <button
                             onClick={() => setShowTransferModal(true)}
                             className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200/80 dark:border-white/10 transition-all shadow-sm hover:scale-105 active:scale-95"
@@ -460,6 +476,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                         >
                             <Trash2 className="w-4 h-4" />
                         </button>
+                        </>)}
 
                         {(subject.documents || []).some(d => d.is_downloadable && !d.is_view_only) && (
                             <a
@@ -494,6 +511,33 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
             <div className="py-8">
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8 space-y-6">
 
+                    <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-slate-900 p-4 text-sm">
+                        <span className="font-black">Teachers: </span>
+                        {teachers.map((x) => x.name).join(', ') || 'none assigned yet'}
+                        {isAdmin && (
+                            <details className="mt-2">
+                                <summary className="cursor-pointer text-xs font-bold text-[#ff5e36]">Assign teachers</summary>
+                                <div className="mt-2 flex flex-wrap gap-3">
+                                    {availableTeachers.map((x) => {
+                                        const ids = teachers.map((y) => y.id);
+                                        const on = ids.includes(x.id);
+                                        return (
+                                            <label key={x.id} className="flex items-center gap-1.5">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={on}
+                                                    onChange={() => router.put(route('admin.subjects.teachers', subject.id), { teacher_ids: on ? ids.filter((id) => id !== x.id) : [...ids, x.id] }, { preserveScroll: true, preserveState: true })}
+                                                />
+                                                {x.name} <span className="text-xs text-slate-500">{x.email}</span>
+                                            </label>
+                                        );
+                                    })}
+                                    {availableTeachers.length === 0 && <p className="text-xs text-slate-500">No teacher accounts yet. Give a user the Teacher role on the users page, or approve a teacher registration.</p>}
+                                </div>
+                            </details>
+                        )}
+                    </div>
+
                     {/* Navigation Tabs in Liquid Glass Capsule */}
                     <div className="liquid-glass rounded-2xl p-1.5 border border-slate-200/80 dark:border-white/10 shadow-glass flex flex-wrap gap-2 text-xs sm:text-sm font-semibold">
                         <button
@@ -519,6 +563,17 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             Assignments ({(subject.assignments || []).length})
                         </button>
                         <button
+                            onClick={() => setActiveTab('links')}
+                            className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all ${
+                                activeTab === 'links'
+                                    ? 'bg-[#ff5e36] text-white shadow-sm shadow-[#ff5e36]/30 font-bold'
+                                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                            }`}
+                        >
+                            <Globe className="w-4 h-4" />
+                            Lesson Links ({links.length})
+                        </button>
+                        <button
                             onClick={() => setActiveTab('notices')}
                             className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all ${
                                 activeTab === 'notices'
@@ -540,6 +595,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             <Users className="w-4 h-4" />
                             Students ({(subject.active_students || []).length})
                         </button>
+                        {isAdmin && (
                         <button
                             onClick={() => setActiveTab('network')}
                             className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all ${
@@ -556,6 +612,7 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 {sharedCampuses.length}
                             </span>
                         </button>
+                        )}
                     </div>
 
                     {/* TAB 1: Documents Cabinet */}
@@ -866,6 +923,8 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                             )}
                         </div>
                     )}
+
+                    {activeTab === 'links' && <LessonLinks subjectId={subject.id} links={links} canManage />}
 
                     {/* TAB 4: Enrolled Students */}
                     {activeTab === 'students' && (
@@ -1464,6 +1523,22 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                 </div>
                             </div>
 
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                                    Assignment type
+                                    <select value={assignData.type} onChange={(e) => setAssignData('type', e.target.value)} className="mt-1 w-full rounded-2xl border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-sm">
+                                        <option value="standard">Files or written answer</option>
+                                        <option value="code">Coding (students submit code)</option>
+                                    </select>
+                                </label>
+                                {assignData.type === 'code' && (
+                                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                                        Programming language
+                                        <input value={assignData.code_language} onChange={(e) => setAssignData('code_language', e.target.value)} placeholder="Python, R, Java…" maxLength={30} className="mt-1 w-full rounded-2xl border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-sm" />
+                                    </label>
+                                )}
+                            </div>
+
                             {/* Optional Reference Attachment */}
                             <div>
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
@@ -1638,6 +1713,22 @@ export default function SubjectShow({ subject = {}, sharedCampuses = [], allUniv
                                     />
                                     {editAssignErrors.max_grade && <p className="text-xs text-rose-600">{editAssignErrors.max_grade}</p>}
                                 </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                                    Assignment type
+                                    <select value={editAssignData.type} onChange={(e) => setEditAssignData('type', e.target.value)} className="mt-1 w-full rounded-2xl border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-sm">
+                                        <option value="standard">Files or written answer</option>
+                                        <option value="code">Coding (students submit code)</option>
+                                    </select>
+                                </label>
+                                {editAssignData.type === 'code' && (
+                                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                                        Programming language
+                                        <input value={editAssignData.code_language} onChange={(e) => setEditAssignData('code_language', e.target.value)} placeholder="Python, R, Java…" maxLength={30} className="mt-1 w-full rounded-2xl border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-sm" />
+                                    </label>
+                                )}
                             </div>
 
                             {/* Replace Attachment */}

@@ -22,6 +22,7 @@ class Subject extends Model
         'original_subject_id',
         'color',
         'is_active',
+        'total_mark',
     ];
 
     protected $casts = [
@@ -154,5 +155,19 @@ class Subject extends Model
 
         return $count;
     }
-}
 
+    public function teachers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'subject_teacher')->withTimestamps();
+    }
+
+    public function links(): HasMany
+    {
+        return $this->hasMany(SubjectLink::class)->latest();
+    }
+
+    public function markComponents(): HasMany
+    {
+        return $this->hasMany(MarkComponent::class)->orderBy('id');
+    }
+}

@@ -1,5 +1,6 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, Link, useForm, router } from '@inertiajs/react';
+import SubmissionFiles from '@/Components/SubmissionFiles';
+import { Head, Link, useForm, router, usePage } from '@inertiajs/react';
 import { useState, useMemo } from 'react';
 import { 
     GraduationCap, 
@@ -35,6 +36,7 @@ export default function SubmissionsIndex({
     submissions = [], 
     missingStudents = [] 
 }) {
+    const isAdmin = usePage().props.auth.user.role === 'admin';
     // Robust fallback: use submissions prop or assignment.submissions relation
     const allSubmissions = useMemo(() => {
         if (Array.isArray(submissions) && submissions.length > 0) {
@@ -284,13 +286,13 @@ export default function SubmissionsIndex({
                             </a>
                         )}
 
-                        <Link
+                        {isAdmin && <Link
                             href={route('admin.agent-actions.index')}
                             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-400 border border-amber-500/30 text-xs font-bold transition-all"
                         >
                             <Bot className="w-4 h-4" />
                             <span>OpenClaw Approval Hub</span>
-                        </Link>
+                        </Link>}
                     </div>
                 </div>
             }
@@ -486,7 +488,9 @@ export default function SubmissionsIndex({
                                                             {/* File Attachment & Text */}
                                                             <td className="px-6 py-4 max-w-sm">
                                                                 <div className="space-y-1.5">
-                                                                    {sub.file_path && (
+                                                                    {sub.files?.length > 1 && <SubmissionFiles files={sub.files} />}
+
+                                                                    {sub.file_path && !(sub.files?.length > 1) && (
                                                                         <div className="flex items-center gap-2">
                                                                             {/* Mini thumbnail if image */}
                                                                             {isImageFile(sub.file_name || sub.file_path) && (
@@ -735,7 +739,9 @@ export default function SubmissionsIndex({
                             </div>
 
                             {/* Attached File display & inline preview */}
-                            {gradingSubmission.file_path && (
+                            {gradingSubmission.files?.length > 1 && <SubmissionFiles files={gradingSubmission.files} />}
+
+                            {gradingSubmission.file_path && !(gradingSubmission.files?.length > 1) && (
                                 <div className="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-900/40 space-y-3">
                                     <div className="flex items-center justify-between gap-3">
                                         <div className="flex items-center gap-2.5 truncate">
@@ -802,7 +808,7 @@ export default function SubmissionsIndex({
                             {gradingSubmission.text_content && (
                                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-white/10 space-y-2">
                                     <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                        <span>Student Notes / Written Response:</span>
+                                        <span>{assignment.type === 'code' ? `Code (${gradingSubmission.code_language || assignment.code_language || 'source'}):` : 'Student Notes / Written Response:'}</span>
                                         <button
                                             type="button"
                                             onClick={() => copyStudentText(gradingSubmission.text_content)}
@@ -821,7 +827,7 @@ export default function SubmissionsIndex({
                                             )}
                                         </button>
                                     </div>
-                                    <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/5 text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed max-h-48 overflow-y-auto">
+                                    <div dir={assignment.type === 'code' ? 'ltr' : 'auto'} className={`p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/5 text-xs text-slate-800 dark:text-slate-200 leading-relaxed overflow-auto ${assignment.type === 'code' ? 'font-mono whitespace-pre max-h-96' : 'whitespace-pre-wrap max-h-48'}`}>
                                         {gradingSubmission.text_content}
                                     </div>
                                 </div>

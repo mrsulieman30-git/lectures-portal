@@ -37,6 +37,12 @@ class HandleInertiaRequests extends Middleware
 
         return [
             ...parent::share($request),
+            'portal' => [
+                'edition' => config('portal.edition'),
+                'name' => config('portal.name'),
+                'tagline' => config('portal.tagline'),
+                'academics' => config('portal.academics'),
+            ],
             'auth' => [
                 'user' => $request->user(),
             ],

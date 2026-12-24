@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import InputError from '@/Components/InputError';
 import GuestLayout from '@/Layouts/GuestLayout';
 import TiltCard3D from '@/Components/TiltCard3D';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { 
     User, 
     Mail, 
@@ -22,6 +22,7 @@ import { useTranslation } from '@/Context/LanguageContext';
 
 export default function Register({ universities = [] }) {
     const { t } = useTranslation();
+    const { portal } = usePage().props;
     const [showPassword, setShowPassword] = useState(false);
 
     const firstUni = universities[0];
@@ -73,18 +74,35 @@ export default function Register({ universities = [] }) {
                         <div className="text-center mb-6">
                             <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/20 bg-rose-50 dark:bg-rose-950/40 px-3 py-1 text-xs font-semibold text-rose-600 dark:text-rose-400 mb-2">
                                 <Sparkles className="w-3.5 h-3.5 text-rose-500 animate-spin" style={{ animationDuration: '6s' }} />
-                                <span>{t('studentRegistrationTitle', 'Medical Student Registration')}</span>
+                                <span>{portal.academics ? portal.name : t('studentRegistrationTitle', 'Medical Student Registration')}</span>
                             </div>
                             <h2 className="text-2xl sm:text-3xl font-black font-heading text-slate-900 dark:text-white tracking-tight">
-                                {t('registerAsStudent', 'Register as New Student')}
+                                {portal.academics ? 'Create your account' : t('registerAsStudent', 'Register as New Student')}
                             </h2>
                             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
-                                {t('studentRegistrationSubtitle', "Join Dr. Mohammad Sulieman's official academic course cabinets & laboratory resources.")}
+                                {portal.academics ? 'The administrator approves new accounts before first sign in.' : t('studentRegistrationSubtitle', "Join Dr. Mohammad Sulieman's official academic course cabinets & laboratory resources.")}
                             </p>
                         </div>
 
                         {/* Registration Form */}
                         <form onSubmit={submit} className="space-y-4">
+                            {portal.academics && (
+                                <div className="grid grid-cols-2 gap-2">
+                                    {[['student', 'I am a student'], ['teacher', 'I am a teacher']].map(([value, label]) => (
+                                        <button
+                                            key={value}
+                                            type="button"
+                                            aria-pressed={data.role === value}
+                                            onClick={() => setData('role', value)}
+                                            className={`rounded-2xl border-2 py-2.5 text-sm font-bold ${data.role === value ? 'border-rose-500 bg-rose-500/10 text-rose-600' : 'border-slate-200 dark:border-white/10 text-slate-500'}`}
+                                        >
+                                            {label}
+                                        </button>
+                                    ))}
+                                    <InputError message={errors.role} className="col-span-2 text-xs" />
+                                </div>
+                            )}
+
                             {/* Full Name */}
                             <div>
                                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
@@ -248,7 +266,7 @@ export default function Register({ universities = [] }) {
                                     </div>
 
                                     {/* Student ID Number */}
-                                    <div>
+                                    {data.role === 'student' && <div>
                                         <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                                             {t('studentIdNumber', 'Student ID Number')} <span className="text-rose-500">*</span>
                                         </label>
@@ -268,7 +286,7 @@ export default function Register({ universities = [] }) {
                                             />
                                         </div>
                                         <InputError message={errors.student_id_no} className="mt-1 text-xs text-rose-500" />
-                                    </div>
+                                    </div>}
 
                                     {/* Semester Select */}
                                     <div>
@@ -382,7 +400,7 @@ export default function Register({ universities = [] }) {
                             <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-500/30 text-slate-700 dark:text-amber-200 text-xs flex items-start gap-2.5">
                                 <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                                 <p className="leading-relaxed text-[11px]">
-                                    {t('registrationApprovalNote', 'Registration Notice: All new student accounts are verified and approved by Dr. Mohammad Sulieman before course access is granted.')}
+                                    {portal.academics ? 'New accounts are approved by the administrator before first sign in.' : t('registrationApprovalNote', 'Registration Notice: All new student accounts are verified and approved by Dr. Mohammad Sulieman before course access is granted.')}
                                 </p>
                             </div>
 

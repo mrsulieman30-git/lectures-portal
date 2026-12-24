@@ -52,7 +52,7 @@ export default function Dashboard({
                             <Building2 className="w-3.5 h-3.5 text-slate-400" />
                             <span>{user.university?.name || 'Academic Portal'}</span>
                             <span>•</span>
-                            <span className="font-semibold text-slate-700 dark:text-slate-200">{user.semester || 'Fall 2026'}</span>
+                            <span className="font-semibold text-slate-700 dark:text-slate-200">{user.semester || user.semester_relation?.name || 'Fall 2026'}</span>
                             <span className="font-mono text-slate-400">({user.student_id_no || 'Student'})</span>
                         </p>
                     </div>

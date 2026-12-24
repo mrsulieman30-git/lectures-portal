@@ -1,0 +1,13 @@
+{
+  "name": "UOB Bioinformatics — Batch 7",
+  "short_name": "UOB Batch 7",
+  "description": "University of Bahri Bioinformatics Diploma, Batch 7: lessons, assignments, attendance and results.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff5e36",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

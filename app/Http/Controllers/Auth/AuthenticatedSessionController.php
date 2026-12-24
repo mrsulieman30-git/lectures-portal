@@ -29,81 +29,35 @@ class AuthenticatedSessionController extends Controller
     /**
      * Handle an incoming student authentication request.
      */
+    /** One sign-in for everyone; the account's role decides where it lands. */
     public function store(LoginRequest $request): RedirectResponse
     {
         $deviceCheck = $request->authenticateWithDevice();
 
         if ($deviceCheck['blocked']) {
-            return redirect()->route('login')->with('device_blocked', $deviceCheck['data']);
+            return redirect()->route('welcome')->with('device_blocked', $deviceCheck['data']);
         }
 
         $user = Auth::user();
 
-        // Enforce that student login is strictly for students
-        if (! $user->isStudent()) {
+        if (! $user->isAdmin() && $user->status !== 'approved') {
             Auth::guard('web')->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect()->route('admin.login')->with('info', 'Faculty and administrator accounts must sign in using the dedicated Faculty & Staff Portal.');
-        }
-
-        // If student registration is not yet approved by admin, log out and notify them
-        if ($user->status !== 'approved') {
-            Auth::guard('web')->logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return redirect()->route('login')->with('status', 'Your account registration is currently waiting for confirmation and approval from the administrator (Dr. Mohammad Sulieman). You will be able to log in once approved.');
+            return redirect()->route('welcome')->with('status', 'Your account is waiting for approval from the administrator. You will be able to sign in once it has been approved.');
         }
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->intended(route($user->homeRoute(), absolute: false));
     }
 
-    /**
-     * Display the faculty and administrator login view.
-     */
-    public function createAdmin(): Response
-    {
-        return Inertia::render('Auth/AdminLogin', [
-            'canResetPassword' => Route::has('password.request'),
-            'status' => session('status'),
-            'info' => session('info'),
-        ]);
-    }
-
-    /**
-     * Handle an incoming faculty/staff authentication request.
-     */
     public function storeAdmin(LoginRequest $request): RedirectResponse
     {
-        $deviceCheck = $request->authenticateWithDevice();
-
-        if ($deviceCheck['blocked']) {
-            return redirect()->route('admin.login')->with('device_blocked', $deviceCheck['data']);
-        }
-
-        $user = Auth::user();
-
-        // Enforce that admin portal is reserved for non-students (faculty, assistants, admins)
-        if ($user->isStudent()) {
-            Auth::guard('web')->logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return redirect()->route('login')->with('info', 'Student accounts must sign in via the Student Portal.');
-        }
-
-        $request->session()->regenerate();
-
-        return redirect()->intended(route('admin.dashboard', absolute: false));
+        return $this->store($request);
     }
 
-    /**
-     * Destroy an authenticated session.
-     */
     public function destroy(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();

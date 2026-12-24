@@ -315,7 +315,8 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                 <option value="">All Roles</option>
                                 <option value="student">Student</option>
                                 <option value="admin">Administrator</option>
-                                <option value="university">University Staff</option>
+                                <option value="teacher">Teacher</option>
+                                                <option value="university">University Representative</option>
                             </select>
 
                             <div className="flex gap-2">
@@ -748,7 +749,8 @@ export default function UsersIndex({ users = { data: [] }, universities = [], fi
                                                 className="w-full px-3.5 py-2.5 text-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-white rounded-xl focus:ring-2 focus:ring-[#ff5e36]/20 focus:border-[#ff5e36]"
                                             >
                                                 <option value="student">Student</option>
-                                                <option value="university">University Staff</option>
+                                                <option value="teacher">Teacher</option>
+                                                <option value="university">University Representative</option>
                                                 <option value="admin">Administrator</option>
                                             </select>
                                         </div>

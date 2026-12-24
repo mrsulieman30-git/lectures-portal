@@ -40,6 +40,14 @@ class AgentController extends Controller
             ], 401);
         }
 
+        // The agent API can read and grade every submission: administrators and assistants only.
+        if (! $user->isAdminOrAssistant()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'This account cannot use the agent API.',
+            ], 403);
+        }
+
         // Verify status is approved or active
         if ($user->status && $user->status !== 'approved') {
             return response()->json([

@@ -10,11 +10,13 @@ class AuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_login_screen_can_be_rendered(): void
+    public function test_main_page_is_the_only_login_screen(): void
     {
-        $response = $this->get('/login');
-
-        $response->assertStatus(200);
+        $this->get('/')->assertOk();
+        $this->get('/login')->assertRedirect('/');
+        $this->get('/admin/login')->assertRedirect('/');
+        $this->get('/dashboard')->assertRedirect('/');
+        $this->get('/some/mistyped/address')->assertRedirect('/');
     }
 
     public function test_users_can_authenticate_using_the_login_screen(): void
@@ -52,13 +54,6 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect('/');
     }
 
-    public function test_admin_login_screen_can_be_rendered(): void
-    {
-        $response = $this->get('/admin/login');
-
-        $response->assertStatus(200);
-    }
-
     public function test_admin_can_authenticate_using_admin_login_screen(): void
     {
         $admin = User::factory()->admin()->create();
@@ -72,31 +67,22 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect(route('admin.dashboard', absolute: false));
     }
 
-    public function test_admin_attempting_student_login_is_redirected_to_admin_portal(): void
+    public function test_every_role_signs_in_from_the_main_page(): void
     {
-        $admin = User::factory()->admin()->create();
+        foreach (['admin' => 'admin.dashboard', 'teacher' => 'teaching.index', 'student' => 'dashboard'] as $role => $home) {
+            $user = User::factory()->create(['role' => $role]);
 
-        $response = $this->post('/login', [
-            'email' => $admin->email,
-            'password' => 'password',
-        ]);
-
-        // Forced logout and redirected to dedicated faculty & staff portal
-        $this->assertGuest();
-        $response->assertRedirect(route('admin.login'));
+            $this->post('/login', ['email' => $user->email, 'password' => 'password'])
+                ->assertRedirect(route($home, absolute: false));
+            $this->post('/logout');
+        }
     }
 
-    public function test_student_attempting_admin_login_is_redirected_to_student_portal(): void
+    public function test_unapproved_accounts_cannot_sign_in(): void
     {
-        $student = User::factory()->create(['role' => 'student']);
+        $user = User::factory()->create(['role' => 'teacher', 'status' => 'pending']);
 
-        $response = $this->post('/admin/login', [
-            'email' => $student->email,
-            'password' => 'password',
-        ]);
-
-        // Forced logout and redirected to student portal
+        $this->post('/login', ['email' => $user->email, 'password' => 'password'])->assertRedirect(route('welcome'));
         $this->assertGuest();
-        $response->assertRedirect(route('login'));
     }
 }

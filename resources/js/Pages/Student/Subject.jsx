@@ -35,6 +35,8 @@ import {
 } from 'lucide-react';
 import { useTranslation } from '@/Context/LanguageContext';
 import CountdownTimer from '@/Components/CountdownTimer';
+import LessonLinks from '@/Components/LessonLinks';
+import SubmissionFiles from '@/Components/SubmissionFiles';
 import RichTextRenderer from '@/Components/RichTextRenderer';
 
 export default function StudentSubject({ 
@@ -42,7 +44,9 @@ export default function StudentSubject({
     enrolled = false, 
     isEnrolled = false, 
     submissionMap = {}, 
-    submissions = {} 
+    submissions = {},
+    links = [],
+    attendance = null,
 }) {
     const studentSubmissions = useMemo(() => {
         if (submissionMap && Object.keys(submissionMap).length > 0) {
@@ -143,9 +147,16 @@ export default function StudentSubject({
     const subjectColor = subject.color || '#FF5E36';
 
     const { data, setData, post, processing, reset, errors } = useForm({
-        file: null,
+        files: [],
         text_content: '',
+        code_language: '',
     });
+    const addFiles = (list) => {
+        const picked = Array.from(list || []);
+        setData((prev) => ({ ...prev, files: [...prev.files, ...picked].slice(0, 10) }));
+    };
+    const isCode = submittingAssignment?.type === 'code';
+    const uploadError = errors.submit || Object.entries(errors).find(([k]) => k.startsWith('files'))?.[1];
 
     const handleSubmitAssignment = (e) => {
         e.preventDefault();
@@ -270,6 +281,20 @@ export default function StudentSubject({
                             </div>
                         </div>
                     </TiltCard3D>
+
+                    {attendance && attendance.rate !== null && (
+                        <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-slate-900 p-4 text-sm">
+                            <span className="font-black">Your attendance: {attendance.rate}%</span>
+                            <span className="text-slate-500"> · present {attendance.present}, late {attendance.late}, absent {attendance.absent}, excused {attendance.excused}</span>
+                        </div>
+                    )}
+
+                    {links.length > 0 && (
+                        <div>
+                            <h3 className="font-black text-slate-900 dark:text-white mb-2">Lesson links</h3>
+                            <LessonLinks subjectId={subject.id} links={links} />
+                        </div>
+                    )}
 
                     {/* Guidelines & Bulletins Box */}
                     {(subject.updates || []).length > 0 && (
@@ -473,7 +498,7 @@ export default function StudentSubject({
                                                         Total Evaluated: <span className="font-bold text-slate-800 dark:text-slate-200 font-mono">{cumulativeStats.earnedPoints}</span> / <span className="font-mono">{cumulativeStats.maxGradedPoints} pts</span> ({cumulativeStats.totalGradedAssignments} of {cumulativeStats.totalAssignments} tasks evaluated)
                                                     </>
                                                 ) : (
-                                                    'Complete and turn in your assignments below. Your cumulative grade will automatically calculate as Dr. Mohammad Sulieman grades your work.'
+                                                    'Complete and turn in your assignments below. Your cumulative grade is calculated as your work is graded.'
                                                 )}
                                             </p>
 
@@ -618,7 +643,7 @@ export default function StudentSubject({
                                                                     "{submission.feedback}"
                                                                 </div>
                                                             )}
-                                                            {submission.file_path && (
+                                                            {submission.files?.length ? <SubmissionFiles files={submission.files} /> : (submission.file_path && (
                                                                 <a
                                                                     href={submission.file_url || `/submissions/${submission.id}/file`}
                                                                     target="_blank"
@@ -629,7 +654,7 @@ export default function StudentSubject({
                                                                     <span className="truncate max-w-[140px]">{submission.file_name || 'My Uploaded Work'}</span>
                                                                     <ExternalLink className="w-3 h-3 text-slate-400" />
                                                                 </a>
-                                                            )}
+                                                            ))}
                                                         </div>
                                                     ) : (
                                                         <div className="flex flex-col sm:items-end gap-1">
@@ -637,8 +662,8 @@ export default function StudentSubject({
                                                                 <CheckCircle2 className="w-3.5 h-3.5 text-amber-600" />
                                                                 {t('submittedPending')}
                                                             </span>
-                                                            <span className="text-[10px] text-slate-400">Under review by Dr. Mohammad Sulieman</span>
-                                                            {submission.file_path && (
+                                                            <span className="text-[10px] text-slate-400">Under review by your teacher</span>
+                                                            {submission.files?.length ? <SubmissionFiles files={submission.files} /> : (submission.file_path && (
                                                                 <a
                                                                     href={submission.file_url || `/submissions/${submission.id}/file`}
                                                                     target="_blank"
@@ -649,7 +674,7 @@ export default function StudentSubject({
                                                                     <span className="truncate max-w-[140px]">{submission.file_name || 'My Uploaded Work'}</span>
                                                                     <ExternalLink className="w-3 h-3 text-slate-400" />
                                                                 </a>
-                                                            )}
+                                                            ))}
                                                         </div>
                                                     )
                                                 ) : isDue && !assign.allow_late ? (
@@ -728,10 +753,8 @@ export default function StudentSubject({
                                             capture="environment"
                                             className="hidden"
                                             onChange={(e) => {
-                                                const file = e.target.files[0];
-                                                if (file) {
-                                                    setData('file', file);
-                                                }
+                                                addFiles(e.target.files);
+                                                e.target.value = '';
                                             }}
                                         />
                                     </label>
@@ -745,48 +768,56 @@ export default function StudentSubject({
                                         </div>
                                         <input
                                             type="file"
+                                            multiple
                                             className="hidden"
                                             onChange={(e) => {
-                                                const file = e.target.files[0];
-                                                if (file) {
-                                                    setData('file', file);
-                                                }
+                                                addFiles(e.target.files);
+                                                e.target.value = '';
                                             }}
                                         />
                                     </label>
                                 </div>
 
-                                {/* File selected indicator */}
-                                {data.file && (
-                                    <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs">
+                                {data.files.map((file, index) => (
+                                    <div key={`${file.name}-${index}`} className="flex items-center justify-between p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs">
                                         <div className="flex items-center gap-2 truncate">
                                             <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
-                                            <span className="font-semibold truncate">{data.file.name}</span>
-                                            <span className="text-[10px] font-mono text-emerald-600">({(data.file.size / 1024).toFixed(0)} KB)</span>
+                                            <span className="font-semibold truncate">{file.name}</span>
+                                            <span className="text-[10px] font-mono text-emerald-600">({(file.size / 1024).toFixed(0)} KB)</span>
                                         </div>
-                                        <button
-                                            type="button"
-                                            onClick={() => setData('file', null)}
-                                            className="text-xs text-rose-600 hover:underline font-bold shrink-0 ml-2"
-                                        >
+                                        <button type="button" onClick={() => setData('files', data.files.filter((_, i) => i !== index))} className="text-xs text-rose-600 hover:underline font-bold shrink-0 ml-2">
                                             Remove
                                         </button>
                                     </div>
-                                )}
+                                ))}
+                                <p className="text-[11px] text-slate-500">You can add up to 10 images or files, 20 MB each.</p>
 
-                                {errors.file && <p className="text-xs text-rose-600">{errors.file}</p>}
+                                {uploadError && <p className="text-xs text-rose-600">{uploadError}</p>}
                             </div>
 
                             <div>
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                                    {t('notesRepoLink')}
+                                    {isCode ? `Your code${submittingAssignment.code_language ? ` (${submittingAssignment.code_language})` : ''}` : t('notesRepoLink')}
                                 </label>
                                 <textarea
-                                    rows={3}
-                                    placeholder={t('notesPlaceholder')}
+                                    rows={isCode ? 12 : 3}
+                                    placeholder={isCode ? 'Paste or type your code here, or attach the source files above.' : t('notesPlaceholder')}
+                                    spellCheck={!isCode}
+                                    autoCapitalize={isCode ? 'off' : 'sentences'}
+                                    autoCorrect={isCode ? 'off' : 'on'}
+                                    dir={isCode ? 'ltr' : 'auto'}
+                                    wrap={isCode ? 'off' : 'soft'}
                                     value={data.text_content}
                                     onChange={(e) => setData('text_content', e.target.value)}
-                                    className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-[#ff5e36]/30 focus:border-[#ff5e36] text-slate-800 dark:text-white transition-all"
+                                    onKeyDown={(e) => {
+                                        if (!isCode || e.key !== 'Tab' || e.shiftKey) return;
+                                        e.preventDefault();
+                                        const { selectionStart: a, selectionEnd: b, value } = e.target;
+                                        setData('text_content', `${value.slice(0, a)}    ${value.slice(b)}`);
+                                        const box = e.target;
+                                        requestAnimationFrame(() => box.setSelectionRange(a + 4, a + 4));
+                                    }}
+                                    className={`w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-[#ff5e36]/30 focus:border-[#ff5e36] text-slate-800 dark:text-white transition-all ${isCode ? 'font-mono' : ''}`}
                                 />
                             </div>
 
@@ -803,7 +834,7 @@ export default function StudentSubject({
                                 </button>
                                 <button
                                     type="submit"
-                                    disabled={processing || (!data.file && !data.text_content.trim())}
+                                    disabled={processing || (!data.files.length && !data.text_content.trim())}
                                     className="px-5 py-2.5 text-xs font-bold bg-gradient-to-r from-[#ff5e36] to-[#ff416c] text-white rounded-xl shadow-md shadow-[#ff5e36]/25 hover:brightness-105 active:scale-95 transition-all disabled:opacity-50"
                                 >
                                     {processing ? 'Submitting...' : t('submitWork')}
@@ -935,7 +966,7 @@ export default function StudentSubject({
 
                         <div className="flex items-center justify-between pt-2">
                             <span className="text-xs text-slate-400">
-                                Evaluated by Dr. Mohammad Sulieman • Lecture Portal
+                                Evaluated by your teacher
                             </span>
                             <button
                                 type="button"

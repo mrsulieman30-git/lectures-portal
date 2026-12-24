@@ -11,9 +11,13 @@ class RegistrationTest extends TestCase
 
     public function test_registration_screen_can_be_rendered(): void
     {
-        $response = $this->get('/register');
+        // Typed or shared address: back to sign-in.
+        $this->get('/register')->assertRedirect('/');
 
-        $response->assertStatus(200);
+        // Clicking "Register" on the main page.
+        $version = (string) app(\App\Http\Middleware\HandleInertiaRequests::class)->version(request());
+        $this->get('/register', ['X-Inertia' => 'true', 'X-Inertia-Version' => $version])
+            ->assertOk()->assertJsonPath('component', 'Auth/Register');
     }
 
     public function test_new_users_can_register(): void
@@ -27,7 +31,17 @@ class RegistrationTest extends TestCase
         ]);
 
         $this->assertGuest();
-        $response->assertRedirect(route('login', absolute: false));
+        $response->assertRedirect(route('welcome', absolute: false));
         $response->assertSessionHas('status');
+    }
+
+    public function test_nobody_can_register_as_the_university_representative(): void
+    {
+        foreach (['university', 'admin'] as $role) {
+            $this->post('/register', [
+                'name' => 'X', 'email' => "$role@example.com", 'password' => 'password',
+                'password_confirmation' => 'password', 'role' => $role,
+            ])->assertSessionHasErrors('role');
+        }
     }
 }
