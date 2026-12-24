@@ -219,18 +219,15 @@ class ProfileController extends Controller
      */
     public function serveStorage(string $path): \Symfony\Component\HttpFoundation\Response
     {
-        $cleanPath = ltrim(urldecode($path), '/');
-        $cleanPath = str_replace('\\', '/', $cleanPath);
-        $cleanPath = preg_replace('#^/?(public/|storage/)?#', '', $cleanPath);
+        $cleanPath = str_replace('\\', '/', urldecode($path));
+        $cleanPath = preg_replace('#^/?(public/|storage/)?#', '', ltrim($cleanPath, '/'));
 
-        $candidates = [
-            storage_path('app/public/'.$cleanPath),
-            public_path('storage/'.$cleanPath),
-            storage_path('app/'.$cleanPath),
-            public_path($cleanPath),
-        ];
+        // Only files that really live inside the public disk may be served.
+        $root = realpath(storage_path('app/public'));
+        $real = $root ? realpath($root.'/'.$cleanPath) : false;
+        abort_unless($real && str_starts_with($real, $root.DIRECTORY_SEPARATOR) && is_file($real), 404);
 
-        foreach ($candidates as $file) {
+        foreach ([$real] as $file) {
             if (file_exists($file) && ! is_dir($file)) {
                 $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
                 $mimeTypes = [
