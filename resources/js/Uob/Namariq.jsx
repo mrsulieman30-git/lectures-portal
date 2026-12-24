@@ -56,6 +56,7 @@ const PAGE_TIPS = [
     [/^\/(teaching\/)?subjects\/\d+/, () => tr('To hand in or add work, find the assignment on this page. You can choose several images or documents at once.')],
     [/^\/(my-)?results/, () => tr('Only released marks are shown to students. If something is missing, message your teacher.')],
     [/attendance/, () => tr('Pick the date, mark each student, then save.')],
+    [/^\/timetable/, () => tr('Your weekly classes and the term dates are here. Times are in Sudan time, with your own time beside them.')],
     [/^\/messages/, () => tr('Choose a room or a person, write your message, attach a file if needed, then send.')],
     [/^\/profile/, () => tr('Change your details here, then press save.')],
 ];

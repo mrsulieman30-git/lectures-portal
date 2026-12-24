@@ -14,7 +14,7 @@ export default function Index({ subjects }) {
                 {subjects.map((s) => (
                     <div key={s.id} className={`${card} p-5 space-y-3`}>
                         <div>
-                            <p className="text-xs font-bold text-brand">{s.code} · {tr(s.semester?.name)}</p>
+                            <p className="text-xs font-bold text-brand">{[s.code, tr(s.semester?.name)].filter(Boolean).join(' · ')}</p>
                             <h2 className="font-black text-slate-900 dark:text-white">{s.title}</h2>
                             <p className="text-xs text-slate-500">{s.teachers.map((t) => t.name).join(', ') || tr("No teacher assigned")}</p>
                         </div>

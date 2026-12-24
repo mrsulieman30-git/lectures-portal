@@ -15,19 +15,19 @@ const MENU = {
     admin: [
         ['admin.dashboard', tr("Home"), Home], ['admin.subjects.index', tr("Subjects"), BookOpen, 'admin.subjects.*'], ['admin.users', tr("People"), Users],
         ['chat.index', tr("Messages"), MessageCircle], ['teaching.index', tr("Teaching"), GraduationCap, 'teaching.*'], ['results.index', tr("Results"), Award, 'results.*'],
-        ['schedule.index', tr("Schedule"), CalendarDays], ['library.index', tr("Library"), BookOpen], ['notes.index', tr("Notes"), NotebookPen],
+        ['timetable.index', tr("Timetable"), CalendarDays], ['library.index', tr("Library"), BookOpen], ['notes.index', tr("Notes"), NotebookPen],
         ['admin.universities.index', tr("University"), Building2, 'admin.universities.*'], ['admin.pending-cabinet.index', tr("Pending files"), FolderCheck],
         ['admin.agent-actions.index', tr("Agent approvals"), Bot], ['admin.analytics', tr("Analytics"), BarChart3], ['admin.recycle-bin.index', tr("Recycle bin"), Trash2],
     ],
     teacher: [
-        ['teaching.index', tr("My subjects"), GraduationCap, 'teaching.*'], ['schedule.index', tr("Schedule"), CalendarDays], ['chat.index', tr("Messages"), MessageCircle],
+        ['teaching.index', tr("My subjects"), GraduationCap, 'teaching.*'], ['timetable.index', tr("Timetable"), CalendarDays], ['chat.index', tr("Messages"), MessageCircle],
         ['profile.edit', tr("Profile"), UserRound],
     ],
     university: [
-        ['results.index', tr("Results"), Award, 'results.*'], ['chat.index', tr("Messages"), MessageCircle], ['profile.edit', tr("Profile"), UserRound],
+        ['results.index', tr("Results"), Award, 'results.*'], ['timetable.index', tr("Timetable"), CalendarDays], ['chat.index', tr("Messages"), MessageCircle], ['profile.edit', tr("Profile"), UserRound],
     ],
     student: [
-        ['dashboard', tr("Home"), Home], ['results.mine', tr("Results"), Award], ['chat.index', tr("Messages"), MessageCircle], ['schedule.index', tr("Schedule"), CalendarDays],
+        ['dashboard', tr("Home"), Home], ['results.mine', tr("Results"), Award], ['chat.index', tr("Messages"), MessageCircle], ['timetable.index', tr("Timetable"), CalendarDays],
         ['library.index', tr("Library"), BookOpen], ['notes.index', tr("Notes"), ClipboardList],
     ],
 };

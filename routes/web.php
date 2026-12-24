@@ -24,6 +24,7 @@ use App\Http\Controllers\UniversityController;
 use App\Models\Assignment;
 use App\Models\LectureSchedule;
 use App\Http\Controllers\PreferenceController;
+use App\Http\Controllers\TimetableController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -209,6 +210,16 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
 
     // ─── Marks, results and attendance (UOB edition) ───────────
     Route::middleware('academics')->group(function () {
+        Route::get('/timetable', [TimetableController::class, 'index'])->name('timetable.index');
+        Route::middleware('admin')->prefix('timetable')->name('timetable.')->group(function () {
+            Route::post('/classes', [TimetableController::class, 'storeClass'])->name('classes.store');
+            Route::put('/classes/{classTime}', [TimetableController::class, 'updateClass'])->name('classes.update');
+            Route::delete('/classes/{classTime}', [TimetableController::class, 'destroyClass'])->name('classes.destroy');
+            Route::post('/events', [TimetableController::class, 'storeEvent'])->name('events.store');
+            Route::put('/events/{event}', [TimetableController::class, 'updateEvent'])->name('events.update');
+            Route::delete('/events/{event}', [TimetableController::class, 'destroyEvent'])->name('events.destroy');
+        });
+
         Route::middleware('manages')->prefix('teaching/subjects/{subject}')->name('teaching.')->group(function () {
             Route::get('/marks', [MarksController::class, 'edit'])->name('marks');
             Route::put('/marks', [MarksController::class, 'update'])->name('marks.update');
